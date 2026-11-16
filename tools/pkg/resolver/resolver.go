@@ -1,6 +1,7 @@
 package resolver
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -140,18 +141,33 @@ func (r *Resolver) resolveImport(
 		return nil
 	}
 
-	// Convert qualified name to file path: android.os.IServiceManager -> android/os/IServiceManager.aidl
-	relPath := strings.ReplaceAll(qualifiedName, ".", "/") + ".aidl"
-
-	for _, searchPath := range r.SearchPaths {
-		fullPath := filepath.Join(searchPath, relPath)
-		if _, err := os.Stat(fullPath); err == nil {
-			absPath, _ := filepath.Abs(fullPath)
-			if r.Resolved[absPath] {
-				return nil // already being resolved (circular import)
+	// Nested declarations live in their outer declaration's AIDL file.
+	// Search the longest possible type path first, then its enclosing paths.
+	for candidate := qualifiedName; candidate != ""; {
+		relPath := strings.ReplaceAll(candidate, ".", "/") + ".aidl"
+		for _, searchPath := range r.SearchPaths {
+			fullPath := filepath.Join(searchPath, relPath)
+			_, err := os.Stat(fullPath)
+			switch {
+			case err == nil:
+				if err := r.ResolveFile(fullPath); err != nil {
+					return err
+				}
+				if _, ok := r.Registry.Lookup(qualifiedName); ok || r.SkipUnresolved {
+					return nil
+				}
+				return fmt.Errorf("AIDL file %s does not declare imported type %q", fullPath, qualifiedName)
+			case errors.Is(err, os.ErrNotExist):
+				continue
+			default:
+				return fmt.Errorf("checking AIDL import %q at %s: %w", qualifiedName, fullPath, err)
 			}
-			return r.ResolveFile(fullPath)
 		}
+		dot := strings.LastIndexByte(candidate, '.')
+		if dot < 0 {
+			break
+		}
+		candidate = candidate[:dot]
 	}
 
 	if r.SkipUnresolved {
