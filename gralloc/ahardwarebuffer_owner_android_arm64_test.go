@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/go-webgpu/goffi/ffi"
+	"github.com/stretchr/testify/require"
 	"golang.org/x/sys/unix"
 )
 
@@ -79,35 +80,98 @@ func TestAHBOwnerUnlockFailureRetainsResources(t *testing.T) {
 	}
 }
 
-// TestAHBOwnerDescriptorCloseFailureInvalidatesHandle verifies terminal close
-// invalidates handle aliases even when closing a transported descriptor fails.
+// TestAHBOwnerCloseInvalidatesOriginalSlots verifies that terminal cleanup
+// invalidates the owner's original slots even when the closing view changed.
 //
-// Example: a stale handle cannot refer to a subsequently reused descriptor.
-func TestAHBOwnerDescriptorCloseFailureInvalidatesHandle(t *testing.T) {
+// Example: a resliced handle cannot leave an alias pointing at reused FDs.
+func TestAHBOwnerCloseInvalidatesOriginalSlots(t *testing.T) {
+	for _, tc := range []struct {
+		name    string
+		replace bool
+		fail    bool
+	}{
+		{name: "resliced success"},
+		{name: "resliced partial failure", fail: true},
+		{name: "replaced success", replace: true},
+		{name: "replaced partial failure", replace: true, fail: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			pipe := make([]int, 2)
+			require.NoError(t, unix.Pipe2(pipe, unix.O_CLOEXEC))
+			defer unix.Close(pipe[0])
+			defer unix.Close(pipe[1])
+			buffers, err := allocateNativeRGBA(8, 8, 1)
+			require.NoError(t, err)
+			b := buffers[0]
+			alias := *b
+			require.NotEmpty(t, alias.Handle.Fds)
+			original := append([]int32(nil), alias.Handle.Fds...)
+			if tc.fail {
+				require.NoError(t, unix.Close(int(original[0])))
+			}
+			replacement := []int32{int32(pipe[0])}
+			if tc.replace {
+				b.Handle.Fds = replacement
+			} else {
+				b.Handle.Fds = b.Handle.Fds[:0]
+			}
+			err = b.Close()
+			if tc.fail {
+				require.ErrorIs(t, err, unix.EBADF)
+			} else {
+				require.NoError(t, err)
+			}
+			require.Empty(t, b.Handle.Fds)
+			require.Equal(t, int32(pipe[0]), replacement[0])
+			for _, fd := range alias.Handle.Fds {
+				require.Equal(t, int32(-1), fd)
+			}
+			for _, fd := range original {
+				_, err := unix.FcntlInt(uintptr(fd), unix.F_GETFD, 0)
+				require.ErrorIs(t, err, unix.EBADF)
+			}
+			_, err = unix.FcntlInt(uintptr(pipe[0]), unix.F_GETFD, 0)
+			require.NoError(t, err)
+			reused, err := unix.FcntlInt(uintptr(pipe[1]), unix.F_DUPFD, int(original[0]))
+			require.NoError(t, err)
+			defer unix.Close(reused)
+			require.Equal(t, int(original[0]), reused)
+			require.NoError(t, alias.Close())
+			_, err = unix.FcntlInt(uintptr(reused), unix.F_GETFD, 0)
+			require.NoError(t, err)
+		})
+	}
+}
+
+// TestAHBOwnerReleaseDispatchFailureRetainsResources verifies retry after a
+// release call fails before dispatch.
+//
+// Example: restore the release entry point and close the allocation.
+func TestAHBOwnerReleaseDispatchFailureRetainsResources(t *testing.T) {
+	t.Parallel()
 	buffers, err := allocateNativeRGBA(8, 8, 1)
-	if err != nil {
-		t.Fatal(err)
-	}
+	require.NoError(t, err)
 	b := buffers[0]
-	alias := *b
-	if len(b.Handle.Fds) == 0 {
-		t.Fatal("allocation has no transported descriptors")
+	o := b.native.(*ahbOwner)
+	originalLib := o.lib
+	defer func() {
+		o.lib = originalLib
+		_ = b.Close()
+	}()
+	ptr := o.ptr
+	fds := append([]int32(nil), o.fds...)
+	require.NotEmpty(t, fds)
+	fakeLib := *originalLib
+	fakeLib.release.symbol = nil
+	o.lib = &fakeLib
+	require.Error(t, b.Close())
+	require.Equal(t, ptr, o.ptr)
+	require.Equal(t, fds, o.fds)
+	require.Equal(t, fds, b.Handle.Fds)
+	for _, fd := range fds {
+		_, err := unix.FcntlInt(uintptr(fd), unix.F_GETFD, 0)
+		require.NoError(t, err)
 	}
-	if err := unix.Close(int(b.Handle.Fds[0])); err != nil {
-		t.Fatal(err)
-	}
-	if err := b.Close(); !errors.Is(err, unix.EBADF) {
-		t.Fatalf("close error: %v", err)
-	}
-	if len(b.Handle.Fds) != 0 {
-		t.Fatalf("closed handle still exposes descriptors: %v", b.Handle.Fds)
-	}
-	for _, fd := range alias.Handle.Fds {
-		if fd != -1 {
-			t.Fatalf("alias retains released descriptor %d", fd)
-		}
-	}
-	if err := alias.Close(); err != nil {
-		t.Fatalf("retry close: %v", err)
-	}
+	o.lib = originalLib
+	require.NoError(t, b.Close())
 }

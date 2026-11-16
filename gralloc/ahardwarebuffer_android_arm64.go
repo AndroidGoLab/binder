@@ -164,10 +164,11 @@ func (o *ahbOwner) close() (bool, error) {
 	}
 	o.ptr = nil
 	var errs []error
-	for _, fd := range o.fds {
+	for i, fd := range o.fds {
 		if err := unix.Close(int(fd)); err != nil {
 			errs = append(errs, err)
 		}
+		o.fds[i] = -1
 	}
 	o.fds = nil
 	return true, errors.Join(errs...)

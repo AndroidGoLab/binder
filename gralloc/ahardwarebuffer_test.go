@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	common "github.com/AndroidGoLab/binder/android/hardware/common"
+	"github.com/stretchr/testify/require"
 	"golang.org/x/sys/unix"
 )
 
@@ -16,7 +17,7 @@ type testNativeBuffer struct {
 	locked      bool
 	unlockFails bool
 	closed      bool
-	closeFD     int32
+	fds         []int32
 	closeErr    error
 }
 
@@ -40,6 +41,8 @@ func (n *testNativeBuffer) finish() error {
 }
 
 // close refuses to release a buffer whose unlock still fails.
+//
+// Example: preserve ownership until unlock succeeds, then report terminal cleanup errors.
 func (n *testNativeBuffer) close() (bool, error) {
 	if n.closed {
 		return true, nil
@@ -48,75 +51,60 @@ func (n *testNativeBuffer) close() (bool, error) {
 		return false, err
 	}
 	n.closed = true
-	if n.closeErr != nil {
-		if err := unix.Close(int(n.closeFD)); err != nil {
-			return true, err
-		}
-		return true, n.closeErr
+	for i := range n.fds {
+		n.fds[i] = -1
 	}
-	return true, nil
+	return true, n.closeErr
 }
 
 // flattened supplies empty test metadata.
 func (n *testNativeBuffer) flattened() []byte { return nil }
 
 // TestNativeBufferOwnership verifies failed unlock blocks release across copies.
+//
+// Example: retry a failed unlock without losing descriptor ownership.
 func TestNativeBufferOwnership(t *testing.T) {
-	native := &testNativeBuffer{unlockFails: true}
-	b := &Buffer{native: native, Handle: common.NativeHandle{Fds: []int32{42}}}
+	t.Parallel()
+	fds := []int32{42}
+	native := &testNativeBuffer{unlockFails: true, fds: fds}
+	b := &Buffer{native: native, Handle: common.NativeHandle{Fds: fds}}
 	copyOfBuffer := *b
-	if err := CopyRGBAInto(b, make([]byte, 4)); err == nil {
-		t.Fatal("failed unlock must be returned")
-	}
-	if err := copyOfBuffer.FinishCPUAccess(); err == nil {
-		t.Fatal("failed unlock must prevent release")
-	}
-	if err := b.Close(); err == nil || native.closed {
-		t.Fatal("locked allocation was closed")
-	}
-	if len(b.Handle.Fds) != 1 || b.Handle.Fds[0] != 42 {
-		t.Fatalf("failed release invalidated descriptors: %v", b.Handle.Fds)
-	}
+	require.Error(t, CopyRGBAInto(b, make([]byte, 4)))
+	require.Error(t, copyOfBuffer.FinishCPUAccess())
+	require.Error(t, b.Close())
+	require.False(t, native.closed)
+	require.Equal(t, []int32{42}, b.Handle.Fds)
 	native.unlockFails = false
-	if err := copyOfBuffer.FinishCPUAccess(); err != nil {
-		t.Fatal(err)
-	}
-	if err := b.Close(); err != nil || !native.closed {
-		t.Fatal("unlocked allocation not closed", err)
-	}
+	require.NoError(t, copyOfBuffer.FinishCPUAccess())
+	require.NoError(t, b.Close())
+	require.True(t, native.closed)
+	require.Equal(t, []int32{-1}, copyOfBuffer.Handle.Fds)
 }
 
-// TestNativeCloseDescriptorErrorInvalidatesAliases checks that a terminal
-// descriptor error does not leave a copied handle pointing at released FDs.
+// TestNativeCloseUsesOwnerSlots checks that a closing view cannot choose which
+// native descriptor slots are invalidated.
 //
-// Example: retrying close cannot close an unrelated reused descriptor.
-func TestNativeCloseDescriptorErrorInvalidatesAliases(t *testing.T) {
+// Example: replacing the view leaves the replacement untouched.
+func TestNativeCloseUsesOwnerSlots(t *testing.T) {
 	t.Parallel()
-	fds := make([]int, 2)
-	err := unix.Pipe2(fds, unix.O_CLOEXEC)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer unix.Close(fds[1])
-	native := &testNativeBuffer{closeFD: int32(fds[0]), closeErr: unix.EBADF}
-	b := &Buffer{native: native, Handle: common.NativeHandle{Fds: []int32{int32(fds[0])}}}
-	alias := *b
-	if err := b.Close(); !errors.Is(err, unix.EBADF) {
-		t.Fatalf("close error: %v", err)
-	}
-	if len(b.Handle.Fds) != 0 || alias.Handle.Fds[0] != -1 {
-		t.Fatalf("released descriptors remain visible: %v, %v", b.Handle.Fds, alias.Handle.Fds)
-	}
-	reused, err := unix.Dup(fds[1])
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer unix.Close(reused)
-	if err := alias.Close(); err != nil {
-		t.Fatalf("retry close: %v", err)
-	}
-	if _, err := unix.FcntlInt(uintptr(reused), unix.F_GETFD, 0); err != nil {
-		t.Fatalf("retry closed unrelated descriptor: %v", err)
+	for _, replace := range []bool{false, true} {
+		t.Run(map[bool]string{false: "resliced", true: "replaced"}[replace], func(t *testing.T) {
+			fds := []int32{42, 43}
+			native := &testNativeBuffer{fds: fds, closeErr: unix.EBADF}
+			b := &Buffer{native: native, Handle: common.NativeHandle{Fds: fds}}
+			alias := *b
+			replacement := []int32{99}
+			if replace {
+				b.Handle.Fds = replacement
+			} else {
+				b.Handle.Fds = b.Handle.Fds[:0]
+			}
+			require.ErrorIs(t, b.Close(), unix.EBADF)
+			require.Empty(t, b.Handle.Fds)
+			require.Equal(t, []int32{-1, -1}, alias.Handle.Fds)
+			require.Equal(t, []int32{99}, replacement)
+			require.NoError(t, alias.Close())
+		})
 	}
 }
 
