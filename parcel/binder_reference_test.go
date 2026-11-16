@@ -8,6 +8,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 )
+
 // TestBinderReferenceUnknownProfileUsesHistoricalModernLayout checks fallback.
 //
 // Example: serialize a handle when a remote endpoint reports no API level.
