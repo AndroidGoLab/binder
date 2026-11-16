@@ -95,52 +95,77 @@ func TestAHBOwnerCloseInvalidatesOriginalSlots(t *testing.T) {
 		{name: "replaced success", replace: true},
 		{name: "replaced partial failure", replace: true, fail: true},
 	} {
-		t.Run(tc.name, func(t *testing.T) {
-			pipe := make([]int, 2)
-			require.NoError(t, unix.Pipe2(pipe, unix.O_CLOEXEC))
-			defer unix.Close(pipe[0])
-			defer unix.Close(pipe[1])
-			buffers, err := allocateNativeRGBA(8, 8, 1)
-			require.NoError(t, err)
-			b := buffers[0]
-			alias := *b
-			require.NotEmpty(t, alias.Handle.Fds)
-			original := append([]int32(nil), alias.Handle.Fds...)
-			if tc.fail {
-				require.NoError(t, unix.Close(int(original[0])))
-			}
-			replacement := []int32{int32(pipe[0])}
-			if tc.replace {
-				b.Handle.Fds = replacement
-			} else {
-				b.Handle.Fds = b.Handle.Fds[:0]
-			}
-			err = b.Close()
-			if tc.fail {
-				require.ErrorIs(t, err, unix.EBADF)
-			} else {
+		t.Run(tc.name, // Check one terminal cleanup and handle-view combination.
+			//
+			// Example: close after the receiver view has been resliced.
+			func(t *testing.T) {
+				pipe := make([]int, 2)
+				require.NoError(t, unix.Pipe2(pipe, unix.O_CLOEXEC))
+				defer closeTestFD(t, pipe[0])
+				defer closeTestFD(t, pipe[1])
+				buffers, err := allocateNativeRGBA(8, 8, 1)
 				require.NoError(t, err)
-			}
-			require.Empty(t, b.Handle.Fds)
-			require.Equal(t, int32(pipe[0]), replacement[0])
-			for _, fd := range alias.Handle.Fds {
-				require.Equal(t, int32(-1), fd)
-			}
-			for _, fd := range original {
-				_, err := unix.FcntlInt(uintptr(fd), unix.F_GETFD, 0)
-				require.ErrorIs(t, err, unix.EBADF)
-			}
-			_, err = unix.FcntlInt(uintptr(pipe[0]), unix.F_GETFD, 0)
-			require.NoError(t, err)
-			reused, err := unix.FcntlInt(uintptr(pipe[1]), unix.F_DUPFD, int(original[0]))
-			require.NoError(t, err)
-			defer unix.Close(reused)
-			require.Equal(t, int(original[0]), reused)
-			require.NoError(t, alias.Close())
-			_, err = unix.FcntlInt(uintptr(reused), unix.F_GETFD, 0)
-			require.NoError(t, err)
-		})
+				b := buffers[0]
+				alias := *b
+				require.NotEmpty(t, alias.Handle.Fds)
+				original := append([]int32(nil), alias.Handle.Fds...)
+				if tc.fail {
+					require.NoError(t, unix.Close(int(original[0])))
+				}
+				replacement := []int32{int32(pipe[0])}
+				if tc.replace {
+					b.Handle.Fds = replacement
+				} else {
+					b.Handle.Fds = b.Handle.Fds[:0]
+				}
+				err = b.Close()
+				if tc.fail {
+					require.ErrorIs(t, err, unix.EBADF)
+				} else {
+					require.NoError(t, err)
+				}
+				require.Empty(t, b.Handle.Fds)
+				require.Equal(t, int32(pipe[0]), replacement[0])
+				for _, fd := range alias.Handle.Fds {
+					require.Equal(t, int32(-1), fd)
+				}
+				for _, fd := range original {
+					_, err := unix.FcntlInt(uintptr(fd), unix.F_GETFD, 0)
+					require.ErrorIs(t, err, unix.EBADF)
+				}
+				_, err = unix.FcntlInt(uintptr(pipe[0]), unix.F_GETFD, 0)
+				require.NoError(t, err)
+				reused, err := unix.FcntlInt(uintptr(pipe[1]), unix.F_DUPFD, int(original[0]))
+				require.NoError(t, err)
+				defer closeTestFD(t, reused)
+				require.Equal(t, int(original[0]), reused)
+				require.NoError(t, alias.Close())
+				_, err = unix.FcntlInt(uintptr(reused), unix.F_GETFD, 0)
+				require.NoError(t, err)
+			})
 	}
+}
+
+// TestAHBOwnerIgnoresMutatedDescriptorMetadata verifies that changing a
+// public handle entry cannot redirect native resource release.
+//
+// Example: an unrelated replacement descriptor stays open after buffer close.
+func TestAHBOwnerIgnoresMutatedDescriptorMetadata(t *testing.T) {
+	pipe := make([]int, 2)
+	require.NoError(t, unix.Pipe2(pipe, unix.O_CLOEXEC))
+	defer closeTestFD(t, pipe[0])
+	defer closeTestFD(t, pipe[1])
+	buffers, err := allocateNativeRGBA(8, 8, 1)
+	require.NoError(t, err)
+	b := buffers[0]
+	require.NotEmpty(t, b.Handle.Fds)
+	original := int(b.Handle.Fds[0])
+	b.Handle.Fds[0] = int32(pipe[0])
+	require.NoError(t, b.Close())
+	_, err = unix.FcntlInt(uintptr(original), unix.F_GETFD, 0)
+	require.ErrorIs(t, err, unix.EBADF)
+	_, err = unix.FcntlInt(uintptr(pipe[0]), unix.F_GETFD, 0)
+	require.NoError(t, err)
 }
 
 // TestAHBOwnerReleaseDispatchFailureRetainsResources verifies retry after a
@@ -154,9 +179,14 @@ func TestAHBOwnerReleaseDispatchFailureRetainsResources(t *testing.T) {
 	b := buffers[0]
 	o := b.native.(*ahbOwner)
 	originalLib := o.lib
-	defer func() {
+	defer // Restore the native entry point and release any retained allocation.
+	//
+	// Example: clean up even if a retry assertion fails.
+	func() {
 		o.lib = originalLib
-		_ = b.Close()
+		if err := b.Close(); err != nil {
+			t.Errorf("cleanup buffer: %v", err)
+		}
 	}()
 	ptr := o.ptr
 	fds := append([]int32(nil), o.fds...)

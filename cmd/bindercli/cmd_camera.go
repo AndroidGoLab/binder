@@ -4,22 +4,13 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"os"
-	"runtime/debug"
-	"sync"
 	"time"
 
-	gfxCommon "github.com/AndroidGoLab/binder/android/hardware/graphics/common"
-
-	fwkDevice "github.com/AndroidGoLab/binder/android/frameworks/cameraservice/device"
-	fwkService "github.com/AndroidGoLab/binder/android/frameworks/cameraservice/service"
-	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/camera"
-	"github.com/AndroidGoLab/binder/gralloc"
-	"github.com/AndroidGoLab/binder/igbp"
-
 	"github.com/spf13/cobra"
 )
 
@@ -71,76 +62,53 @@ Example:
 	return cmd
 }
 
-// cameraCallback implements fwkDevice.ICameraDeviceCallback with
-// stderr logging suitable for the CLI recording flow.
-type cameraCallback struct {
-	mu             sync.Mutex
-	framesReceived int
+// recordingDevice supplies the camera operations used by a recording.
+//
+// Example: a camera.Device captures frames and supports ordered shutdown.
+type recordingDevice interface {
+	camera.DeviceCleanup
+	// ConfigureStream prepares the capture buffers.
+	//
+	// Example: configure a YCbCr stream before writing frames.
+	ConfigureStream(context.Context, int32, int32, camera.Format) error
+	// WriteFrame writes one captured frame.
+	//
+	// Example: write raw pixels directly to the output.
+	WriteFrame(context.Context, io.Writer) error
 }
 
-func (c *cameraCallback) OnCaptureStarted(
-	_ context.Context,
-	extras fwkDevice.CaptureResultExtras,
-	ts int64,
-) error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.framesReceived++
-	fmt.Fprintf(os.Stderr, "  >> OnCaptureStarted: requestId=%d timestamp=%d (total=%d)\n",
-		extras.RequestId, ts, c.framesReceived)
-	return nil
+// recordingConnection owns the transport used by a recording.
+//
+// Example: connect a camera while retaining its binder driver.
+type recordingConnection interface {
+	camera.Connection
+	// Connect opens the camera and returns any pending device on failure.
+	//
+	// Example: retain a partially opened camera for cleanup.
+	Connect(context.Context, string) (recordingDevice, error)
 }
 
-func (c *cameraCallback) OnDeviceError(
-	_ context.Context,
-	code fwkDevice.ErrorCode,
-	extras fwkDevice.CaptureResultExtras,
-) error {
-	fmt.Fprintf(os.Stderr, "  >> OnDeviceError: code=%d requestId=%d\n", code, extras.RequestId)
-	return nil
+// binderRecordingConnection connects cameras over a binder connection.
+//
+// Example: wrap the connection opened by the command.
+type binderRecordingConnection struct {
+	*Conn
 }
 
-func (c *cameraCallback) OnDeviceIdle(_ context.Context) error {
-	fmt.Fprintln(os.Stderr, "  >> OnDeviceIdle")
-	return nil
+// Connect opens a camera using the borrowed binder transport.
+//
+// Example: connect camera zero for a recording.
+func (c *binderRecordingConnection) Connect(ctx context.Context, id string) (recordingDevice, error) {
+	device, err := camera.Connect(ctx, c.SM, c.Transport, id)
+	if device == nil {
+		return nil, err
+	}
+	return device, err
 }
 
-func (c *cameraCallback) OnPrepared(_ context.Context, streamId int32) error {
-	fmt.Fprintf(os.Stderr, "  >> OnPrepared: stream %d\n", streamId)
-	return nil
-}
-
-func (c *cameraCallback) OnRepeatingRequestError(
-	_ context.Context,
-	lastFrame int64,
-	reqId int32,
-) error {
-	fmt.Fprintf(os.Stderr, "  >> OnRepeatingRequestError: frame=%d req=%d\n", lastFrame, reqId)
-	return nil
-}
-
-func (c *cameraCallback) OnResultReceived(
-	_ context.Context,
-	meta fwkDevice.CaptureMetadataInfo,
-	extras fwkDevice.CaptureResultExtras,
-	_ []fwkDevice.PhysicalCaptureResultInfo,
-) error {
-	fmt.Fprintf(os.Stderr, "  >> OnResultReceived: requestId=%d frameNumber=%d tag=%d\n",
-		extras.RequestId, extras.FrameNumber, meta.Tag)
-	return nil
-}
-
-func (c *cameraCallback) OnClientSharedAccessPriorityChanged(
-	_ context.Context,
-	primary bool,
-) error {
-	fmt.Fprintf(os.Stderr, "  >> OnClientSharedAccessPriorityChanged: %v\n", primary)
-	return nil
-}
-
-// runCameraRecord implements the recording flow: allocates gralloc
-// buffers, connects to camera, configures a stream with the IGBP stub,
-// and writes raw YUV frames to output until the duration expires.
+// runCameraRecord captures raw YUV frames until the recording duration expires.
+//
+// Example: stream a camera recording to an output writer.
 func runCameraRecord(
 	cmd *cobra.Command,
 	width int32,
@@ -148,189 +116,56 @@ func runCameraRecord(
 	cameraID string,
 	duration time.Duration,
 	output io.Writer,
-) (_err error) {
-	ctx := cmd.Context()
-
-	// Disable GC early to prevent startup allocations (DEX parsing,
-	// binder setup) from triggering expensive heap scans. The entire
-	// camera record flow is short-lived and allocation patterns are
-	// bounded, so GC is not needed.
-	debug.SetGCPercent(-1)
-	defer debug.SetGCPercent(100)
-
-	// Use a larger map size for camera buffers.
-	conn, err := OpenConn(ctx, cmd)
+) error {
+	conn, err := OpenConn(cmd.Context(), cmd)
 	if err != nil {
 		return fmt.Errorf("opening binder connection: %w", err)
 	}
-	defer conn.Close(ctx)
+	return runCameraRecordWithConnection(cmd.Context(), &binderRecordingConnection{Conn: conn}, width, height, cameraID, duration, output)
+}
 
-	transport := conn.Transport
+// runCameraRecordWithConnection owns the recording connection and cleanup.
+//
+// Example: propagate a pending session when camera shutdown is interrupted.
+func runCameraRecordWithConnection(
+	ctx context.Context,
+	conn recordingConnection,
+	width int32,
+	height int32,
+	cameraID string,
+	duration time.Duration,
+	output io.Writer,
+) (_err error) {
+	session := &camera.Session{Connection: conn}
+	defer
+		// Close with a fresh context and retain any pending cleanup error.
+		//
+		// Example: preserve the connection if camera disconnect fails.
+		func() {
+			_err = errors.Join(_err, session.Close(context.Background()))
+		}()
 
-	// Step 0: Pre-allocate gralloc buffers (4 slots).
-	fmt.Fprintln(os.Stderr, "=== Step 0: Allocate gralloc buffers ===")
-	var grallocBufs [4]*gralloc.Buffer
-	for i := range grallocBufs {
-		buf, allocErr := gralloc.Allocate(
-			ctx,
-			conn.SM,
-			width,
-			height,
-			gfxCommon.PixelFormatYcbcr420888,
-			gfxCommon.BufferUsageCpuReadOften|gfxCommon.BufferUsageCameraOutput,
-		)
-		if allocErr != nil {
-			return fmt.Errorf("allocating gralloc buffer %d: %w", i, allocErr)
-		}
-		// Pre-mmap the dmabuf so we can read frames without per-frame
-		// mmap/munmap syscalls.
-		if mmapErr := buf.Mmap(); mmapErr != nil {
-			return fmt.Errorf("mmap gralloc buffer %d: %w", i, mmapErr)
-		}
-		grallocBufs[i] = buf
-	}
-	defer func() {
-		for _, buf := range grallocBufs {
-			if buf != nil {
-				buf.Munmap()
-			}
-		}
-	}()
-	fmt.Fprintf(os.Stderr, "Allocated and mmap'd %d gralloc buffers\n", len(grallocBufs))
-
-	// Connect to camera service.
-	svc, err := conn.SM.GetService(ctx, "android.frameworks.cameraservice.service.ICameraService/default")
+	device, err := conn.Connect(ctx, cameraID)
+	session.Device = device
 	if err != nil {
-		return fmt.Errorf("getting camera service: %w", err)
+		return fmt.Errorf("connect camera: %w", err)
 	}
-	fmt.Fprintln(os.Stderr, "Got frameworks camera service")
-
-	proxy := fwkService.NewCameraServiceProxy(svc)
-	cb := &cameraCallback{}
-	stub := fwkDevice.NewCameraDeviceCallbackStub(cb)
-
-	stubBinder := stub.AsBinder().(*binder.StubBinder)
-	stubBinder.RegisterWithTransport(ctx, transport)
-	time.Sleep(100 * time.Millisecond)
-	fmt.Fprintln(os.Stderr, "Callback stub registered")
-
-	// ConnectDevice.
-	fmt.Fprintln(os.Stderr, "\nCalling ConnectDevice...")
-	deviceUser, err := proxy.ConnectDevice(ctx, stub, cameraID)
-	if err != nil {
-		return fmt.Errorf("ConnectDevice: %w", err)
-	}
-	fmt.Fprintln(os.Stderr, "ConnectDevice succeeded!")
-
-	defer func() {
-		fmt.Fprintln(os.Stderr, "\n=== Disconnect ===")
-		if disconnectErr := deviceUser.Disconnect(ctx); disconnectErr != nil {
-			fmt.Fprintf(os.Stderr, "Disconnect: %v\n", disconnectErr)
-		} else {
-			fmt.Fprintln(os.Stderr, "Disconnect OK")
-		}
-	}()
-
-	// Step 1: BeginConfigure.
-	fmt.Fprintln(os.Stderr, "\n=== Step 1: BeginConfigure ===")
-	if err = deviceUser.BeginConfigure(ctx); err != nil {
-		return fmt.Errorf("BeginConfigure: %w", err)
-	}
-	fmt.Fprintln(os.Stderr, "BeginConfigure OK")
-
-	// Step 2: CreateDefaultRequest.
-	fmt.Fprintln(os.Stderr, "\n=== Step 2: CreateDefaultRequest (PREVIEW) ===")
-	metadataBytes, err := camera.CreateDefaultRequest(ctx, deviceUser, fwkDevice.TemplateIdPREVIEW)
-	if err != nil {
-		return fmt.Errorf("CreateDefaultRequest: %w", err)
-	}
-	fmt.Fprintf(os.Stderr, "CreateDefaultRequest OK: metadata len=%d\n", len(metadataBytes))
-
-	// Step 3: Create IGBP and CreateStream.
-	fmt.Fprintln(os.Stderr, "\n=== Step 3: CreateStream with IGBP Surface ===")
-	igbpStub := igbp.NewProducerStub(uint32(width), uint32(height), grallocBufs)
-	igbpStubBinder := binder.NewStubBinder(igbpStub)
-	igbpStubBinder.RegisterWithTransport(ctx, transport)
-
-	streamId, err := camera.CreateStreamWithSurface(ctx, deviceUser, transport, igbpStubBinder, width, height)
-	if err != nil {
-		return fmt.Errorf("CreateStream: %w", err)
-	}
-	fmt.Fprintf(os.Stderr, "CreateStream OK: streamId=%d\n", streamId)
-
-	// Step 4: EndConfigure.
-	fmt.Fprintln(os.Stderr, "\n=== Step 4: EndConfigure ===")
-	if err = deviceUser.EndConfigure(ctx, fwkDevice.StreamConfigurationModeNormalMode, fwkDevice.CameraMetadata{Metadata: []byte{}}, 0); err != nil {
-		return fmt.Errorf("EndConfigure: %w", err)
-	}
-	fmt.Fprintln(os.Stderr, "EndConfigure OK")
-
-	// Step 5: SubmitRequestList.
-	fmt.Fprintln(os.Stderr, "\n=== Step 5: SubmitRequestList (repeating) ===")
-	captureReq := fwkDevice.CaptureRequest{
-		PhysicalCameraSettings: []fwkDevice.PhysicalCameraSettings{
-			{
-				Id: cameraID,
-				Settings: fwkDevice.CaptureMetadataInfo{
-					Tag:      fwkDevice.CaptureMetadataInfoTagMetadata,
-					Metadata: fwkDevice.CameraMetadata{Metadata: metadataBytes},
-				},
-			},
-		},
-		StreamAndWindowIds: []fwkDevice.StreamAndWindowId{
-			{StreamId: streamId, WindowId: 0},
-		},
+	if err := device.ConfigureStream(ctx, width, height, camera.FormatYCbCr420); err != nil {
+		return fmt.Errorf("configure camera: %w", err)
 	}
 
-	submitInfo, err := camera.SubmitRequest(ctx, deviceUser, captureReq, true)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "SubmitRequestList (repeating) FAILED: %v\n", err)
-		submitInfo, err = camera.SubmitRequest(ctx, deviceUser, captureReq, false)
-		if err != nil {
-			return fmt.Errorf("SubmitRequestList: %w", err)
-		}
-	}
-	fmt.Fprintf(os.Stderr, "SubmitRequestList OK: requestId=%d lastFrame=%d\n",
-		submitInfo.RequestId, submitInfo.LastFrameNumber)
-
-	// Wait for frames and write them to output.
-	fmt.Fprintf(os.Stderr, "\nRecording for %s...\n", duration)
-
+	captureCtx, cancel := context.WithTimeout(ctx, duration)
+	defer cancel()
 	frameCount := 0
-	deadline := time.After(duration)
-	// Use a reusable ticker instead of time.After per iteration,
-	// which would allocate a new timer+channel each loop.
-	pollTicker := time.NewTicker(200 * time.Millisecond)
-	defer pollTicker.Stop()
 	for {
-		select {
-		case <-deadline:
+		err := device.WriteFrame(captureCtx, output)
+		if errors.Is(err, context.DeadlineExceeded) && ctx.Err() == nil {
 			fmt.Fprintf(os.Stderr, "Duration reached. Total frames written: %d\n", frameCount)
 			return nil
-		case slot := <-igbpStub.QueuedFrames():
-			buf := igbpStub.SlotBuffer(slot)
-			if buf == nil {
-				fmt.Fprintf(os.Stderr, "  Frame from slot %d: no buffer\n", slot)
-				continue
-			}
-
-			// Write directly from the persistent mmap to output,
-			// avoiding an intermediate copy through a frame buffer.
-			frameData := buf.MmapData
-			if frameData == nil {
-				fmt.Fprintf(os.Stderr, "  Frame from slot %d: buffer not mmap'd\n", slot)
-				continue
-			}
-
-			if _, writeErr := output.Write(frameData); writeErr != nil {
-				return fmt.Errorf("writing frame data: %w", writeErr)
-			}
-			frameCount++
-			fmt.Fprintf(os.Stderr, "  Frame %d written (%d bytes)\n", frameCount, len(frameData))
-
-		case <-pollTicker.C:
-			// Periodic check: if no frames arrive at all, keep waiting
-			// until the deadline.
 		}
+		if err != nil {
+			return fmt.Errorf("capture frame: %w", err)
+		}
+		frameCount++
 	}
 }

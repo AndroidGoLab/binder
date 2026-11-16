@@ -67,7 +67,7 @@ func TestNativeBufferOwnership(t *testing.T) {
 	t.Parallel()
 	fds := []int32{42}
 	native := &testNativeBuffer{unlockFails: true, fds: fds}
-	b := &Buffer{native: native, Handle: common.NativeHandle{Fds: fds}}
+	b := &Buffer{native: native, owner: &bufferOwner{}, Handle: common.NativeHandle{Fds: fds}}
 	copyOfBuffer := *b
 	require.Error(t, CopyRGBAInto(b, make([]byte, 4)))
 	require.Error(t, copyOfBuffer.FinishCPUAccess())
@@ -88,23 +88,26 @@ func TestNativeBufferOwnership(t *testing.T) {
 func TestNativeCloseUsesOwnerSlots(t *testing.T) {
 	t.Parallel()
 	for _, replace := range []bool{false, true} {
-		t.Run(map[bool]string{false: "resliced", true: "replaced"}[replace], func(t *testing.T) {
-			fds := []int32{42, 43}
-			native := &testNativeBuffer{fds: fds, closeErr: unix.EBADF}
-			b := &Buffer{native: native, Handle: common.NativeHandle{Fds: fds}}
-			alias := *b
-			replacement := []int32{99}
-			if replace {
-				b.Handle.Fds = replacement
-			} else {
-				b.Handle.Fds = b.Handle.Fds[:0]
-			}
-			require.ErrorIs(t, b.Close(), unix.EBADF)
-			require.Empty(t, b.Handle.Fds)
-			require.Equal(t, []int32{-1, -1}, alias.Handle.Fds)
-			require.Equal(t, []int32{99}, replacement)
-			require.NoError(t, alias.Close())
-		})
+		t.Run(map[bool]string{false: "resliced", true: "replaced"}[replace], // Exercise each independent view mutation.
+			//
+			// Example: discard the closing copy's slice header.
+			func(t *testing.T) {
+				fds := []int32{42, 43}
+				native := &testNativeBuffer{fds: fds, closeErr: unix.EBADF}
+				b := &Buffer{native: native, owner: &bufferOwner{}, Handle: common.NativeHandle{Fds: fds}}
+				alias := *b
+				replacement := []int32{99}
+				if replace {
+					b.Handle.Fds = replacement
+				} else {
+					b.Handle.Fds = b.Handle.Fds[:0]
+				}
+				require.ErrorIs(t, b.Close(), unix.EBADF)
+				require.Empty(t, b.Handle.Fds)
+				require.Equal(t, []int32{-1, -1}, alias.Handle.Fds)
+				require.Equal(t, []int32{99}, replacement)
+				require.NoError(t, alias.Close())
+			})
 	}
 }
 

@@ -3,12 +3,14 @@ package gui
 import (
 	"context"
 	"errors"
+	"syscall"
+	"testing"
 
+	"github.com/AndroidGoLab/binder/android/hardware/common"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/gralloc"
 	"github.com/AndroidGoLab/binder/igbp"
 	"github.com/AndroidGoLab/binder/parcel"
-	"testing"
 )
 
 func TestOpenCaptureRejectsInvalidDimensions(t *testing.T) {
@@ -109,18 +111,77 @@ func TestCaptureConfigureFailureWithSuccessfulDestroyNeedsNoRetry(t *testing.T) 
 	}
 }
 
-type failingCaptureDriver struct{}
+type captureTestDriver struct {
+	calls int
+	err   error
+}
 
-func (failingCaptureDriver) Close(context.Context) error { return errors.New("driver close failed") }
+func (d *captureTestDriver) Close(context.Context) error {
+	d.calls++
+	return d.err
+}
+
+type captureTestTransport struct {
+	binder.Transport
+	unregisters int
+}
+
+func (*captureTestTransport) RegisterReceiver(context.Context, binder.TransactionReceiver) uintptr {
+	return 42
+}
+
+func (t *captureTestTransport) UnregisterReceiver(context.Context, uintptr) error {
+	t.unregisters++
+	return nil
+}
+
+func (*captureTestTransport) CanUnregisterReceiver() bool { return true }
+
+func TestCaptureCloseRetainsResourcesWhileSerializationIsLeased(t *testing.T) {
+	var fds [2]int
+	if err := syscall.Pipe(fds[:]); err != nil {
+		t.Fatal(err)
+	}
+	defer syscall.Close(fds[1])
+	buffer := gralloc.NewOwnedBuffer(common.NativeHandle{Fds: []int32{int32(fds[0])}})
+	transport := &captureTestTransport{}
+	stub := binder.NewStubBinder(nil)
+	_, lease, err := binder.NewBinderSerializationContext(transport).AcquireLocalBinder(context.Background(), stub)
+	if err != nil {
+		t.Fatal(err)
+	}
+	driver := &captureTestDriver{}
+	s := &CaptureSession{stub: stub, buffers: []*gralloc.Buffer{buffer}, driver: driver}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	if err := s.Close(ctx); !errors.Is(err, context.Canceled) {
+		t.Fatalf("close with serialization lease: %v", err)
+	}
+	var stat syscall.Stat_t
+	if s.stub != stub || len(s.buffers) != 1 || s.driver != driver || driver.calls != 0 ||
+		transport.unregisters != 0 || syscall.Fstat(fds[0], &stat) != nil {
+		t.Fatal("close released resources while serialization was leased")
+	}
+	lease.Release()
+	if err := s.Close(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if s.stub != nil || s.buffers != nil || s.driver != nil || driver.calls != 1 ||
+		transport.unregisters != 1 || !errors.Is(syscall.Fstat(fds[0], &stat), syscall.EBADF) {
+		t.Fatal("retry did not release each resource")
+	}
+}
+
 func TestCaptureCloseContinuesAfterDriverError(t *testing.T) {
-	s := &CaptureSession{driver: failingCaptureDriver{}, stub: binder.NewStubBinder(nil)}
-	if err := s.Close(context.Background()); err == nil {
-		t.Fatal("expected driver error")
+	driver := &captureTestDriver{err: errors.New("driver close failed")}
+	s := &CaptureSession{driver: driver, stub: binder.NewStubBinder(nil)}
+	if err := s.Close(context.Background()); !errors.Is(err, driver.err) {
+		t.Fatalf("expected driver error, got %v", err)
 	}
 	if s.driver != nil || s.stub != nil {
 		t.Fatal("terminal driver or stub was retained")
 	}
-	if err := s.Close(context.Background()); err != nil {
-		t.Fatal(err)
+	if err := s.Close(context.Background()); err != nil || driver.calls != 1 {
+		t.Fatalf("terminal driver retried: calls=%d err=%v", driver.calls, err)
 	}
 }

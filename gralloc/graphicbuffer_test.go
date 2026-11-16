@@ -5,6 +5,7 @@ import (
 	"errors"
 	"testing"
 
+	common "github.com/AndroidGoLab/binder/android/hardware/common"
 	"github.com/AndroidGoLab/binder/parcel"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -103,7 +104,7 @@ func TestReadOwnedGraphicBufferDuplicatesBorrowedFD(t *testing.T) {
 	flags, err := unix.FcntlInt(uintptr(buf.Handle.Fds[0]), unix.F_GETFD, 0)
 	require.NoError(t, err)
 	require.NotZero(t, flags&unix.FD_CLOEXEC)
-	require.NoError(t, unix.Close(int(buf.Handle.Fds[0])))
+	require.NoError(t, buf.Close())
 	_, err = unix.FcntlInt(uintptr(fds[0]), unix.F_GETFD, 0)
 	require.NoError(t, err)
 }
@@ -121,6 +122,7 @@ func TestReadGraphicBufferReturnsBorrowedFD(t *testing.T) {
 	buf, err := ReadGraphicBuffer(p)
 	require.NoError(t, err)
 	require.Equal(t, int32(fds[0]), buf.Handle.Fds[0])
+	require.NoError(t, buf.Close())
 	_, err = unix.FcntlInt(uintptr(fds[0]), unix.F_GETFD, 0)
 	require.NoError(t, err)
 }
@@ -131,7 +133,6 @@ func TestReadGraphicBufferReturnsBorrowedFD(t *testing.T) {
 func TestReadOwnedGraphicBufferTransfersReceivedFD(t *testing.T) {
 	fds := make([]int, 2)
 	require.NoError(t, unix.Pipe(fds))
-	defer closeTestFD(t, fds[0])
 	defer closeTestFD(t, fds[1])
 	wire := graphicParcel(1, 0, nil)
 	wire.WriteFileDescriptor(int32(fds[0]))
@@ -141,6 +142,117 @@ func TestReadOwnedGraphicBufferTransfersReceivedFD(t *testing.T) {
 	require.Equal(t, int32(fds[0]), buf.Handle.Fds[0])
 	require.NoError(t, p.Close())
 	_, err = unix.FcntlInt(uintptr(fds[0]), unix.F_GETFD, 0)
+	require.NoError(t, err)
+	require.NoError(t, buf.Close())
+	_, err = unix.FcntlInt(uintptr(fds[0]), unix.F_GETFD, 0)
+	require.ErrorIs(t, err, unix.EBADF)
+}
+
+// TestReadGraphicBufferOwnsReceivedDescriptor checks that the nonduplicating
+// decoder retains ownership transferred by a received parcel.
+//
+// Example: closing either buffer copy closes a received descriptor once.
+func TestReadGraphicBufferOwnsReceivedDescriptor(t *testing.T) {
+	fds := make([]int, 2)
+	require.NoError(t, unix.Pipe(fds))
+	defer closeTestFD(t, fds[1])
+	wire := graphicParcel(1, 0, nil)
+	wire.WriteFileDescriptor(int32(fds[0]))
+	p := parcel.FromReceivedBytes(wire.Data(), wire.Objects())
+	b, err := ReadGraphicBuffer(p)
+	require.NoError(t, err)
+	alias := *b
+	require.NoError(t, p.Close())
+	require.NoError(t, alias.Close())
+	require.NoError(t, b.Close())
+	_, err = unix.FcntlInt(uintptr(fds[0]), unix.F_GETFD, 0)
+	require.ErrorIs(t, err, unix.EBADF)
+}
+
+// TestNewOwnedBufferSharesDescriptorOwnership verifies transfer from an
+// external handle is shared across buffer copies.
+//
+// Example: closing one copy consumes the transferred descriptor once.
+func TestNewOwnedBufferSharesDescriptorOwnership(t *testing.T) {
+	fds := make([]int, 2)
+	require.NoError(t, unix.Pipe(fds))
+	defer closeTestFD(t, fds[1])
+	b := NewOwnedBuffer(common.NativeHandle{Fds: []int32{int32(fds[0])}})
+	alias := *b
+	b.Handle.Fds = []int32{int32(fds[1])}
+	require.NoError(t, b.Close())
+	_, err := unix.FcntlInt(uintptr(fds[0]), unix.F_GETFD, 0)
+	require.ErrorIs(t, err, unix.EBADF)
+	reused, err := unix.FcntlInt(uintptr(fds[1]), unix.F_DUPFD, fds[0])
+	require.NoError(t, err)
+	defer closeTestFD(t, reused)
+	require.Equal(t, fds[0], reused)
+	require.NoError(t, alias.Close())
+	_, err = unix.FcntlInt(uintptr(reused), unix.F_GETFD, 0)
+	require.NoError(t, err)
+}
+
+// TestOwnedBufferAttemptsEveryDescriptor verifies terminal close errors do
+// not prevent later descriptors from being consumed.
+//
+// Example: a stale first descriptor does not leak the remaining descriptor.
+func TestOwnedBufferAttemptsEveryDescriptor(t *testing.T) {
+	fds := make([]int, 2)
+	require.NoError(t, unix.Pipe(fds))
+	b := NewOwnedBuffer(common.NativeHandle{Fds: []int32{int32(fds[0]), int32(fds[1])}})
+	alias := *b
+	require.NoError(t, unix.Close(fds[0]))
+	require.ErrorIs(t, b.Close(), unix.EBADF)
+	_, err := unix.FcntlInt(uintptr(fds[1]), unix.F_GETFD, 0)
+	require.ErrorIs(t, err, unix.EBADF)
+	require.NoError(t, alias.Close())
+}
+
+// TestOwnedGraphicBufferAliasCannotRedirectClose verifies ownership is
+// independent of mutable public descriptor metadata and shared by copies.
+//
+// Example: replacing a handle entry cannot close an unrelated descriptor.
+func TestOwnedGraphicBufferAliasCannotRedirectClose(t *testing.T) {
+	fds := make([]int, 2)
+	require.NoError(t, unix.Pipe(fds))
+	defer closeTestFD(t, fds[0])
+	defer closeTestFD(t, fds[1])
+	p := graphicParcel(1, 0, nil)
+	p.WriteFileDescriptor(int32(fds[0]))
+	buf, err := ReadOwnedGraphicBuffer(p)
+	require.NoError(t, err)
+	original := int(buf.Handle.Fds[0])
+	alias := *buf
+	buf.Handle.Fds[0] = int32(fds[1])
+	require.NoError(t, buf.Close())
+	_, err = unix.FcntlInt(uintptr(fds[1]), unix.F_GETFD, 0)
+	require.NoError(t, err)
+	_, err = unix.FcntlInt(uintptr(original), unix.F_GETFD, 0)
+	require.ErrorIs(t, err, unix.EBADF)
+	reused, err := unix.FcntlInt(uintptr(fds[0]), unix.F_DUPFD, original)
+	require.NoError(t, err)
+	defer closeTestFD(t, reused)
+	require.Equal(t, original, reused)
+	require.NoError(t, alias.Close())
+	_, err = unix.FcntlInt(uintptr(reused), unix.F_GETFD, 0)
+	require.NoError(t, err)
+}
+
+// TestLiteralBufferBorrowsDescriptors verifies that a public literal does not
+// acquire ownership of the descriptor numbers supplied in its handle.
+//
+// Example: a caller retains responsibility for closing borrowed descriptors.
+func TestLiteralBufferBorrowsDescriptors(t *testing.T) {
+	t.Parallel()
+	fds := make([]int, 2)
+	require.NoError(t, unix.Pipe(fds))
+	defer closeTestFD(t, fds[0])
+	defer closeTestFD(t, fds[1])
+	b := &Buffer{Handle: common.NativeHandle{Fds: []int32{int32(fds[0])}}}
+	alias := *b
+	require.NoError(t, b.Close())
+	require.NoError(t, alias.Close())
+	_, err := unix.FcntlInt(uintptr(fds[0]), unix.F_GETFD, 0)
 	require.NoError(t, err)
 }
 
@@ -174,4 +286,21 @@ func TestReadOwnedGraphicBufferFailurePreservesBorrowedFD(t *testing.T) {
 	require.NoError(t, err)
 	_, err = unix.Write(fds[1], []byte{1})
 	require.ErrorIs(t, err, unix.EPIPE)
+}
+
+// TestReadOwnedGraphicBufferReportsDuplicationFailure preserves the source
+// descriptor error when a borrowed handle cannot be duplicated.
+//
+// Example: a closed borrowed descriptor causes the decode to fail.
+func TestReadOwnedGraphicBufferReportsDuplicationFailure(t *testing.T) {
+	fds := make([]int, 2)
+	require.NoError(t, unix.Pipe(fds))
+	defer closeTestFD(t, fds[1])
+	p := graphicParcel(1, 0, nil)
+	p.WriteFileDescriptor(int32(fds[0]))
+	require.NoError(t, unix.Close(fds[0]))
+	_, err := ReadOwnedGraphicBuffer(p)
+	require.ErrorIs(t, err, unix.EBADF)
+	_, err = unix.FcntlInt(uintptr(fds[1]), unix.F_GETFD, 0)
+	require.NoError(t, err)
 }

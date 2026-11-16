@@ -109,6 +109,7 @@ type ahbOwner struct {
 	desc   ahbDesc
 	raw    []byte
 	fds    []int32
+	view   []int32
 	locked bool
 }
 
@@ -169,6 +170,9 @@ func (o *ahbOwner) close() (bool, error) {
 			errs = append(errs, err)
 		}
 		o.fds[i] = -1
+		if i < len(o.view) {
+			o.view[i] = -1
+		}
 	}
 	o.fds = nil
 	return true, errors.Join(errs...)
@@ -254,7 +258,7 @@ func allocateNativeRGBA(width, height int32, count int) (_ []*Buffer, result err
 			return nil, fmt.Errorf("AHardwareBuffer_allocate: %d", status)
 		}
 		o := &ahbOwner{lib: lib, ptr: ptr}
-		b := &Buffer{native: o}
+		b := &Buffer{native: o, owner: &bufferOwner{}}
 		buffers = append(buffers, b)
 		dp = unsafe.Pointer(&o.desc)
 		if err := lib.describe.call(nil, unsafe.Pointer(&ptr), unsafe.Pointer(&dp)); err != nil {
@@ -303,7 +307,10 @@ func allocateNativeRGBA(width, height int32, count int) (_ []*Buffer, result err
 			return nil, err
 		}
 		o.raw = append([]byte(nil), data...)
-		b.Handle = common.NativeHandle{Fds: o.fds, Ints: ints}
+		o.view = o.fds
+		o.fds = append([]int32(nil), o.fds...)
+		b.Handle = common.NativeHandle{Fds: o.view, Ints: ints}
+		b.owner.handleFDs = append([]int32(nil), o.fds...)
 		b.Width = d.Width
 		b.Height = d.Height
 		b.Stride = int32(d.Stride)

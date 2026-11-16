@@ -87,6 +87,39 @@ func TestAllocateClosesTransferredDescriptorsOnFailure(t *testing.T) {
 	require.NoError(t, err)
 }
 
+// TestParseAllocateResponseReportsRollbackCloseFailure preserves both the
+// descriptor-transfer failure and the failed cleanup of an acquired FD.
+//
+// Example: an already-closed first descriptor does not close an unacquired FD.
+func TestParseAllocateResponseReportsRollbackCloseFailure(t *testing.T) {
+	fds, err := unix.Socketpair(unix.AF_UNIX, unix.SOCK_STREAM, 0)
+	require.NoError(t, err)
+	defer // Release the descriptor that was never transferred.
+	//
+	// Example: keep the unacquired socket open until all assertions finish.
+	func() { require.NoError(t, unix.Close(fds[1])) }()
+	const handleOffset = 208
+	data := make([]byte, handleOffset+20)
+	for _, pos := range []int{12, 52, 100} {
+		binary.LittleEndian.PutUint32(data[pos:], binderTypePTR)
+	}
+	binary.LittleEndian.PutUint64(data[108:], handleOffset)
+	binary.LittleEndian.PutUint64(data[116:], 20)
+	binary.LittleEndian.PutUint32(data[handleOffset:], 12)
+	binary.LittleEndian.PutUint32(data[handleOffset+4:], 2)
+	binary.LittleEndian.PutUint32(data[handleOffset+12:], uint32(fds[0]))
+	binary.LittleEndian.PutUint32(data[handleOffset+16:], uint32(fds[1]))
+	setTestTopology(data, 20, 2)
+	reply := parcel.FromReceivedBytes(data, []uint64{12, 52, 100, 140}, handleOffset+12)
+	require.NoError(t, unix.Close(fds[0]))
+	_, err = ParseAllocateResponse(reply)
+	require.ErrorContains(t, err, "native_handle descriptor 1")
+	require.ErrorIs(t, err, unix.EBADF)
+	require.NoError(t, reply.Close())
+	_, err = unix.FcntlInt(uintptr(fds[1]), unix.F_GETFD, 0)
+	require.NoError(t, err)
+}
+
 func TestParseAllocateResponseReadsAllocatorError(t *testing.T) {
 	raw := make([]byte, 12)
 	binary.LittleEndian.PutUint32(raw[4:], 1)

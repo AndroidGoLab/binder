@@ -101,8 +101,8 @@ func (m *hidlMapper) LockBuffer(ctx context.Context, b *Buffer) ([]byte, error) 
 	// Fast path: mmap is available. The goldfish address space is backed
 	// by a PCI BAR, so we use copyFromMMIO (scalar loads) instead of
 	// copy() which uses AVX2 VMOVDQU that crashes on UC MMIO memory.
-	if b.MmapData != nil {
-		return copyFromMMIO(b.MmapData), nil
+	if data := b.MappedData(); data != nil {
+		return copyFromMMIO(data), nil
 	}
 
 	// Fallback: pread on the goldfish FD at the buffer's address space
@@ -115,18 +115,17 @@ func (m *hidlMapper) LockBuffer(ctx context.Context, b *Buffer) ([]byte, error) 
 // when mmap of the goldfish FD fails but the shared region was
 // successfully claimed.
 func (m *hidlMapper) preadGoldfishPixels(ctx context.Context, b *Buffer) ([]byte, error) {
-	if !b.goldfishClaimed {
+	claimed, fd, offset := b.goldfishState()
+	if !claimed {
 		return nil, fmt.Errorf("buffer not mmap'd and not a claimed goldfish buffer")
 	}
-
-	fd := int(b.Handle.Fds[0])
 	bufSize := b.BufferSize()
 	out := make([]byte, bufSize)
 
-	n, err := unix.Pread(fd, out, int64(b.goldfishOffset))
+	n, err := unix.Pread(fd, out, int64(offset))
 	if err != nil {
 		return nil, fmt.Errorf("pread goldfish fd=%d offset=0x%x size=%d: %w",
-			fd, b.goldfishOffset, bufSize, err)
+			fd, offset, bufSize, err)
 	}
 	logger.Debugf(ctx, "pread goldfish buffer: %d/%d bytes read", n, bufSize)
 

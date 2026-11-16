@@ -350,10 +350,14 @@ func ParseAllocateResponse(p *parcel.Parcel) (*AllocateResult, error) {
 	for i := range numFds {
 		fd, err := p.TakeReceivedFileDescriptor(int(nativeHandleBufPtr) + offset)
 		if err != nil {
+			var errs []error
+			errs = append(errs, fmt.Errorf("native_handle descriptor %d: %w", i, err))
 			for _, taken := range result.Fds[:i] {
-				_ = os.NewFile(uintptr(taken), "hidl descriptor").Close()
+				if closeErr := os.NewFile(uintptr(taken), "hidl descriptor").Close(); closeErr != nil {
+					errs = append(errs, fmt.Errorf("close acquired descriptor %d: %w", taken, closeErr))
+				}
 			}
-			return nil, fmt.Errorf("native_handle descriptor %d: %w", i, err)
+			return nil, errors.Join(errs...)
 		}
 		result.Fds[i] = fd
 		offset += wireWordSize

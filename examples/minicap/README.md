@@ -70,6 +70,14 @@ versions or incompatible builds are rejected. Android 14 capture and socket
 streaming have been exercised on a Pixel 6a; Android 10 native-buffer capture
 has not been verified on hardware.
 
+Allocated graphics buffers share resource ownership across copies. Close them
+only after the producer and frame leases stop. `Handle` fields are borrowed
+metadata, not independently owned descriptors; `gralloc.NewOwnedBuffer`
+transfers externally acquired descriptors, while buffer literals borrow them.
+Mapped views from `MappedData` are borrowed until `Munmap` or `Close`; callers
+must exclude those operations while using a view. Retry a retryable cleanup
+failure while the owner retains resources; never close descriptors independently.
+
 A Linux arm64 build (`GOOS=linux`) uses the existing vendor-specific allocator
 backends for the Android 14 r35 Pixel gchips layout, Android 10 Qualcomm SDM845
 linear ION layout, and the tested Rockchip Bifrost gralloc3 ABI. Unknown layouts

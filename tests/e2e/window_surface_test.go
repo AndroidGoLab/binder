@@ -1014,6 +1014,10 @@ func TestWindowSurface_SurfaceComposer_CaptureLayersSync(t *testing.T) {
 		requireOrSkip(t, err)
 	}
 
+	defer // Release the capture even when it has no primary buffer.
+	//
+	// Example: close an optional gain map or fence after capture.
+	func() { require.NoError(t, result.Close()) }()
 	buf := result.Buffer
 	if buf == nil {
 		t.Logf("capture returned nil buffer (effect layer has no content)")
@@ -1032,8 +1036,6 @@ func TestWindowSurface_SurfaceComposer_CaptureLayersSync(t *testing.T) {
 	mmapErr := buf.Mmap()
 	if mmapErr != nil {
 		t.Logf("Mmap failed (may be expected on some allocators): %v", mmapErr)
-	} else {
-		defer buf.Munmap()
 	}
 
 	pixels, err := buf.ReadPixels(ctx)

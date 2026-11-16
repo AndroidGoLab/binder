@@ -11,6 +11,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -23,7 +24,10 @@ import (
 	"github.com/AndroidGoLab/binder/servicemanager"
 )
 
-func run(ctx context.Context) error {
+// run captures one camera frame and reports cleanup failures.
+//
+// Example: run the capture with a background context.
+func run(ctx context.Context) (_err error) {
 	const (
 		cameraID = "0"
 		width    = 640
@@ -34,7 +38,14 @@ func run(ctx context.Context) error {
 	if err != nil {
 		return fmt.Errorf("open: %w", err)
 	}
-	defer drv.Close(ctx)
+	session := &camera.Session{Connection: drv}
+	defer
+		// Close with a fresh context and retain any pending cleanup error.
+		//
+		// Example: preserve the driver if camera disconnect fails.
+		func() {
+			_err = errors.Join(_err, session.Close(context.Background()))
+		}()
 
 	transport, err := versionaware.NewTransport(ctx, drv, 0)
 	if err != nil {
@@ -43,6 +54,9 @@ func run(ctx context.Context) error {
 	sm := servicemanager.New(transport)
 
 	cam, err := camera.Connect(ctx, sm, transport, cameraID)
+	if cam != nil {
+		session.Device = cam
+	}
 	if err != nil {
 		// ServiceSpecific code 3 = ERROR_CAMERA_DISCONNECTED: the HAL
 		// is registered but the camera device is not available (common
@@ -54,7 +68,6 @@ func run(ctx context.Context) error {
 		}
 		return fmt.Errorf("connect: %w", err)
 	}
-	defer cam.Close(ctx)
 
 	if err := cam.ConfigureStream(ctx, width, height, camera.FormatYCbCr420); err != nil {
 		return fmt.Errorf("configure stream: %w", err)

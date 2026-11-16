@@ -4,6 +4,7 @@ package gralloc
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"unsafe"
@@ -15,7 +16,10 @@ import (
 	"golang.org/x/sys/unix"
 )
 
-// Buffer holds a gralloc-allocated buffer with its NativeHandle.
+// Buffer describes a gralloc buffer. Literal handles borrow their descriptors;
+// use NewOwnedBuffer to transfer ownership to a state shared by copies.
+//
+// Example: close an allocated buffer only after its consumers stop using it.
 type Buffer struct {
 	native nativeBuffer
 	Handle common.NativeHandle
@@ -25,25 +29,24 @@ type Buffer struct {
 	Format int32
 	Usage  uint64
 
-	// MmapData holds a persistent mmap of the dmabuf, set by Mmap().
-	// Keeping it mapped avoids mmap/munmap syscalls per frame read.
-	MmapData []byte
+	// owner shares resource lifetime across copies of a constructed Buffer.
+	owner *bufferOwner
+}
 
-	// dmaBufSynced tracks whether DMA-BUF CPU access was started via
-	// ioctl, so Munmap can end it.
-	dmaBufSynced bool
-
-	// mmapFull holds the full mmap'd region when MmapData is a sub-slice
-	// (e.g., goldfish buffers where the data starts at an in-page offset).
-	// Munmap uses this for the actual munmap syscall.
-	mmapFull []byte
-
-	// goldfishClaimed tracks whether a goldfish address space region
-	// was claimed, so Munmap can unclaim it.
-	goldfishClaimed       bool
-	goldfishClaimedFD     int
-	goldfishClaimedOffset uint64 // page-aligned offset passed to claimShared
-	goldfishOffset        uint64 // raw buffer offset within the address space
+// bufferMapping holds the resources acquired for CPU mapping.
+//
+// Example: retain a claim after a failed mmap until it can be released.
+type bufferMapping struct {
+	data             []byte
+	full             []byte
+	synced           bool
+	syncFD           int
+	syncErr          error
+	goldfishClaimed  bool
+	goldfishFD       int
+	goldfishOffset   uint64
+	goldfishPage     uint64
+	unclaimErr       error
 }
 
 // BufferSize returns the buffer size in bytes based on dimensions and
@@ -84,15 +87,22 @@ const (
 	dmaBufIoctlSync = 0x40086200
 )
 
-// dmaBufSync issues DMA_BUF_IOCTL_SYNC. The ioctl expects a pointer to
-// a uint64 flags field (struct dma_buf_sync).
+// dmaBufSync issues DMA_BUF_IOCTL_SYNC, restarting the documented transient errors.
+//
+// Example: begin CPU access before mapping a DMA-BUF.
 func dmaBufSync(fd int, flags uint64) error {
-	_, _, errno := unix.Syscall(unix.SYS_IOCTL, uintptr(fd),
-		uintptr(dmaBufIoctlSync), uintptr(unsafe.Pointer(&flags)))
-	if errno != 0 {
-		return errno
+	for {
+		_, _, errno := unix.Syscall(unix.SYS_IOCTL, uintptr(fd),
+			uintptr(dmaBufIoctlSync), uintptr(unsafe.Pointer(&flags)))
+		switch errno {
+		case 0:
+			return nil
+		case unix.EINTR, unix.EAGAIN:
+			continue
+		default:
+			return errno
+		}
 	}
-	return nil
 }
 
 // dmaBufBeginCPUAccess tells the kernel we intend to access the
@@ -102,8 +112,10 @@ func dmaBufBeginCPUAccess(fd int) error {
 }
 
 // dmaBufEndCPUAccess releases CPU access to the DMA-BUF.
-func dmaBufEndCPUAccess(fd int) {
-	_ = dmaBufSync(fd, dmaBufSyncRead|dmaBufSyncEnd)
+//
+// Example: finish a synchronized mapping before closing its descriptor.
+func dmaBufEndCPUAccess(fd int) error {
+	return dmaBufSync(fd, dmaBufSyncRead|dmaBufSyncEnd)
 }
 
 // goldfishIntsOffsetMmapedOffset is the index into the native handle's
@@ -117,22 +129,58 @@ const goldfishIntsOffsetMmapedOffset = 7
 // size. This matches the cb_handle_30_t layout: ints[5] = allocSize.
 const goldfishIntsOffsetAllocSize = 5
 
+// GoldfishMappingError reports a failed mmap after a goldfish region was claimed.
+//
+// Example: use pread only when this error wraps an expected EPERM.
+type GoldfishMappingError struct {
+	Err error
+}
+
+// Error describes the failed goldfish mapping.
+//
+// Example: log the mapping failure with its native cause.
+func (e *GoldfishMappingError) Error() string { return e.Err.Error() }
+
+// Unwrap returns the underlying mapping error.
+//
+// Example: identify an EPERM mapping rejection with errors.Is.
+func (e *GoldfishMappingError) Unwrap() error { return e.Err }
+
 // Mmap creates a persistent mmap of this buffer's dmabuf FD.
 // It tries several flag combinations to handle different allocator
 // backends (AIDL gralloc, HIDL gralloc, dma-buf heap, memfd).
 // On kernel 6.6+, DMA-BUF mmap requires a prior SYNC ioctl.
-// The MmapData field can then be read directly. Call Munmap to release.
+// MappedData returns a borrowed view. Call Munmap to release it.
 //
 // For goldfish emulator buffers (/dev/goldfish_address_space), the FD
 // requires claiming a shared region via ioctl and mmapping at the
 // buffer's address space offset. ReadPixels() then uses IMapper.lock()
 // via hwbinder to trigger rcReadColorBuffer (host GPU readback) before
 // copying from the mmap'd region.
+//
+// Example: map once before reading a sequence of frames.
 func (b *Buffer) Mmap() error {
-	if len(b.Handle.Fds) == 0 {
+	if b.owner == nil {
+		b.owner = &bufferOwner{handleFDs: append([]int32(nil), b.Handle.Fds...)}
+	}
+	b.owner.mu.Lock()
+	defer b.owner.mu.Unlock()
+	if b.owner.closed {
+		return fmt.Errorf("map closed buffer")
+	}
+	mapping := &b.owner.mapping
+	if mapping.data != nil {
+		return nil
+	}
+	if mapping.synced || mapping.goldfishClaimed {
+		if err := b.munmapLocked(); err != nil {
+			return err
+		}
+	}
+	if len(b.owner.handleFDs) == 0 {
 		return fmt.Errorf("no FDs in gralloc buffer")
 	}
-	fd := int(b.Handle.Fds[0])
+	fd := int(b.owner.handleFDs[0])
 	bufSize := b.BufferSize()
 
 	// Goldfish emulator: gralloc buffers use /dev/goldfish_address_space
@@ -145,26 +193,31 @@ func (b *Buffer) Mmap() error {
 
 	// Standard path: try mmap at offset 0, then with DMA-BUF sync
 	// (required for DMA-BUFs on kernel 6.6+).
+	var lastErr error
 	for _, withSync := range []bool{false, true} {
 		if withSync {
 			if err := dmaBufBeginCPUAccess(fd); err != nil {
-				continue
+				return fmt.Errorf("begin DMA-BUF CPU access after mmap failure: %w", errors.Join(lastErr, err))
 			}
-			b.dmaBufSynced = true
+			mapping.synced = true
+			mapping.syncFD = fd
 		}
 		for _, strategy := range mmapStrategies {
 			data, err := unix.Mmap(fd, 0, bufSize, strategy.prot, strategy.flags)
 			if err == nil {
-				b.MmapData = data
+				mapping.full = data
+				mapping.data = data
 				return nil
 			}
+			lastErr = err
 		}
 		if withSync {
-			dmaBufEndCPUAccess(fd)
-			b.dmaBufSynced = false
+			if err := b.munmapLocked(); err != nil {
+				return fmt.Errorf("cleanup failed mmap: %w", err)
+			}
 		}
 	}
-	return fmt.Errorf("mmap fd=%d size=%d: all strategies failed", fd, bufSize)
+	return fmt.Errorf("mmap fd=%d size=%d: %w", fd, bufSize, lastErr)
 }
 
 // mmapGoldfish maps a goldfish address space buffer by claiming the
@@ -208,32 +261,32 @@ func (b *Buffer) mmapGoldfish(fd int, bufSize int) error {
 	if err := goldfishClaimShared(fd, pageOffset, claimSize); err != nil {
 		return fmt.Errorf("goldfish claimShared offset=0x%x size=%d: %w", pageOffset, claimSize, err)
 	}
-	b.goldfishClaimed = true
-	b.goldfishClaimedFD = fd
-	b.goldfishClaimedOffset = pageOffset
-	b.goldfishOffset = offset
+	mapping := &b.owner.mapping
+	mapping.goldfishClaimed = true
+	mapping.goldfishFD = fd
+	mapping.goldfishPage = pageOffset
+	mapping.goldfishOffset = offset
 
 	// Try mmap strategies at the goldfish offset.
 	var lastErr error
 	for _, strategy := range mmapStrategies {
 		data, err := unix.Mmap(fd, int64(pageOffset), int(mapLen), strategy.prot, strategy.flags)
 		if err == nil {
-			// Save the full mmap region for proper munmap later, and
-			// expose only the buffer data sub-slice via MmapData.
-			b.mmapFull = data
-			b.MmapData = data[inPageOffset : inPageOffset+uint64(bufSize)]
+			// Retain the base mapping separately from the visible view.
+			mapping.full = data
+			mapping.data = data[inPageOffset : inPageOffset+uint64(bufSize)]
 			return nil
 		}
 		lastErr = err
 	}
 
-	return fmt.Errorf("goldfish mmap fd=%d pageOffset=0x%x mapLen=%d claimOffset=0x%x claimSize=%d allocSize=%d: %w",
-		fd, pageOffset, mapLen, pageOffset, claimSize, allocSize, lastErr)
+	return &GoldfishMappingError{Err: fmt.Errorf("goldfish mmap fd=%d pageOffset=0x%x mapLen=%d claimOffset=0x%x claimSize=%d allocSize=%d: %w",
+		fd, pageOffset, mapLen, pageOffset, claimSize, allocSize, lastErr)}
 }
 
 // ReadPixels returns the buffer pixel data.
 //
-// For non-goldfish buffers (memfd, dma-buf heap), a copy of MmapData is
+// For non-goldfish buffers (memfd, dma-buf heap), a copy of the mapped data is
 // returned directly.
 //
 // For goldfish emulator buffers, the pixel data lives in host GPU memory
@@ -250,7 +303,8 @@ func (b *Buffer) mmapGoldfish(fd int, bufSize int) error {
 func (b *Buffer) ReadPixels(ctx context.Context) ([]byte, error) {
 	// Goldfish buffers require an IMapper lock cycle to fetch pixel data
 	// from the host GPU into the shared address space memory.
-	if b.goldfishClaimed {
+	claimed, _, _ := b.goldfishState()
+	if claimed {
 		mapper, err := GetMapper(ctx)
 		if err == nil {
 			pixels, lockErr := mapper.LockBuffer(ctx, b)
@@ -267,19 +321,20 @@ func (b *Buffer) ReadPixels(ctx context.Context) ([]byte, error) {
 		// buffer is mmap'd, the camera HAL has already rendered frame
 		// data into the goldfish shared memory via the host GPU before
 		// queueing the buffer back. Read directly from the mmap.
-		if b.MmapData != nil {
-			return copyFromMMIO(b.MmapData), nil
+		if data := b.MappedData(); data != nil {
+			return copyFromMMIO(data), nil
 		}
 
 		return b.preadGoldfish(ctx)
 	}
 
-	if b.MmapData == nil {
+	data := b.MappedData()
+	if data == nil {
 		return nil, fmt.Errorf("buffer not mmap'd; call Mmap() first")
 	}
 
-	out := make([]byte, len(b.MmapData))
-	copy(out, b.MmapData)
+	out := make([]byte, len(data))
+	copy(out, data)
 	return out, nil
 }
 
@@ -293,11 +348,14 @@ func (b *Buffer) ReadPixels(ctx context.Context) ([]byte, error) {
 // returns a "kernel status error" so that the E2E test harness skips
 // rather than fails.
 func (b *Buffer) preadGoldfish(ctx context.Context) ([]byte, error) {
-	fd := int(b.Handle.Fds[0])
+	claimed, fd, offset := b.goldfishState()
+	if !claimed {
+		return nil, fmt.Errorf("goldfish buffer is not claimed")
+	}
 	bufSize := b.BufferSize()
 	out := make([]byte, bufSize)
 
-	n, err := unix.Pread(fd, out, int64(b.goldfishOffset))
+	n, err := unix.Pread(fd, out, int64(offset))
 	if err != nil {
 		// Wrap with "kernel status error" so requireOrSkip triggers a
 		// skip: goldfish_address_space does not support CPU readback
@@ -430,35 +488,93 @@ func goldfishClaimShared(fd int, offset uint64, size uint64) error {
 	return nil
 }
 
-// goldfishUnclaimShared releases a previously claimed shared block.
-// Tries both _IOWR and _IOW variants for kernel compatibility.
-func goldfishUnclaimShared(fd int, offset uint64) {
+// goldfishUnclaimShared releases a previously claimed region.
+//
+// Example: release a claim after unmapping the address space.
+func goldfishUnclaimShared(fd int, offset uint64) error {
 	_, _, errno := unix.Syscall(unix.SYS_IOCTL, uintptr(fd),
 		uintptr(goldfishIoctlUnclaimSharedIOWR), uintptr(unsafe.Pointer(&offset)))
 	if errno == unix.ENOTTY {
-		_, _, _ = unix.Syscall(unix.SYS_IOCTL, uintptr(fd),
+		_, _, errno = unix.Syscall(unix.SYS_IOCTL, uintptr(fd),
 			uintptr(goldfishIoctlUnclaimSharedIOW), uintptr(unsafe.Pointer(&offset)))
 	}
+	if errno != 0 {
+		return errno
+	}
+	return nil
 }
 
-// Munmap releases the persistent mmap created by Mmap.
-func (b *Buffer) Munmap() {
-	if b.mmapFull != nil {
-		// Goldfish path: MmapData is a sub-slice of mmapFull, so
-		// munmap the full region instead.
-		_ = unix.Munmap(b.mmapFull)
-		b.mmapFull = nil
-		b.MmapData = nil
-	} else if b.MmapData != nil {
-		_ = unix.Munmap(b.MmapData)
-		b.MmapData = nil
+// MappedData returns a borrowed view valid until Munmap or Close.
+// The caller must exclude those operations while using the returned slice.
+//
+// Example: read a mapped frame before releasing the buffer.
+func (b *Buffer) MappedData() []byte {
+	if b == nil || b.owner == nil {
+		return nil
 	}
-	if b.dmaBufSynced && len(b.Handle.Fds) > 0 {
-		dmaBufEndCPUAccess(int(b.Handle.Fds[0]))
-		b.dmaBufSynced = false
+	b.owner.mu.Lock()
+	defer b.owner.mu.Unlock()
+	return b.owner.mapping.data
+}
+
+// goldfishState reports the shared claim used for pixel readback.
+//
+// Example: use the claimed offset for a pread fallback.
+func (b *Buffer) goldfishState() (bool, int, uint64) {
+	if b == nil || b.owner == nil {
+		return false, 0, 0
 	}
-	if b.goldfishClaimed {
-		goldfishUnclaimShared(b.goldfishClaimedFD, b.goldfishClaimedOffset)
-		b.goldfishClaimed = false
+	b.owner.mu.Lock()
+	defer b.owner.mu.Unlock()
+	m := &b.owner.mapping
+	return m.goldfishClaimed, m.goldfishFD, m.goldfishOffset
+}
+
+// Munmap releases the mapping and its associated CPU access resources.
+// The caller must exclude use of borrowed MappedData views during release.
+//
+// Example: release a persistent mapping before closing its buffer.
+func (b *Buffer) Munmap() error {
+	if b == nil || b.owner == nil {
+		return nil
 	}
+	b.owner.mu.Lock()
+	defer b.owner.mu.Unlock()
+	return b.munmapLocked()
+}
+
+// munmapLocked releases resources in dependency order under owner.mu.
+// Unknown ioctl failures have ambiguous effects and cannot be retried safely.
+//
+// Example: retain descriptors when mapping cleanup has not completed.
+func (b *Buffer) munmapLocked() error {
+	m := &b.owner.mapping
+	if m.full != nil {
+		if err := unix.Munmap(m.full); err != nil {
+			return fmt.Errorf("munmap buffer: %w", err)
+		}
+		m.full = nil
+		m.data = nil
+	}
+	if m.synced {
+		if m.syncErr != nil {
+			return m.syncErr
+		}
+		if err := dmaBufEndCPUAccess(m.syncFD); err != nil {
+			m.syncErr = fmt.Errorf("end DMA-BUF CPU access: %w", err)
+			return m.syncErr
+		}
+		m.synced = false
+	}
+	if m.goldfishClaimed {
+		if m.unclaimErr != nil {
+			return m.unclaimErr
+		}
+		if err := goldfishUnclaimShared(m.goldfishFD, m.goldfishPage); err != nil {
+			m.unclaimErr = fmt.Errorf("unclaim goldfish region: %w", err)
+			return m.unclaimErr
+		}
+		m.goldfishClaimed = false
+	}
+	return nil
 }

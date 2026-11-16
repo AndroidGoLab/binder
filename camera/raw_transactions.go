@@ -2,6 +2,7 @@ package camera
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	fwkDevice "github.com/AndroidGoLab/binder/android/frameworks/cameraservice/device"
@@ -19,8 +20,18 @@ func CreateStreamWithSurface(
 	igbpStub *binder.StubBinder,
 	width int32,
 	height int32,
-) (int32, error) {
+) (_ int32, _err error) {
 	data := parcel.New()
+	capabilities := binder.ProtocolCapabilitiesFromBinder(deviceUser.AsBinder())
+	data.SetTargetAPILevel(capabilities.APILevel)
+	data.SetDisplayInfoWireProfile(capabilities.DisplayInfoWireProfile)
+	defer
+		// Recycle the request to release its local producer registration lease.
+		//
+		// Example: allow producer unregistration after stream creation fails.
+		func() {
+			_err = errors.Join(_err, data.Recycle())
+		}()
 	data.WriteInterfaceToken(fwkDevice.DescriptorICameraDeviceUser)
 
 	data.WriteInt32(1) // non-null OutputConfiguration
@@ -43,8 +54,12 @@ func CreateStreamWithSurface(
 	data.WriteString16("GoCamera")
 	data.WriteInt32(0)           // isSingleBuffered
 	data.WriteUint32(0x62717565) // USE_BUFFER_QUEUE
-	binder.WriteBinderToParcel(ctx, data, igbpStub, transport)
-	data.WriteNullStrongBinder() // surfaceControlHandle: null
+	if err := binder.WriteBinderToParcel(ctx, data, igbpStub, transport); err != nil {
+		return 0, fmt.Errorf("write surface binder: %w", err)
+	}
+	if err := binder.WriteBinderToParcel(ctx, data, nil, transport); err != nil {
+		return 0, fmt.Errorf("write surface control binder: %w", err)
+	}
 
 	parcel.WriteParcelableFooter(data, headerPos)
 
@@ -130,7 +145,7 @@ func SubmitRequest(
 	data.WriteInterfaceToken(fwkDevice.DescriptorICameraDeviceUser)
 	data.WriteInt32(1) // requestList: array of 1
 	data.WriteInt32(1) // non-null indicator
-	if err := captureReq.MarshalParcel(data); err != nil {
+	if err := captureReq.MarshalParcel(ctx, data); err != nil {
 		return result, fmt.Errorf("marshal: %w", err)
 	}
 	data.WriteBool(isRepeating)

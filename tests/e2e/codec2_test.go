@@ -901,12 +901,12 @@ func testCodec2HIDL_EncodeAVC(t *testing.T) {
 	}
 	t.Logf("AVC gralloc buffer: fds=%d ints=%d stride=%d",
 		len(buf.Handle.Fds), len(buf.Handle.Ints), buf.Stride)
-	t.Cleanup(func() {
-		buf.Munmap()
-		for _, fd := range buf.Handle.Fds {
-			unix.Close(int(fd))
-		}
-	})
+	t.Cleanup( // Release the buffer after the encoder is finished.
+		//
+		// Example: close its mapping and descriptor together.
+		func() {
+			require.NoError(t, buf.Close())
+		})
 
 	// Try to mmap and write gray YUV data. On goldfish emulators mmap
 	// may fail; the encoder can still import the handle directly.
@@ -917,7 +917,7 @@ func testCodec2HIDL_EncodeAVC(t *testing.T) {
 		// Use CopyToMMIO instead of copy(): goldfish address space is
 		// backed by a PCI BAR (UC MMIO), and Go's copy() emits AVX2
 		// VMOVDQU instructions that cause SIGSEGV on UC memory.
-		n := gralloc.CopyToMMIO(buf.MmapData, grayFrame)
+		n := gralloc.CopyToMMIO(buf.MappedData(), grayFrame)
 		t.Logf("AVC: wrote %d bytes of gray YUV to gralloc buffer", n)
 	}
 

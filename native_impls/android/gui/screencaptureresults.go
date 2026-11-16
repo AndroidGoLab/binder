@@ -34,6 +34,7 @@ type ScreenCaptureResults struct {
 type screenCaptureOwner struct {
 	mu         sync.Mutex
 	closed     bool
+	released   bool
 	fenceOwned bool
 }
 
@@ -43,6 +44,7 @@ var _ parcel.Parcelable = (*ScreenCaptureResults)(nil)
 //
 // Example: results are received from SurfaceFlinger, not sent to it.
 func (s *ScreenCaptureResults) MarshalParcel(
+	_ context.Context,
 	p *parcel.Parcel,
 ) error {
 	return fmt.Errorf("ScreenCaptureResults.MarshalParcel: not implemented")
@@ -58,7 +60,7 @@ func (s *ScreenCaptureResults) Close() error {
 	}
 	s.owner.mu.Lock()
 	defer s.owner.mu.Unlock()
-	if s.owner.closed {
+	if s.owner.released {
 		return nil
 	}
 	s.owner.closed = true
@@ -72,15 +74,15 @@ func (s *ScreenCaptureResults) Close() error {
 		if buffer == nil {
 			continue
 		}
-		buffer.Munmap()
-		for _, fd := range buffer.Handle.Fds {
-			errs = append(errs, unix.Close(int(fd)))
-		}
-		buffer.Handle.Fds = nil
+		errs = append(errs, buffer.Close())
 	}
-	s.Buffer = nil
-	s.GainMap = nil
-	return errors.Join(errs...)
+	err := errors.Join(errs...)
+	if err == nil {
+		s.owner.released = true
+		s.Buffer = nil
+		s.GainMap = nil
+	}
+	return err
 }
 
 // UnmarshalParcel decodes a capture result and takes ownership of its descriptors.

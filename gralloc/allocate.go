@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
+	common "github.com/AndroidGoLab/binder/android/hardware/common"
 	"github.com/AndroidGoLab/binder/android/hardware/graphics/allocator"
 	gfxCommon "github.com/AndroidGoLab/binder/android/hardware/graphics/common"
-	common "github.com/AndroidGoLab/binder/android/hardware/common"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/gralloc/dmaheap"
 	"github.com/AndroidGoLab/binder/gralloc/hidlalloc"
@@ -93,14 +93,14 @@ func allocateAIDL(
 		return nil, fmt.Errorf("Allocate2 returned 0 buffers")
 	}
 
-	return &Buffer{
+	return ownBuffer(&Buffer{
 		Handle: result.Buffers[0],
 		Stride: result.Stride,
 		Width:  uint32(width),
 		Height: uint32(height),
 		Format: int32(format),
 		Usage:  uint64(usage),
-	}, nil
+	}), nil
 }
 
 // allocateHIDL attempts allocation via the HIDL gralloc 3.0 IAllocator.
@@ -149,7 +149,7 @@ func allocateHIDL(
 		return nil, fmt.Errorf("HIDL allocate returned error: %d", result.Error)
 	}
 
-	return &Buffer{
+	return ownBuffer(&Buffer{
 		Handle: common.NativeHandle{
 			Fds:  result.Fds,
 			Ints: result.Ints,
@@ -159,7 +159,7 @@ func allocateHIDL(
 		Height: uint32(height),
 		Format: int32(format),
 		Usage:  uint64(usage),
-	}, nil
+	}), nil
 }
 
 // allocateDmaBufHeap allocates a buffer from /dev/dma_heap/system.
@@ -175,7 +175,7 @@ func allocateDmaBufHeap(
 		return nil, fmt.Errorf("dma_heap allocate: %w", err)
 	}
 
-	return &Buffer{
+	return ownBuffer(&Buffer{
 		Handle: common.NativeHandle{
 			Fds:  []int32{fd},
 			Ints: []int32{},
@@ -185,7 +185,7 @@ func allocateDmaBufHeap(
 		Height: uint32(height),
 		Format: int32(format),
 		Usage:  uint64(usage),
-	}, nil
+	}), nil
 }
 
 // allocateMemfd allocates a buffer using memfd_create (last resort fallback).
@@ -206,7 +206,7 @@ func allocateMemfd(
 		return nil, fmt.Errorf("ftruncate: %w", err)
 	}
 
-	return &Buffer{
+	return ownBuffer(&Buffer{
 		Handle: common.NativeHandle{
 			Fds:  []int32{int32(fd)},
 			Ints: []int32{},
@@ -216,7 +216,7 @@ func allocateMemfd(
 		Height: uint32(height),
 		Format: int32(format),
 		Usage:  uint64(usage),
-	}, nil
+	}), nil
 }
 
 // BytesPerPixel returns the bytes per pixel for common formats.

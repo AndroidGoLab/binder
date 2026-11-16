@@ -143,7 +143,13 @@ func (s *CaptureSession) TryNext() (*igbp.Frame, bool) {
 }
 
 // Close stops capture and frees resources after all frame leases are released.
-// If teardown fails, it can be retried with a fresh context.
+// A failure before driver shutdown retains the failed stage and its downstream
+// resources. Retry only when that stage permits it. Registration-release
+// cancellation or deadline expiry permits another attempt; other registration
+// errors are cached and leave downstream cleanup blocked. Driver Close is
+// attempted once and is terminal even when it returns an error.
+//
+// Example: retry a canceled registration drain with a fresh context.
 func (s *CaptureSession) Close(ctx context.Context) error {
 	s.closing = true
 	if s.display != nil {
@@ -158,6 +164,12 @@ func (s *CaptureSession) Close(ctx context.Context) error {
 		}
 		s.producer = nil
 	}
+	if s.stub != nil {
+		if err := s.stub.Release(ctx); err != nil {
+			return err
+		}
+		s.stub = nil
+	}
 	if s.buffers != nil {
 		if err := gralloc.CloseBuffers(s.buffers); err != nil {
 			return err
@@ -168,12 +180,6 @@ func (s *CaptureSession) Close(ctx context.Context) error {
 	if s.driver != nil {
 		closeErr = s.driver.Close(ctx)
 		s.driver = nil
-	}
-	if s.stub != nil {
-		if err := s.stub.Release(ctx); err != nil {
-			return errors.Join(closeErr, err)
-		}
-		s.stub = nil
 	}
 	return closeErr
 }

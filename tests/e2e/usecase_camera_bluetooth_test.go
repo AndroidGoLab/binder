@@ -20,6 +20,7 @@ import (
 	"context"
 	"os"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -34,6 +35,7 @@ import (
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/binder/versionaware"
 	"github.com/AndroidGoLab/binder/camera"
+	"github.com/AndroidGoLab/binder/kernelbinder"
 	"github.com/AndroidGoLab/binder/parcel"
 	"github.com/AndroidGoLab/binder/servicemanager"
 )
@@ -41,6 +43,41 @@ import (
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
+
+// pendingCameraSessions keeps failed test cleanup reachable for retry.
+//
+// Example: retain a driver when a camera disconnect is interrupted.
+var pendingCameraSessions struct {
+	sync.Mutex
+	sessions []*camera.Session
+}
+
+// openCameraSession retains the driver until camera cleanup succeeds.
+//
+// Example: use it instead of openBinderLarge for camera.Device tests.
+func openCameraSession(t *testing.T) (*versionaware.Transport, *camera.Session) {
+	t.Helper()
+	ctx := context.Background()
+	driver, err := kernelbinder.Open(ctx, binder.WithMapSize(4*1024*1024))
+	requireOrSkip(t, err)
+	session := &camera.Session{Connection: driver}
+	t.Cleanup(
+		// Report and retain any camera session that cannot yet close.
+		//
+		// Example: keep its driver reachable after disconnect fails.
+		func() {
+			if err := session.Close(context.Background()); err != nil {
+				pendingCameraSessions.Lock()
+				pendingCameraSessions.sessions = append(pendingCameraSessions.sessions, session)
+				pendingCameraSessions.Unlock()
+				t.Errorf("camera session cleanup: %v", err)
+			}
+		},
+	)
+	transport, err := versionaware.NewTransport(ctx, driver, 0)
+	requireOrSkip(t, err)
+	return transport, session
+}
 
 // discoverCameraID queries the framework camera service to find the first
 // available camera ID. This avoids hardcoding a camera ID that may differ
@@ -228,13 +265,15 @@ func TestUseCase24_CameraFrameCapture(t *testing.T) {
 	)
 
 	ctx := context.Background()
-	transport := openBinderLarge(t)
+	transport, session := openCameraSession(t)
 	sm := servicemanager.New(transport)
 
 	cameraID := discoverCameraID(ctx, t, sm)
 	cam, err := camera.Connect(ctx, sm, transport, cameraID)
+	if cam != nil {
+		session.Device = cam
+	}
 	requireOrSkip(t, err)
-	defer cam.Close(ctx)
 	t.Log("Camera connected")
 
 	err = cam.ConfigureStream(ctx, width, height, camera.FormatYCbCr420)
@@ -273,13 +312,15 @@ func TestUseCase25_QRScannerDaemon(t *testing.T) {
 	)
 
 	ctx := context.Background()
-	transport := openBinderLarge(t)
+	transport, session := openCameraSession(t)
 	sm := servicemanager.New(transport)
 
 	cameraID := discoverCameraID(ctx, t, sm)
 	cam, err := camera.Connect(ctx, sm, transport, cameraID)
+	if cam != nil {
+		session.Device = cam
+	}
 	requireOrSkip(t, err)
-	defer cam.Close(ctx)
 
 	err = cam.ConfigureStream(ctx, width, height, camera.FormatYCbCr420)
 	requireOrSkip(t, err)
@@ -323,13 +364,15 @@ func TestUseCase26_TimelapseCapture(t *testing.T) {
 	)
 
 	ctx := context.Background()
-	transport := openBinderLarge(t)
+	transport, session := openCameraSession(t)
 	sm := servicemanager.New(transport)
 
 	cameraID := discoverCameraID(ctx, t, sm)
 	cam, err := camera.Connect(ctx, sm, transport, cameraID)
+	if cam != nil {
+		session.Device = cam
+	}
 	requireOrSkip(t, err)
-	defer cam.Close(ctx)
 
 	err = cam.ConfigureStream(ctx, width, height, camera.FormatYCbCr420)
 	requireOrSkip(t, err)
@@ -628,12 +671,12 @@ func TestUseCase30_BLESensorCollector(t *testing.T) {
 		data.WriteInt32(1) // non-null ParcelUuid
 		data.WriteInt64(0x0000180000001000)
 		data.WriteInt64(-9223371485494954757)
-		binder.WriteBinderToParcel(ctx, data, gattCallback.AsBinder(), transport)
+		require.NoError(t, binder.WriteBinderToParcel(ctx, data, gattCallback.AsBinder(), transport))
 		data.WriteBool(false)
 		data.WriteInt32(0)
 		attr := ucShellAttribution()
 		data.WriteInt32(1)
-		attr.MarshalParcel(data)
+		require.NoError(t, attr.MarshalParcel(ctx, data))
 
 		regReply, err := gattBinder.Transact(ctx, code, 0, data)
 		requireOrSkip(t, err)

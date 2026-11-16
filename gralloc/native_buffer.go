@@ -3,6 +3,9 @@ package gralloc
 import (
 	"errors"
 	"fmt"
+	"sync"
+
+	common "github.com/AndroidGoLab/binder/android/hardware/common"
 	"golang.org/x/sys/unix"
 )
 
@@ -17,6 +20,44 @@ type nativeBuffer interface {
 	// Example: retain descriptors for retry when release has not occurred.
 	close() (released bool, err error)
 	flattened() []byte
+}
+
+// bufferOwner holds descriptor and mapping state shared by buffer copies.
+//
+// Example: a copied buffer releases its acquired descriptors only once.
+type bufferOwner struct {
+	mu        sync.Mutex
+	mapping   bufferMapping
+	handleFDs []int32
+	fds       []int32
+	closed    bool
+}
+
+// NewOwnedBuffer transfers descriptor ownership to a shared buffer owner.
+// The handle is borrowed metadata; callers must not close its descriptors.
+//
+// Example: wrap a newly acquired native handle before publishing the buffer.
+func NewOwnedBuffer(handle common.NativeHandle) *Buffer {
+	return ownBuffer(&Buffer{Handle: handle})
+}
+
+// newBuffer records only acquired descriptors while preserving handle metadata.
+//
+// Example: preserve borrowed parcel descriptors without closing them.
+func newBuffer(handle common.NativeHandle, acquired []int32) *Buffer {
+	return &Buffer{
+		Handle: handle,
+		owner:  &bufferOwner{fds: append([]int32(nil), acquired...), handleFDs: append([]int32(nil), handle.Fds...)},
+	}
+}
+
+// ownBuffer transfers a constructed buffer's descriptors to its shared owner.
+//
+// Example: publish a buffer returned by an allocator.
+func ownBuffer(b *Buffer) *Buffer {
+	fds := append([]int32(nil), b.Handle.Fds...)
+	b.owner = &bufferOwner{fds: fds, handleFDs: fds}
+	return b
 }
 
 // FlattenedGraphicBuffer returns the original serialized metadata, when available.
@@ -40,37 +81,46 @@ func (b *Buffer) FinishCPUAccess() error {
 	return b.native.finish()
 }
 
-// Close releases the buffer after its producer and all leases have stopped.
-// For native-owner-backed buffers, failure before release retains descriptors
-// for retry; after release, owned descriptor slots are invalidated even when
-// closing a descriptor fails. Such close errors must not be retried because
-// the descriptor may be reused. Shared original slots reflect invalidation,
-// but copied descriptor integers are borrowed and do not extend ownership.
-// Close must not run concurrently with access to native handle entries.
+// Close releases mapping and owned resources after producers and leases stop.
+// Buffers created as literals borrow their descriptors. Constructed buffer
+// copies share ownership; public handles and copied descriptor numbers are
+// borrowed metadata and cannot extend the lifetime of the resources.
+// Close must not run concurrently with use of a borrowed handle or mapping.
 //
 // Example: release a capture allocation after the display is destroyed.
 func (b *Buffer) Close() error {
-	if b == nil {
+	if b == nil || b.owner == nil {
 		return nil
+	}
+	o := b.owner
+	o.mu.Lock()
+	defer o.mu.Unlock()
+	if o.closed {
+		b.Handle.Fds = nil
+		return nil
+	}
+	if err := b.munmapLocked(); err != nil {
+		return err
 	}
 	if b.native != nil {
 		released, err := b.native.close()
-		if released {
-			// The native owner invalidates its authoritative descriptor slots.
-			b.Handle.Fds = nil
+		if !released {
+			return err
 		}
+		o.closed = true
+		b.Handle.Fds = nil
 		return err
 	}
-	// TODO: Give non-native handles explicit shared ownership so shallow copies
-	// cannot close a descriptor again after it has been reused.
+	o.closed = true
 	var errs []error
-	for _, fd := range b.Handle.Fds {
+	for _, fd := range o.fds {
 		if fd >= 0 {
 			if err := unix.Close(int(fd)); err != nil {
 				errs = append(errs, fmt.Errorf("close buffer descriptor: %w", err))
 			}
 		}
 	}
+	o.fds = nil
 	b.Handle.Fds = nil
 	return errors.Join(errs...)
 }

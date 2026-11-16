@@ -111,17 +111,19 @@ func readGraphicBuffer(
 		}
 	}
 
-	return &Buffer{
-		Handle: common.NativeHandle{
-			Fds:  fds,
-			Ints: ints,
-		},
-		Stride: stride,
-		Width:  width,
-		Height: height,
-		Format: format,
-		Usage:  uint64(usageHigh)<<32 | uint64(usageLow),
-	}, nil
+	var b *Buffer
+	handle := common.NativeHandle{Fds: fds, Ints: ints}
+	if len(acquired) == len(fds) {
+		b = NewOwnedBuffer(handle)
+	} else {
+		b = newBuffer(handle, acquired)
+	}
+	b.Stride = stride
+	b.Width = width
+	b.Height = height
+	b.Format = format
+	b.Usage = uint64(usageHigh)<<32 | uint64(usageLow)
+	return b, nil
 }
 
 // closeGraphicBufferFDs releases descriptors acquired during a failed decode.

@@ -88,7 +88,7 @@ func allocateAndroid10Buffers(
 			}
 			return nil, fmt.Errorf("%s allocator returned error %d", name, result.Error)
 		}
-		buffer := &Buffer{Handle: common.NativeHandle{Fds: result.Fds, Ints: result.Ints}, Stride: result.Stride, Width: uint32(width), Height: uint32(height), Format: int32(gfx.PixelFormatRgba8888), Usage: usage}
+		buffer := ownBuffer(&Buffer{Handle: common.NativeHandle{Fds: result.Fds, Ints: result.Ints}, Stride: result.Stride, Width: uint32(width), Height: uint32(height), Format: int32(gfx.PixelFormatRgba8888), Usage: usage})
 		buffers = append(buffers, buffer)
 		switch profile {
 		case android10Qcom:

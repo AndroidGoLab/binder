@@ -243,6 +243,35 @@ func TestScreenCaptureResultsCopyRGBARejectsClosedCopy(t *testing.T) {
 	require.ErrorContains(t, err, "closed")
 }
 
+// TestScreenCaptureResultsRejectsUseDuringCleanup checks that a terminal
+// cleanup error does not make a partially closed result usable again.
+//
+// Example: retry cleanup after a fence descriptor was already closed.
+func TestScreenCaptureResultsRejectsUseDuringCleanup(t *testing.T) {
+	fds := make([]int, 2)
+	require.NoError(t, unix.Pipe(fds))
+	defer closeTestDescriptor(t, fds[1])
+	p := parcel.New()
+	p.WriteBool(false)
+	p.WriteBool(true)
+	p.WriteInt32(4)
+	p.WriteInt32(1)
+	p.WriteInt32(0)
+	p.WriteFileDescriptor(int32(fds[0]))
+	p.WriteBool(false)
+	p.WriteBool(false)
+	p.WriteUint32(0)
+	p = parcel.FromReceivedBytes(p.Data(), p.Objects())
+	var result ScreenCaptureResults
+	require.NoError(t, result.UnmarshalParcel(p))
+	alias := result
+	require.NoError(t, unix.Close(fds[0]))
+	require.ErrorIs(t, result.Close(), unix.EBADF)
+	_, err := alias.CopyRGBA(context.Background())
+	require.ErrorContains(t, err, "closed")
+	require.NoError(t, alias.Close())
+}
+
 // TestScreenCaptureResultsCopyRGBAWaitsForFence protects pixels from premature reads.
 //
 // Example: a canceled capture stops waiting before its fence signals.

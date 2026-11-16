@@ -91,7 +91,7 @@ func AllocatePixelRGBA(ctx context.Context, sm *servicemanager.ServiceManager, a
 	}
 	buffers := make([]*Buffer, 0, len(handles))
 	for _, h := range handles {
-		buffers = append(buffers, &Buffer{Handle: h, Stride: stride, Width: uint32(width), Height: uint32(height), Format: int32(gfx.PixelFormatRgba8888), Usage: pixelRGBAUsage})
+		buffers = append(buffers, ownBuffer(&Buffer{Handle: h, Stride: stride, Width: uint32(width), Height: uint32(height), Format: int32(gfx.PixelFormatRgba8888), Usage: pixelRGBAUsage}))
 	}
 	for _, b := range buffers {
 		if _, err = pixelRGBALayout(b); err != nil {
