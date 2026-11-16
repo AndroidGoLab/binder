@@ -140,7 +140,9 @@ func (g *Generator) GenerateAll() (_err error) {
 		pkg := packageFromDef(qualifiedName, def.GetName())
 		outDir := filepath.Join(g.OutputDir, AIDLToGoPackage(pkg))
 		fileName := AIDLToGoFileName(def.GetName())
-		_ = os.Remove(filepath.Join(outDir, fileName))
+		if err := removeSkippedGeneratedFile(filepath.Join(outDir, fileName)); err != nil {
+			return fmt.Errorf("removing skipped definition %s: %w", qualifiedName, err)
+		}
 	}
 
 	// Collect cycle types for sub-package generation.
@@ -246,7 +248,9 @@ func (g *Generator) GenerateAll() (_err error) {
 	// generated type referenced a cross-package type that no longer
 	// exists in the spec.
 	for dir := range generatedDirs {
-		removeStaleGeneratedFiles(dir, generatedFiles, generatedDirs)
+		if err := removeStaleGeneratedFiles(dir, generatedFiles, generatedDirs); err != nil {
+			return fmt.Errorf("cleaning generated files in %s: %w", dir, err)
+		}
 	}
 
 	// Copy hand-written native parcelable implementations from

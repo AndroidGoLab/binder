@@ -2,9 +2,6 @@
        bindercli list-commands check-generated release proofs difftest javaparser \
        gralloc-bridge
 
-# Generated top-level directories.
-GENERATED_DIRS := android com fuzztest libgui_test_server parcelables src
-
 # All non-3rdparty Go packages.
 GO_PACKAGES = $(shell go list -e ./... | grep -v -e /3rdparty/ -e /native_impls/)
 
@@ -116,19 +113,10 @@ lint:
 list-commands:
 	go run ./cmd/bindercli --help 2>&1 | grep '^ ' | awk '{print $$1}'
 
-# Verify generated code matches a clean regeneration.
+# Verify generated code against an isolated snapshot of the current worktree.
 check-generated:
-	make clean
-	make generate
-	make cli
-	make readme
-	git diff --exit-code
+	go run ./tools/cmd/check-generated
 
-# Remove all generated code and specs (preserving hand-written overlay.yaml files).
+# Remove generator-owned outputs while preserving handwritten files and overlays.
 clean:
-	rm -rf $(GENERATED_DIRS)
-	find specs -name spec.yaml -delete 2>/dev/null; find specs -type d -empty -delete 2>/dev/null; true
-	find . -maxdepth 1 -name '*.go' -exec grep -l 'Code generated' {} \; | xargs -r rm -f
-	rm -f servicemanager/service_names_gen.go
-	rm -f cmd/bindercli/commands_gen.go cmd/bindercli/commands_gen_*.go cmd/bindercli/registry_gen.go cmd/bindercli/register_gen.go
-	rm -rf cmd/bindercli/gen/
+	go run ./tools/cmd/check-generated -clean

@@ -9,6 +9,7 @@ package main
 
 import (
 	"bytes"
+	"errors"
 	"flag"
 	"fmt"
 	"go/format"
@@ -1851,7 +1852,7 @@ func writeRegistryGen(
 		return fmt.Errorf("formatting registry_gen.go: %w\n\nsource:\n%s", err, buf.String())
 	}
 
-	return os.WriteFile(filepath.Join(outDir, "registry_gen.go"), formatted, 0o644)
+	return writeGeneratedCLI(filepath.Join(outDir, "registry_gen.go"), formatted)
 }
 
 // ---- Generation: gen/<aidl_pkg>/commands.go (one package per AIDL package) ----
@@ -1924,14 +1925,9 @@ func writeCommandsGenPackages(
 	outDir string,
 	interfaces []*interfaceInfo,
 ) ([]genPackageInfo, error) {
-	// Remove legacy single-file and split-file outputs.
-	os.Remove(filepath.Join(outDir, "commands_gen.go"))
-	os.Remove(filepath.Join(outDir, "commands_gen_common.go"))
-	removeOldCommandsGenFiles(outDir)
-
-	// Remove stale gen subdirectories.
-	genDir := filepath.Join(outDir, "gen")
-	os.RemoveAll(genDir)
+	if err := cleanupGeneratedCommands(outDir); err != nil {
+		return nil, err
+	}
 
 	// Group commandable interfaces by AIDL package.
 	type pkgGroup struct {
@@ -2010,18 +2006,55 @@ func writeCommandsGenPackages(
 	return genPkgs, nil
 }
 
-// removeOldCommandsGenFiles deletes all commands_gen_*.go files from
-// outDir so stale files don't linger from previous split-file generations.
-func removeOldCommandsGenFiles(outDir string) {
+// cleanupGeneratedCommands removes only marked CLI outputs, preserving neighbors.
+//
+// Example: a handwritten file beside an obsolete commands.go remains untouched.
+func cleanupGeneratedCommands(outDir string) error {
 	entries, err := os.ReadDir(outDir)
-	if err != nil {
-		return
+	if err != nil { return err }
+	for _, entry := range entries {
+		name := entry.Name()
+		if name != "commands_gen.go" && !(strings.HasPrefix(name, "commands_gen_") && strings.HasSuffix(name, ".go")) { continue }
+		if err := removeGeneratedCLI(filepath.Join(outDir, name)); err != nil { return err }
 	}
-	for _, e := range entries {
-		if strings.HasPrefix(e.Name(), "commands_gen_") && strings.HasSuffix(e.Name(), ".go") {
-			os.Remove(filepath.Join(outDir, e.Name()))
+	genDir := filepath.Join(outDir, "gen")
+	var dirs []string
+	err = filepath.WalkDir(genDir, func(path string, entry os.DirEntry, walkErr error) error {
+		if errors.Is(walkErr, os.ErrNotExist) && path == genDir { return nil }
+		if walkErr != nil { return walkErr }
+		if entry.IsDir() { dirs = append(dirs, path); return nil }
+		return removeGeneratedCLI(path)
+	})
+	if err != nil { return err }
+	for i := len(dirs) - 1; i >= 0; i-- {
+		entries, err := os.ReadDir(dirs[i])
+		if err != nil { return err }
+		if len(entries) == 0 {
+			if err := os.Remove(dirs[i]); err != nil { return err }
 		}
 	}
+	return nil
+}
+
+// removeGeneratedCLI removes an existing file only if the CLI generator owns it.
+//
+// Example: a handwritten file is retained during stale-output cleanup.
+func removeGeneratedCLI(path string) error {
+	generated, err := codegen.ReadGeneratedBy(path, "spec2cli")
+	if errors.Is(err, os.ErrNotExist) { return nil }
+	if err != nil { return err }
+	if !generated { return nil }
+	return os.Remove(path)
+}
+
+// writeGeneratedCLI refuses to overwrite a handwritten destination.
+//
+// Example: a conflicting commands.go causes generation to fail.
+func writeGeneratedCLI(path string, data []byte) error {
+	generated, err := codegen.ReadGeneratedBy(path, "spec2cli")
+	if err != nil && !errors.Is(err, os.ErrNotExist) { return err }
+	if err == nil && !generated { return fmt.Errorf("refusing to overwrite handwritten file %s", path) }
+	return os.WriteFile(path, data, 0o644)
 }
 
 // writeGenPackage writes a single commands.go file for one AIDL package
@@ -2111,7 +2144,7 @@ func writeGenPackage(
 		return fmt.Errorf("formatting commands.go: %w\n\nsource:\n%s", err, buf.String())
 	}
 
-	return os.WriteFile(filepath.Join(pkgDir, "commands.go"), formatted, 0o644)
+	return writeGeneratedCLI(filepath.Join(pkgDir, "commands.go"), formatted)
 }
 
 // writeSubpackageImports writes the import block for a gen subpackage.
@@ -2236,7 +2269,7 @@ func writeRegisterGen(
 		return fmt.Errorf("formatting register_gen.go: %w\n\nsource:\n%s", err, buf.String())
 	}
 
-	return os.WriteFile(filepath.Join(outDir, "register_gen.go"), formatted, 0o644)
+	return writeGeneratedCLI(filepath.Join(outDir, "register_gen.go"), formatted)
 }
 
 // stripStringLiterals removes the contents of Go string literals

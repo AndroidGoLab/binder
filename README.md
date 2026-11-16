@@ -2110,6 +2110,14 @@ These test:
 - **Parcel serialization**: Round-trip encoding/decoding of all primitive types
 - **Binder status**: Exception code marshaling
 
+Run `make check-generated` to compare generated files with a regeneration in a
+temporary copy of the current working tree. Initialize all AOSP submodules first;
+local changes and untracked inputs are included, but generated outputs must be
+tracked in the Git index. The check does not modify the working tree or index
+and rejects active Go workspaces.
+`make clean` removes generator-owned outputs without deleting handwritten
+neighbors or spec overlays.
+
 ### 2. AOSP Codegen Test
 
 Tests that code generation succeeds for the entire AOSP AIDL surface (requires `tools/pkg/3rdparty/` submodules):
