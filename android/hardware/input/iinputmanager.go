@@ -293,8 +293,9 @@ func (p *InputManagerProxy) GetInputDevice(
 ) (view.InputDevice, error) {
 	var _result view.InputDevice
 	_data := parcel.New()
-	_data.SetTargetAPILevel(binder.APILevelFromBinder(p.Remote))
-	_data.SetDisplayInfoWireProfile(binder.DisplayInfoWireProfileFromBinder(p.Remote))
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
@@ -661,8 +662,9 @@ func (p *InputManagerProxy) GetKeyCharacterMap(
 ) (view.KeyCharacterMap, error) {
 	var _result view.KeyCharacterMap
 	_data := parcel.New()
-	_data.SetTargetAPILevel(binder.APILevelFromBinder(p.Remote))
-	_data.SetDisplayInfoWireProfile(binder.DisplayInfoWireProfileFromBinder(p.Remote))
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
@@ -1110,25 +1112,11 @@ func (p *InputManagerProxy) GetKeyboardLayouts(
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
-				break // end of inline elements (may be fewer than count)
+				return _result, _err
 			}
 			if _nonNull != 0 {
-				if _reply.Position() >= _reply.Len() {
-					break // truncated list (element non-null but no data remaining)
-				}
-				_elemEnd, _hasElemHeader := parcel.ReadTypedListElementHeader(_reply)
-				if _hasElemHeader {
-					// Enforce element boundary so UnmarshalParcel
-					// stops at the size-prefix envelope edge.
-					_savedLimit := _reply.ReadLimit()
-					_reply.SetReadLimit(_elemEnd)
-					_ = _result[_i].UnmarshalParcel(_reply)
-					_reply.SetReadLimit(_savedLimit)
-					parcel.SkipToParcelableEnd(_reply, _elemEnd)
-				} else {
-					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
-					}
+				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
 				}
 			}
 		}
@@ -1194,25 +1182,11 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
-				break // end of inline elements (may be fewer than count)
+				return _result, _err
 			}
 			if _nonNull != 0 {
-				if _reply.Position() >= _reply.Len() {
-					break // truncated list (element non-null but no data remaining)
-				}
-				_elemEnd, _hasElemHeader := parcel.ReadTypedListElementHeader(_reply)
-				if _hasElemHeader {
-					// Enforce element boundary so UnmarshalParcel
-					// stops at the size-prefix envelope edge.
-					_savedLimit := _reply.ReadLimit()
-					_reply.SetReadLimit(_elemEnd)
-					_ = _result[_i].UnmarshalParcel(_reply)
-					_reply.SetReadLimit(_savedLimit)
-					parcel.SkipToParcelableEnd(_reply, _elemEnd)
-				} else {
-					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
-					}
+				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
 				}
 			}
 		}
@@ -1792,25 +1766,11 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
-				break // end of inline elements (may be fewer than count)
+				return _result, _err
 			}
 			if _nonNull != 0 {
-				if _reply.Position() >= _reply.Len() {
-					break // truncated list (element non-null but no data remaining)
-				}
-				_elemEnd, _hasElemHeader := parcel.ReadTypedListElementHeader(_reply)
-				if _hasElemHeader {
-					// Enforce element boundary so UnmarshalParcel
-					// stops at the size-prefix envelope edge.
-					_savedLimit := _reply.ReadLimit()
-					_reply.SetReadLimit(_elemEnd)
-					_ = _result[_i].UnmarshalParcel(_reply)
-					_reply.SetReadLimit(_savedLimit)
-					parcel.SkipToParcelableEnd(_reply, _elemEnd)
-				} else {
-					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
-					}
+				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
 				}
 			}
 		}
@@ -2979,25 +2939,11 @@ func (p *InputManagerProxy) GetSensorList(
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
-				break // end of inline elements (may be fewer than count)
+				return _result, _err
 			}
 			if _nonNull != 0 {
-				if _reply.Position() >= _reply.Len() {
-					break // truncated list (element non-null but no data remaining)
-				}
-				_elemEnd, _hasElemHeader := parcel.ReadTypedListElementHeader(_reply)
-				if _hasElemHeader {
-					// Enforce element boundary so UnmarshalParcel
-					// stops at the size-prefix envelope edge.
-					_savedLimit := _reply.ReadLimit()
-					_reply.SetReadLimit(_elemEnd)
-					_ = _result[_i].UnmarshalParcel(_reply)
-					_reply.SetReadLimit(_savedLimit)
-					parcel.SkipToParcelableEnd(_reply, _elemEnd)
-				} else {
-					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
-					}
+				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
 				}
 			}
 		}
@@ -3302,25 +3248,11 @@ func (p *InputManagerProxy) GetLights(
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
-				break // end of inline elements (may be fewer than count)
+				return _result, _err
 			}
 			if _nonNull != 0 {
-				if _reply.Position() >= _reply.Len() {
-					break // truncated list (element non-null but no data remaining)
-				}
-				_elemEnd, _hasElemHeader := parcel.ReadTypedListElementHeader(_reply)
-				if _hasElemHeader {
-					// Enforce element boundary so UnmarshalParcel
-					// stops at the size-prefix envelope edge.
-					_savedLimit := _reply.ReadLimit()
-					_reply.SetReadLimit(_elemEnd)
-					_ = _result[_i].UnmarshalParcel(_reply)
-					_reply.SetReadLimit(_savedLimit)
-					parcel.SkipToParcelableEnd(_reply, _elemEnd)
-				} else {
-					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
-					}
+				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
 				}
 			}
 		}

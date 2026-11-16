@@ -45,8 +45,9 @@ func (p *ScreenCaptureListenerProxy) OnScreenCaptureCompleted(
 	captureResults ScreenCaptureResults,
 ) error {
 	_data := parcel.New()
-	_data.SetTargetAPILevel(binder.APILevelFromBinder(p.Remote))
-	_data.SetDisplayInfoWireProfile(binder.DisplayInfoWireProfileFromBinder(p.Remote))
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIScreenCaptureListener)

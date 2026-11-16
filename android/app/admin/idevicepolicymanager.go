@@ -4863,25 +4863,11 @@ func (p *DevicePolicyManagerProxy) GetActiveAdmins(
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
-				break // end of inline elements (may be fewer than count)
+				return _result, _err
 			}
 			if _nonNull != 0 {
-				if _reply.Position() >= _reply.Len() {
-					break // truncated list (element non-null but no data remaining)
-				}
-				_elemEnd, _hasElemHeader := parcel.ReadTypedListElementHeader(_reply)
-				if _hasElemHeader {
-					// Enforce element boundary so UnmarshalParcel
-					// stops at the size-prefix envelope edge.
-					_savedLimit := _reply.ReadLimit()
-					_reply.SetReadLimit(_elemEnd)
-					_ = _result[_i].UnmarshalParcel(_reply)
-					_reply.SetReadLimit(_savedLimit)
-					parcel.SkipToParcelableEnd(_reply, _elemEnd)
-				} else {
-					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
-					}
+				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
 				}
 			}
 		}
@@ -9825,25 +9811,11 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminsForRestriction(
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
-				break // end of inline elements (may be fewer than count)
+				return _result, _err
 			}
 			if _nonNull != 0 {
-				if _reply.Position() >= _reply.Len() {
-					break // truncated list (element non-null but no data remaining)
-				}
-				_elemEnd, _hasElemHeader := parcel.ReadTypedListElementHeader(_reply)
-				if _hasElemHeader {
-					// Enforce element boundary so UnmarshalParcel
-					// stops at the size-prefix envelope edge.
-					_savedLimit := _reply.ReadLimit()
-					_reply.SetReadLimit(_elemEnd)
-					_ = _result[_i].UnmarshalParcel(_reply)
-					_reply.SetReadLimit(_savedLimit)
-					parcel.SkipToParcelableEnd(_reply, _elemEnd)
-				} else {
-					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
-					}
+				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
 				}
 			}
 		}
@@ -10501,25 +10473,11 @@ func (p *DevicePolicyManagerProxy) GetSecondaryUsers(
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
-				break // end of inline elements (may be fewer than count)
+				return _result, _err
 			}
 			if _nonNull != 0 {
-				if _reply.Position() >= _reply.Len() {
-					break // truncated list (element non-null but no data remaining)
-				}
-				_elemEnd, _hasElemHeader := parcel.ReadTypedListElementHeader(_reply)
-				if _hasElemHeader {
-					// Enforce element boundary so UnmarshalParcel
-					// stops at the size-prefix envelope edge.
-					_savedLimit := _reply.ReadLimit()
-					_reply.SetReadLimit(_elemEnd)
-					_ = _result[_i].UnmarshalParcel(_reply)
-					_reply.SetReadLimit(_savedLimit)
-					parcel.SkipToParcelableEnd(_reply, _elemEnd)
-				} else {
-					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
-					}
+				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
 				}
 			}
 		}
@@ -11197,25 +11155,11 @@ func (p *DevicePolicyManagerProxy) GetPreferentialNetworkServiceConfigs(
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
-				break // end of inline elements (may be fewer than count)
+				return _result, _err
 			}
 			if _nonNull != 0 {
-				if _reply.Position() >= _reply.Len() {
-					break // truncated list (element non-null but no data remaining)
-				}
-				_elemEnd, _hasElemHeader := parcel.ReadTypedListElementHeader(_reply)
-				if _hasElemHeader {
-					// Enforce element boundary so UnmarshalParcel
-					// stops at the size-prefix envelope edge.
-					_savedLimit := _reply.ReadLimit()
-					_reply.SetReadLimit(_elemEnd)
-					_ = _result[_i].UnmarshalParcel(_reply)
-					_reply.SetReadLimit(_savedLimit)
-					parcel.SkipToParcelableEnd(_reply, _elemEnd)
-				} else {
-					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
-					}
+				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
 				}
 			}
 		}
@@ -13282,25 +13226,11 @@ func (p *DevicePolicyManagerProxy) GetTrustAgentConfiguration(
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
-				break // end of inline elements (may be fewer than count)
+				return _result, _err
 			}
 			if _nonNull != 0 {
-				if _reply.Position() >= _reply.Len() {
-					break // truncated list (element non-null but no data remaining)
-				}
-				_elemEnd, _hasElemHeader := parcel.ReadTypedListElementHeader(_reply)
-				if _hasElemHeader {
-					// Enforce element boundary so UnmarshalParcel
-					// stops at the size-prefix envelope edge.
-					_savedLimit := _reply.ReadLimit()
-					_reply.SetReadLimit(_elemEnd)
-					_ = _result[_i].UnmarshalParcel(_reply)
-					_reply.SetReadLimit(_savedLimit)
-					parcel.SkipToParcelableEnd(_reply, _elemEnd)
-				} else {
-					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
-					}
+				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
 				}
 			}
 		}
@@ -17104,25 +17034,11 @@ func (p *DevicePolicyManagerProxy) RetrieveNetworkLogs(
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
-				break // end of inline elements (may be fewer than count)
+				return _result, _err
 			}
 			if _nonNull != 0 {
-				if _reply.Position() >= _reply.Len() {
-					break // truncated list (element non-null but no data remaining)
-				}
-				_elemEnd, _hasElemHeader := parcel.ReadTypedListElementHeader(_reply)
-				if _hasElemHeader {
-					// Enforce element boundary so UnmarshalParcel
-					// stops at the size-prefix envelope edge.
-					_savedLimit := _reply.ReadLimit()
-					_reply.SetReadLimit(_elemEnd)
-					_ = _result[_i].UnmarshalParcel(_reply)
-					_reply.SetReadLimit(_savedLimit)
-					parcel.SkipToParcelableEnd(_reply, _elemEnd)
-				} else {
-					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
-					}
+				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
 				}
 			}
 		}
@@ -17276,25 +17192,11 @@ func (p *DevicePolicyManagerProxy) GetBindDeviceAdminTargetUsers(
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
-				break // end of inline elements (may be fewer than count)
+				return _result, _err
 			}
 			if _nonNull != 0 {
-				if _reply.Position() >= _reply.Len() {
-					break // truncated list (element non-null but no data remaining)
-				}
-				_elemEnd, _hasElemHeader := parcel.ReadTypedListElementHeader(_reply)
-				if _hasElemHeader {
-					// Enforce element boundary so UnmarshalParcel
-					// stops at the size-prefix envelope edge.
-					_savedLimit := _reply.ReadLimit()
-					_reply.SetReadLimit(_elemEnd)
-					_ = _result[_i].UnmarshalParcel(_reply)
-					_reply.SetReadLimit(_savedLimit)
-					parcel.SkipToParcelableEnd(_reply, _elemEnd)
-				} else {
-					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
-					}
+				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
 				}
 			}
 		}
@@ -18700,25 +18602,11 @@ func (p *DevicePolicyManagerProxy) GetOverrideApns(
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
-				break // end of inline elements (may be fewer than count)
+				return _result, _err
 			}
 			if _nonNull != 0 {
-				if _reply.Position() >= _reply.Len() {
-					break // truncated list (element non-null but no data remaining)
-				}
-				_elemEnd, _hasElemHeader := parcel.ReadTypedListElementHeader(_reply)
-				if _hasElemHeader {
-					// Enforce element boundary so UnmarshalParcel
-					// stops at the size-prefix envelope edge.
-					_savedLimit := _reply.ReadLimit()
-					_reply.SetReadLimit(_elemEnd)
-					_ = _result[_i].UnmarshalParcel(_reply)
-					_reply.SetReadLimit(_savedLimit)
-					parcel.SkipToParcelableEnd(_reply, _elemEnd)
-				} else {
-					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
-					}
+				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
 				}
 			}
 		}
@@ -21495,25 +21383,11 @@ func (p *DevicePolicyManagerProxy) ListForegroundAffiliatedUsers(
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
-				break // end of inline elements (may be fewer than count)
+				return _result, _err
 			}
 			if _nonNull != 0 {
-				if _reply.Position() >= _reply.Len() {
-					break // truncated list (element non-null but no data remaining)
-				}
-				_elemEnd, _hasElemHeader := parcel.ReadTypedListElementHeader(_reply)
-				if _hasElemHeader {
-					// Enforce element boundary so UnmarshalParcel
-					// stops at the size-prefix envelope edge.
-					_savedLimit := _reply.ReadLimit()
-					_reply.SetReadLimit(_elemEnd)
-					_ = _result[_i].UnmarshalParcel(_reply)
-					_reply.SetReadLimit(_savedLimit)
-					parcel.SkipToParcelableEnd(_reply, _elemEnd)
-				} else {
-					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
-					}
+				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
 				}
 			}
 		}
@@ -22049,25 +21923,11 @@ func (p *DevicePolicyManagerProxy) GetPolicyManagedProfiles(
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
-				break // end of inline elements (may be fewer than count)
+				return _result, _err
 			}
 			if _nonNull != 0 {
-				if _reply.Position() >= _reply.Len() {
-					break // truncated list (element non-null but no data remaining)
-				}
-				_elemEnd, _hasElemHeader := parcel.ReadTypedListElementHeader(_reply)
-				if _hasElemHeader {
-					// Enforce element boundary so UnmarshalParcel
-					// stops at the size-prefix envelope edge.
-					_savedLimit := _reply.ReadLimit()
-					_reply.SetReadLimit(_elemEnd)
-					_ = _result[_i].UnmarshalParcel(_reply)
-					_reply.SetReadLimit(_savedLimit)
-					parcel.SkipToParcelableEnd(_reply, _elemEnd)
-				} else {
-					if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-						return _result, _err
-					}
+				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
 				}
 			}
 		}

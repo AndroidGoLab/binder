@@ -1179,8 +1179,9 @@ func writeProxyMethod(
 	f.P("\t_data := parcel.New()")
 	needsContext := methodNeedsNativeContext(m, opts)
 	if needsContext {
-		f.P("\t_data.SetTargetAPILevel(binder.APILevelFromBinder(p.Remote))")
-		f.P("\t_data.SetDisplayInfoWireProfile(binder.DisplayInfoWireProfileFromBinder(p.Remote))")
+		f.P("\t_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)")
+		f.P("\t_data.SetTargetAPILevel(_capabilities.APILevel)")
+		f.P("\t_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)")
 		f.P("\t_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))")
 	}
 	f.P("\tdefer _data.Recycle()")
@@ -1861,32 +1862,15 @@ func readArrayFromReply(
 
 	switch {
 	case strings.Contains(elemReadExpr, ".UnmarshalParcel"):
-		// Read non-null indicator, then the element. On API 36+ the
-		// element is wrapped in a size-prefixed header (writeTypedList
-		// format change). ReadTypedListElementHeader checks the API
-		// level and reads the header when present.
-		f.AddImport("github.com/AndroidGoLab/binder/parcel", "")
+		// Parcel.writeTypedObject writes a presence marker followed directly
+		// by the parcelable, without a list-specific size envelope.
 		f.P("\t\t\t_nonNull, _err := _reply.ReadInt32()")
 		f.P("\t\t\tif _err != nil {")
-		f.P("\t\t\t\tbreak // end of inline elements (may be fewer than count)")
+		f.P("\t\t\t\treturn _result, _err")
 		f.P("\t\t\t}")
 		f.P("\t\t\tif _nonNull != 0 {")
-		f.P("\t\t\t\tif _reply.Position() >= _reply.Len() {")
-		f.P("\t\t\t\t\tbreak // truncated list (element non-null but no data remaining)")
-		f.P("\t\t\t\t}")
-		f.P("\t\t\t\t_elemEnd, _hasElemHeader := parcel.ReadTypedListElementHeader(_reply)")
-		f.P("\t\t\t\tif _hasElemHeader {")
-		f.P("\t\t\t\t\t// Enforce element boundary so UnmarshalParcel")
-		f.P("\t\t\t\t\t// stops at the size-prefix envelope edge.")
-		f.P("\t\t\t\t\t_savedLimit := _reply.ReadLimit()")
-		f.P("\t\t\t\t\t_reply.SetReadLimit(_elemEnd)")
-		f.P("\t\t\t\t\t_ = _result[_i].UnmarshalParcel(_reply)")
-		f.P("\t\t\t\t\t_reply.SetReadLimit(_savedLimit)")
-		f.P("\t\t\t\t\tparcel.SkipToParcelableEnd(_reply, _elemEnd)")
-		f.P("\t\t\t\t} else {")
-		f.P("\t\t\t\t\tif _err = _result[_i].UnmarshalParcel(_reply); _err != nil {")
-		f.P("\t\t\t\t\t\treturn _result, _err")
-		f.P("\t\t\t\t\t}")
+		f.P("\t\t\t\tif _err = _result[_i].UnmarshalParcel(_reply); _err != nil {")
+		f.P("\t\t\t\t\treturn _result, _err")
 		f.P("\t\t\t\t}")
 		f.P("\t\t\t}")
 	case elemInfo.IsInterface:

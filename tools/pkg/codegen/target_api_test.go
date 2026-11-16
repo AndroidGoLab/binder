@@ -17,12 +17,12 @@ func TestGeneratedTargetAPIPropagation(t *testing.T) {
 		t.Fatal(err)
 	}
 	s := string(src)
-	for _, want := range []string{"_data.SetTargetAPILevel(binder.APILevelFromBinder(p.Remote))", "_reply.SetTargetAPILevel(_data.TargetAPILevel())"} {
+	for _, want := range []string{"_data.SetTargetAPILevel(_capabilities.APILevel)", "_reply.SetTargetAPILevel(_data.TargetAPILevel())"} {
 		if !strings.Contains(s, want) {
 			t.Errorf("generated code missing %q", want)
 		}
 	}
-	if strings.Count(s, "_data.SetTargetAPILevel(binder.APILevelFromBinder(p.Remote))") != 2 {
+	if strings.Count(s, "_data.SetTargetAPILevel(_capabilities.APILevel)") != 2 {
 		t.Error("both oneway and synchronous requests must carry the profile")
 	}
 	scalar := s[strings.Index(s, "func (p *ExampleProxy) Scalar"):]
@@ -33,7 +33,7 @@ func TestGeneratedTargetAPIPropagation(t *testing.T) {
 	if strings.Count(s, "_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))") != 2 {
 		t.Error("both requests must carry their transport context")
 	}
-	if strings.Count(s, "_data.SetDisplayInfoWireProfile(binder.DisplayInfoWireProfileFromBinder(p.Remote))") != 2 {
+	if strings.Count(s, "_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)") != 2 {
 		t.Error("native requests must carry the connection's DisplayInfo profile")
 	}
 	if strings.Count(s, "_reply.SetBinderSerializationContext(_data.BinderSerializationContext())") != 2 {
@@ -51,7 +51,7 @@ func TestGeneratedTargetAPIPropagation(t *testing.T) {
 	if strings.Count(s, "_reply.SetTargetAPILevel(_data.TargetAPILevel())") != 2 {
 		t.Error("proxy and stub replies must carry the profile")
 	}
-	if strings.Index(s, "_data.SetTargetAPILevel(binder.APILevelFromBinder(p.Remote))") > strings.Index(s, "_data.WriteInterfaceToken") {
+	if strings.Index(s, "_data.SetTargetAPILevel(_capabilities.APILevel)") > strings.Index(s, "_data.WriteInterfaceToken") {
 		t.Error("profile must precede encoding")
 	}
 	stub := s[strings.Index(s, "func (s *ExampleStub) OnTransaction"):]
