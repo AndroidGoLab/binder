@@ -102,7 +102,8 @@ func TestSocketStreamReconnect(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	name := fmt.Sprintf("binder-reconnect-%d", os.Getpid())
-	s, err := newSocketStream(ctx, name, projection{2, 2, 2, 2, 0}, 2, 2, 80, 123)
+	const pid = 0x12345678
+	s, err := newSocketStream(ctx, name, projection{2, 2, 2, 2, 0}, 2, 2, 80, pid)
 	require.NoError(t, err)
 	defer s.Close()
 	send := func() <-chan error {
@@ -123,6 +124,8 @@ func TestSocketStreamReconnect(t *testing.T) {
 		_, err = io.ReadFull(c, banner)
 		require.NoError(t, err)
 		require.Equal(t, byte(1), banner[0])
+		require.Equal(t, byte(24), banner[1])
+		require.EqualValues(t, pid, binary.LittleEndian.Uint32(banner[2:6]))
 		prefix := make([]byte, 4)
 		_, err = io.ReadFull(c, prefix)
 		require.NoError(t, err)
