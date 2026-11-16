@@ -21,6 +21,9 @@ func TestAIDLTypeToDexDescriptor(t *testing.T) {
 	reg.Register("android.bluetooth.IBluetoothGattCallback", &parser.InterfaceDecl{
 		IntfName: "IBluetoothGattCallback",
 	})
+	reg.Register("Vendor.Pkg.Outer.Inner", &parser.ParcelableDecl{
+		ParcName: "Outer.Inner",
+	})
 
 	tests := []struct {
 		name    string
@@ -68,6 +71,12 @@ func TestAIDLTypeToDexDescriptor(t *testing.T) {
 			ts:   &parser.TypeSpecifier{Name: "IBluetoothGattCallback"},
 			pkg:  "android.bluetooth",
 			want: "Landroid/bluetooth/IBluetoothGattCallback;",
+		},
+		{
+			name: "qualified_nested_type",
+			ts:   &parser.TypeSpecifier{Name: "Vendor.Pkg.Outer.Inner"},
+			pkg:  "Vendor.Pkg",
+			want: "LVendor/Pkg/Outer$Inner;",
 		},
 		{
 			name: "array_of_int",
