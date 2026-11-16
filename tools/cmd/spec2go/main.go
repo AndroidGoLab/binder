@@ -103,8 +103,7 @@ func run(
 	if smokeTests {
 		fmt.Fprintf(os.Stderr, "Generating smoke tests...\n")
 		if err := gen.GenerateAllSmokeTests(); err != nil {
-			smokeErrors := strings.Split(err.Error(), "\n")
-			fmt.Fprintf(os.Stderr, "Smoke test generation completed with %d errors (skipped)\n", len(smokeErrors))
+			return fmt.Errorf("generating smoke tests: %w", err)
 		}
 	}
 
