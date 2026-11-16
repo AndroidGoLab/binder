@@ -4,6 +4,9 @@ import (
 	"encoding/binary"
 	"errors"
 	"testing"
+
+	common "github.com/AndroidGoLab/binder/android/hardware/common"
+	"golang.org/x/sys/unix"
 )
 
 // testNativeBuffer simulates failed unlock for shared-owner tests.
@@ -13,6 +16,8 @@ type testNativeBuffer struct {
 	locked      bool
 	unlockFails bool
 	closed      bool
+	closeFD     int32
+	closeErr    error
 }
 
 // copyInto simulates a CPU read followed by unlock.
@@ -35,12 +40,21 @@ func (n *testNativeBuffer) finish() error {
 }
 
 // close refuses to release a buffer whose unlock still fails.
-func (n *testNativeBuffer) close() error {
+func (n *testNativeBuffer) close() (bool, error) {
+	if n.closed {
+		return true, nil
+	}
 	if err := n.finish(); err != nil {
-		return err
+		return false, err
 	}
 	n.closed = true
-	return nil
+	if n.closeErr != nil {
+		if err := unix.Close(int(n.closeFD)); err != nil {
+			return true, err
+		}
+		return true, n.closeErr
+	}
+	return true, nil
 }
 
 // flattened supplies empty test metadata.
@@ -49,7 +63,7 @@ func (n *testNativeBuffer) flattened() []byte { return nil }
 // TestNativeBufferOwnership verifies failed unlock blocks release across copies.
 func TestNativeBufferOwnership(t *testing.T) {
 	native := &testNativeBuffer{unlockFails: true}
-	b := &Buffer{native: native}
+	b := &Buffer{native: native, Handle: common.NativeHandle{Fds: []int32{42}}}
 	copyOfBuffer := *b
 	if err := CopyRGBAInto(b, make([]byte, 4)); err == nil {
 		t.Fatal("failed unlock must be returned")
@@ -60,12 +74,49 @@ func TestNativeBufferOwnership(t *testing.T) {
 	if err := b.Close(); err == nil || native.closed {
 		t.Fatal("locked allocation was closed")
 	}
+	if len(b.Handle.Fds) != 1 || b.Handle.Fds[0] != 42 {
+		t.Fatalf("failed release invalidated descriptors: %v", b.Handle.Fds)
+	}
 	native.unlockFails = false
 	if err := copyOfBuffer.FinishCPUAccess(); err != nil {
 		t.Fatal(err)
 	}
 	if err := b.Close(); err != nil || !native.closed {
 		t.Fatal("unlocked allocation not closed", err)
+	}
+}
+
+// TestNativeCloseDescriptorErrorInvalidatesAliases checks that a terminal
+// descriptor error does not leave a copied handle pointing at released FDs.
+//
+// Example: retrying close cannot close an unrelated reused descriptor.
+func TestNativeCloseDescriptorErrorInvalidatesAliases(t *testing.T) {
+	t.Parallel()
+	fds := make([]int, 2)
+	err := unix.Pipe2(fds, unix.O_CLOEXEC)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer unix.Close(fds[1])
+	native := &testNativeBuffer{closeFD: int32(fds[0]), closeErr: unix.EBADF}
+	b := &Buffer{native: native, Handle: common.NativeHandle{Fds: []int32{int32(fds[0])}}}
+	alias := *b
+	if err := b.Close(); !errors.Is(err, unix.EBADF) {
+		t.Fatalf("close error: %v", err)
+	}
+	if len(b.Handle.Fds) != 0 || alias.Handle.Fds[0] != -1 {
+		t.Fatalf("released descriptors remain visible: %v, %v", b.Handle.Fds, alias.Handle.Fds)
+	}
+	reused, err := unix.Dup(fds[1])
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer unix.Close(reused)
+	if err := alias.Close(); err != nil {
+		t.Fatalf("retry close: %v", err)
+	}
+	if _, err := unix.FcntlInt(uintptr(reused), unix.F_GETFD, 0); err != nil {
+		t.Fatalf("retry closed unrelated descriptor: %v", err)
 	}
 }
 

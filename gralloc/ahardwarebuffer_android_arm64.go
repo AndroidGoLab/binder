@@ -148,19 +148,19 @@ func (o *ahbOwner) finish() error {
 // close releases native and descriptor resources once CPU access ends.
 //
 // Example: preserve a locked buffer for a later cleanup attempt.
-func (o *ahbOwner) close() error {
+func (o *ahbOwner) close() (bool, error) {
 	o.mu.Lock()
 	defer o.mu.Unlock()
 	if o.ptr == nil {
-		return nil
+		return true, nil
 	}
 	if o.locked {
 		if err := o.unlock(); err != nil {
-			return err
+			return false, err
 		}
 	}
 	if err := o.lib.release.call(nil, unsafe.Pointer(&o.ptr)); err != nil {
-		return err
+		return false, err
 	}
 	o.ptr = nil
 	var errs []error
@@ -170,7 +170,7 @@ func (o *ahbOwner) close() error {
 		}
 	}
 	o.fds = nil
-	return errors.Join(errs...)
+	return true, errors.Join(errs...)
 }
 
 // copyInto locks, copies packed RGBA rows, and unlocks the allocation.

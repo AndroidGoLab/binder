@@ -12,7 +12,7 @@ import (
 type nativeBuffer interface {
 	copyInto([]byte) error
 	finish() error
-	close() error
+	close() (released bool, err error)
 	flattened() []byte
 }
 
@@ -38,6 +38,11 @@ func (b *Buffer) FinishCPUAccess() error {
 }
 
 // Close releases the buffer after its producer and all leases have stopped.
+// A failure before native release retains the descriptors for retry. Once
+// release succeeds, descriptors are invalidated even if closing one fails;
+// descriptor-close errors must not be retried because the FD may be reused.
+// Buffer copies share native ownership and descriptor entries. Close must not
+// run concurrently with access to those entries.
 //
 // Example: release a capture allocation after the display is destroyed.
 func (b *Buffer) Close() error {
@@ -45,11 +50,14 @@ func (b *Buffer) Close() error {
 		return nil
 	}
 	if b.native != nil {
-		if err := b.native.close(); err != nil {
-			return err
+		released, err := b.native.close()
+		if released {
+			for i := range b.Handle.Fds {
+				b.Handle.Fds[i] = -1
+			}
+			b.Handle.Fds = nil
 		}
-		b.Handle.Fds = nil
-		return nil
+		return err
 	}
 	var errs []error
 	for _, fd := range b.Handle.Fds {

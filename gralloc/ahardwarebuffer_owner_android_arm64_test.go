@@ -78,3 +78,36 @@ func TestAHBOwnerUnlockFailureRetainsResources(t *testing.T) {
 		}
 	}
 }
+
+// TestAHBOwnerDescriptorCloseFailureInvalidatesHandle verifies terminal close
+// invalidates handle aliases even when closing a transported descriptor fails.
+//
+// Example: a stale handle cannot refer to a subsequently reused descriptor.
+func TestAHBOwnerDescriptorCloseFailureInvalidatesHandle(t *testing.T) {
+	buffers, err := allocateNativeRGBA(8, 8, 1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	b := buffers[0]
+	alias := *b
+	if len(b.Handle.Fds) == 0 {
+		t.Fatal("allocation has no transported descriptors")
+	}
+	if err := unix.Close(int(b.Handle.Fds[0])); err != nil {
+		t.Fatal(err)
+	}
+	if err := b.Close(); !errors.Is(err, unix.EBADF) {
+		t.Fatalf("close error: %v", err)
+	}
+	if len(b.Handle.Fds) != 0 {
+		t.Fatalf("closed handle still exposes descriptors: %v", b.Handle.Fds)
+	}
+	for _, fd := range alias.Handle.Fds {
+		if fd != -1 {
+			t.Fatalf("alias retains released descriptor %d", fd)
+		}
+	}
+	if err := alias.Close(); err != nil {
+		t.Fatalf("retry close: %v", err)
+	}
+}
