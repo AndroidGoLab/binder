@@ -98,6 +98,13 @@ func TestSingleFrameModes(t *testing.T) {
 }
 
 // TestSocketStreamReconnect sends a new banner and JPEG after a client closes.
+// The component socket is driven directly; it is not a capture or STF run.
+// STF's banner and frame parsers consume a 24-byte little-endian banner and
+// a little-endian length followed by a JPEG:
+// https://github.com/openstf/stf/blob/master/lib/units/device/plugins/screen/util/banner.js
+// https://github.com/openstf/stf/blob/master/lib/units/device/plugins/screen/util/frameparser.js
+//
+// Example: reconnect and consume a new banner and framed image.
 func TestSocketStreamReconnect(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
@@ -126,14 +133,22 @@ func TestSocketStreamReconnect(t *testing.T) {
 		require.Equal(t, byte(1), banner[0])
 		require.Equal(t, byte(24), banner[1])
 		require.EqualValues(t, pid, binary.LittleEndian.Uint32(banner[2:6]))
+		require.EqualValues(t, 2, binary.LittleEndian.Uint32(banner[6:10]))
+		require.EqualValues(t, 2, binary.LittleEndian.Uint32(banner[10:14]))
+		require.EqualValues(t, 2, binary.LittleEndian.Uint32(banner[14:18]))
+		require.EqualValues(t, 2, binary.LittleEndian.Uint32(banner[18:22]))
+		require.Equal(t, byte(0), banner[22])
+		require.Equal(t, byte(2), banner[23])
 		prefix := make([]byte, 4)
 		_, err = io.ReadFull(c, prefix)
 		require.NoError(t, err)
 		data := make([]byte, binary.LittleEndian.Uint32(prefix))
 		_, err = io.ReadFull(c, data)
 		require.NoError(t, err)
-		_, err = jpeg.Decode(bytes.NewReader(data))
+		image, err := jpeg.Decode(bytes.NewReader(data))
 		require.NoError(t, err)
+		require.Equal(t, 2, image.Bounds().Dx())
+		require.Equal(t, 2, image.Bounds().Dy())
 		return c
 	}
 	first := send()

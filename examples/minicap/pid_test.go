@@ -12,6 +12,12 @@ import (
 	"time"
 )
 
+// TestStartupPID exercises the process startup channel, not ADB or STF.
+// DeviceFarmer STF splits shell output into lines, matches /^PID: (\d+)$/,
+// and waits for a PID before opening localabstract:minicap:
+// https://github.com/DeviceFarmer/stf/blob/master/lib/units/device/plugins/screen/stream.ts
+//
+// Example: start streaming with STF's projection and skip-frame flags.
 func TestStartupPID(t *testing.T) {
 	if os.Getenv("MINICAP_PID_HELPER") == "1" {
 		args := strings.Split(os.Getenv("MINICAP_PID_ARGS"), " ")
@@ -26,7 +32,7 @@ func TestStartupPID(t *testing.T) {
 		args string
 		want bool
 	}{
-		{"stream", "-P 1x1@1x1/0", true},
+		{"stream", "-S -Q 80 -P 1x1@1x1/0", true},
 		{"screenshot", "-P 1x1@1x1/0 -s", true},
 		{"test", "-P 1x1@1x1/0 -t", true},
 		{"raw", "-P 1x1@1x1/0 -raw", true},
