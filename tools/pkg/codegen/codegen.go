@@ -263,6 +263,19 @@ func (g *Generator) GenerateAll() (_err error) {
 	// generated type referenced a cross-package type that no longer
 	// exists in the spec.
 	for dir := range generatedDirs {
+		hasAncestor := false
+		for parent := filepath.Dir(dir); parent != dir; parent = filepath.Dir(parent) {
+			if generatedDirs[parent] {
+				hasAncestor = true
+				break
+			}
+			if parent == filepath.Dir(parent) {
+				break
+			}
+		}
+		if hasAncestor {
+			continue
+		}
 		if err := removeStaleGeneratedFiles(dir, generatedFiles, generatedDirs); err != nil {
 			return fmt.Errorf("cleaning generated files in %s: %w", dir, err)
 		}

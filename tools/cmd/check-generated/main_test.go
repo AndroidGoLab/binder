@@ -5,6 +5,20 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+)
+
+const (
+	// fixtureFileMode makes test data readable without granting execution.
+	//
+	// Example: generated Go fixtures use this mode.
+	fixtureFileMode = 0o644
+	// fixtureExecutableMode gives test scripts and mode fixtures execute bits.
+	//
+	// Example: a fake make command is executable.
+	fixtureExecutableMode = 0o755
 )
 
 // TestCompareOwned checks additions, deletions, modifications, and index ownership.
@@ -14,11 +28,18 @@ func TestCompareOwned(t *testing.T) {
 	t.Parallel()
 	original := t.TempDir()
 	generated := t.TempDir()
-	write := func(root, path, content string) {
+	// write stores a fixture beneath one comparison root.
+	//
+	// Example: write a stale output into the original fixture.
+	write := func(
+		root string,
+		path string,
+		content string,
+	) {
 		t.Helper()
 		name := filepath.Join(root, path)
-		if err := os.MkdirAll(filepath.Dir(name), 0o755); err != nil { t.Fatal(err) }
-		if err := os.WriteFile(name, []byte(content), 0o644); err != nil { t.Fatal(err) }
+		require.NoError(t, os.MkdirAll(filepath.Dir(name), directoryMode))
+		require.NoError(t, os.WriteFile(name, []byte(content), fixtureFileMode))
 	}
 	write(original, "same.go", "same")
 	write(generated, "same.go", "same")
@@ -30,16 +51,18 @@ func TestCompareOwned(t *testing.T) {
 	write(generated, "untracked.go", "same")
 	write(original, "mode.go", "same")
 	write(generated, "mode.go", "same")
-	if err := os.Chmod(filepath.Join(original, "mode.go"), 0o755); err != nil { t.Fatal(err) }
-	owned := map[string]bool{"same.go": true, "changed.go": true, "deleted.go": true, "added.go": true, "untracked.go": true, "mode.go": true}
-	tracked := map[string]bool{"same.go": true, "changed.go": true, "deleted.go": true, "mode.go": true}
+	require.NoError(t, os.Chmod(filepath.Join(original, "mode.go"), fixtureExecutableMode))
+	write(original, "type.go", "same")
+	require.NoError(t, os.Symlink("same.go", filepath.Join(generated, "type.go")))
+	owned := map[string]bool{"same.go": true, "changed.go": true, "deleted.go": true, "added.go": true, "untracked.go": true, "mode.go": true, "type.go": true}
+	tracked := map[string]bool{"same.go": true, "changed.go": true, "deleted.go": true, "mode.go": true, "type.go": true}
 	problems, err := compareOwned(original, generated, owned, tracked)
-	if err != nil { t.Fatal(err) }
+	require.NoError(t, err)
 	joined := strings.Join(problems, "\n")
-	for _, path := range []string{"changed.go", "deleted.go", "added.go", "untracked.go", "mode.go"} {
-		if !strings.Contains(joined, path) { t.Errorf("missing %s in %q", path, joined) }
+	for _, path := range []string{"changed.go", "deleted.go", "added.go", "untracked.go", "mode.go", "type.go"} {
+		assert.Contains(t, joined, path)
 	}
-	if strings.Contains(joined, "same.go") { t.Errorf("matching tracked file reported: %s", joined) }
+	assert.NotContains(t, joined, "same.go")
 }
 
 // TestSnapshotCopiesDirtyInputs excludes Git metadata without excluding AIDL.
@@ -50,19 +73,31 @@ func TestSnapshotCopiesDirtyInputs(t *testing.T) {
 	root := t.TempDir()
 	for path, content := range map[string]string{
 		"tools/pkg/3rdparty/project/build/new.aidl": "dirty AIDL",
+		"tools/pkg/3rdparty/project/.git": "gitdir: outside",
 		".git/index": "index",
 		"specs/pkg/overlay.yaml": "overlay",
 	} {
 		full := filepath.Join(root, path)
-		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil { t.Fatal(err) }
-		if err := os.WriteFile(full, []byte(content), 0o644); err != nil { t.Fatal(err) }
+		require.NoError(t, os.MkdirAll(filepath.Dir(full), directoryMode))
+		require.NoError(t, os.WriteFile(full, []byte(content), fixtureFileMode))
 	}
+	require.NoError(t, os.Symlink("overlay.yaml", filepath.Join(root, "specs/pkg/alias.yaml")))
 	dst := filepath.Join(t.TempDir(), "snapshot")
-	if err := snapshot(root, dst); err != nil { t.Fatal(err) }
+	require.NoError(t, snapshot(root, dst))
 	for _, path := range []string{"tools/pkg/3rdparty/project/build/new.aidl", "specs/pkg/overlay.yaml"} {
-		if _, err := os.Stat(filepath.Join(dst, path)); err != nil { t.Errorf("missing %s: %v", path, err) }
+		_, err := os.Stat(filepath.Join(dst, path))
+		assert.NoError(t, err, path)
 	}
-	if _, err := os.Stat(filepath.Join(dst, ".git")); !os.IsNotExist(err) { t.Errorf("Git metadata copied: %v", err) }
+	dirtyAIDL, err := os.ReadFile(filepath.Join(dst, "tools/pkg/3rdparty/project/build/new.aidl"))
+	require.NoError(t, err)
+	assert.Equal(t, "dirty AIDL", string(dirtyAIDL))
+	_, err = os.Stat(filepath.Join(dst, "tools/pkg/3rdparty/project/.git"))
+	assert.ErrorIs(t, err, os.ErrNotExist)
+	target, err := os.Readlink(filepath.Join(dst, "specs/pkg/alias.yaml"))
+	require.NoError(t, err)
+	assert.Equal(t, "overlay.yaml", target)
+	_, err = os.Stat(filepath.Join(dst, ".git"))
+	assert.ErrorIs(t, err, os.ErrNotExist)
 }
 
 // TestSnapshotRejectsEscapingSymlink protects the original filesystem.
@@ -71,8 +106,8 @@ func TestSnapshotCopiesDirtyInputs(t *testing.T) {
 func TestSnapshotRejectsEscapingSymlink(t *testing.T) {
 	t.Parallel()
 	root := t.TempDir()
-	if err := os.Symlink(t.TempDir(), filepath.Join(root, "outside")); err != nil { t.Fatal(err) }
-	if err := snapshot(root, filepath.Join(t.TempDir(), "snapshot")); err == nil { t.Fatal("expected escaping symlink error") }
+	require.NoError(t, os.Symlink(t.TempDir(), filepath.Join(root, "outside")))
+	require.Error(t, snapshot(root, filepath.Join(t.TempDir(), "snapshot")))
 }
 
 // TestCleanOwnedPreservesHandwrittenNeighbors exercises generated-only cleanup.
@@ -82,23 +117,30 @@ func TestCleanOwnedPreservesHandwrittenNeighbors(t *testing.T) {
 	t.Parallel()
 	root := t.TempDir()
 	for path, content := range map[string]string{
-		"pkg/generated.go": "// Code generated by aidlgen. DO NOT EDIT.\n",
+		"pkg/generated.go": "// Code generated by aidlgen. DO NOT EDIT.\npackage pkg\n",
 		"pkg/custom.go": "package pkg\n",
+		"pkg/fixture_test.go": "package pkg\nvar s = `\n// Code generated by aidlgen. DO NOT EDIT.\n`\n",
 		"specs/pkg/spec.yaml": "generated",
 		"specs/pkg/overlay.yaml": "custom",
 	} {
 		full := filepath.Join(root, path)
-		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil { t.Fatal(err) }
-		if err := os.WriteFile(full, []byte(content), 0o644); err != nil { t.Fatal(err) }
+		require.NoError(t, os.MkdirAll(filepath.Dir(full), directoryMode))
+		require.NoError(t, os.WriteFile(full, []byte(content), fixtureFileMode))
 	}
-	owned := map[string]bool{"pkg/generated.go": true, "specs/pkg/spec.yaml": true}
-	if err := cleanOwned(root, owned, nil); err != nil { t.Fatal(err) }
+	owned, producers, err := inventory(root, "", nil)
+	require.NoError(t, err)
+	require.NoError(t, cleanOwned(root, owned, nil, producers))
 	for _, path := range []string{"pkg/generated.go", "specs/pkg/spec.yaml"} {
-		if _, err := os.Stat(filepath.Join(root, path)); !os.IsNotExist(err) { t.Errorf("generated file remains %s: %v", path, err) }
+		_, err := os.Stat(filepath.Join(root, path))
+		assert.ErrorIs(t, err, os.ErrNotExist, path)
 	}
-	for _, path := range []string{"pkg/custom.go", "specs/pkg/overlay.yaml"} {
-		if _, err := os.Stat(filepath.Join(root, path)); err != nil { t.Errorf("handwritten file removed %s: %v", path, err) }
+	for _, path := range []string{"pkg/custom.go", "pkg/fixture_test.go", "specs/pkg/overlay.yaml"} {
+		_, err := os.Stat(filepath.Join(root, path))
+		assert.NoError(t, err, path)
 	}
+	data, err := os.ReadFile(filepath.Join(root, "pkg", "fixture_test.go"))
+	require.NoError(t, err)
+	assert.Equal(t, "package pkg\nvar s = `\n// Code generated by aidlgen. DO NOT EDIT.\n`\n", string(data))
 }
 
 // TestCleanOwnedRejectsEscapingParent prevents cleanup outside the checkout.
@@ -109,8 +151,9 @@ func TestCleanOwnedRejectsEscapingParent(t *testing.T) {
 	root := t.TempDir()
 	outside := t.TempDir()
 	path := filepath.Join(outside, "generated.go")
-	if err := os.WriteFile(path, []byte("// Code generated by aidlgen. DO NOT EDIT.\n"), 0o644); err != nil { t.Fatal(err) }
-	if err := os.Symlink(outside, filepath.Join(root, "pkg")); err != nil { t.Fatal(err) }
-	if err := cleanOwned(root, map[string]bool{"pkg/generated.go": true}, nil); err == nil { t.Fatal("expected escaping output error") }
-	if _, err := os.Stat(path); err != nil { t.Fatal(err) }
+	require.NoError(t, os.WriteFile(path, []byte("// Code generated by aidlgen. DO NOT EDIT.\n"), fixtureFileMode))
+	require.NoError(t, os.Symlink(outside, filepath.Join(root, "pkg")))
+	require.Error(t, cleanOwned(root, map[string]bool{"pkg/generated.go": true}, nil, nil))
+	_, err := os.Stat(path)
+	require.NoError(t, err)
 }

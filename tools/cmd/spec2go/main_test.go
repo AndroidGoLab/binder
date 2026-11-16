@@ -14,14 +14,23 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// TestRunReportsSmokeTestWriteFailure preserves output errors after proxy generation.
-//
-// Example: reject a smoke_test.go path occupied by a directory.
-func TestRunReportsSmokeTestWriteFailure(t *testing.T) {
-	t.Parallel()
-
-	specs := t.TempDir()
-	const source = `package: fuzztest
+const (
+	// smokeFixtureFileMode permits reading smoke-generation fixture files.
+	//
+	// Example: the input spec uses this mode.
+	smokeFixtureFileMode = 0o644
+	// smokeFixtureDirMode permits traversal of a smoke-generation fixture.
+	//
+	// Example: the colliding smoke path uses this mode.
+	smokeFixtureDirMode = 0o755
+	// smokeFixtureAPI identifies the API used to generate smoke fixtures.
+	//
+	// Example: transaction metadata uses this default target.
+	smokeFixtureAPI = 36
+	// smokeFailureSpec provides a service whose smoke test can be generated.
+	//
+	// Example: the fixture exercises both successful and failed smoke output.
+	smokeFailureSpec = `package: fuzztest
 go_package: fuzztest
 interfaces:
     - name: ITestService
@@ -36,13 +45,22 @@ interfaces:
           return_type:
             name: boolean
 `
-	require.NoError(t, os.WriteFile(filepath.Join(specs, "spec.yaml"), []byte(source), 0o644))
+)
+
+// TestRunReportsSmokeTestWriteFailure preserves output errors after proxy generation.
+//
+// Example: reject a smoke_test.go path occupied by a directory.
+func TestRunReportsSmokeTestWriteFailure(t *testing.T) {
+	t.Parallel()
+
+	specs := t.TempDir()
+	require.NoError(t, os.WriteFile(filepath.Join(specs, "spec.yaml"), []byte(smokeFailureSpec), smokeFixtureFileMode))
 
 	output := t.TempDir()
 	smokePath := filepath.Join(output, "fuzztest", "smoke_test.go")
-	require.NoError(t, os.MkdirAll(smokePath, 0o755))
-	require.NoError(t, os.WriteFile(filepath.Join(smokePath, "keep"), []byte("owned"), 0o644))
-	err := run(specs, output, "", true, "", 36)
+	require.NoError(t, os.MkdirAll(smokePath, smokeFixtureDirMode))
+	require.NoError(t, os.WriteFile(filepath.Join(smokePath, "keep"), []byte("owned"), smokeFixtureFileMode))
+	err := run(specs, output, "", true, "", smokeFixtureAPI)
 	require.Error(t, err)
 	require.ErrorIs(t, err, syscall.EISDIR)
 	var pathErr *os.PathError
@@ -52,7 +70,7 @@ interfaces:
 	require.NoError(t, err)
 
 	cleanOutput := t.TempDir()
-	require.NoError(t, run(specs, cleanOutput, "", true, "", 36))
+	require.NoError(t, run(specs, cleanOutput, "", true, "", smokeFixtureAPI))
 	info, err := os.Stat(filepath.Join(cleanOutput, "fuzztest", "smoke_test.go"))
 	require.NoError(t, err)
 	require.False(t, info.IsDir())

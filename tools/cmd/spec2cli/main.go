@@ -2184,27 +2184,56 @@ func writeCommandsGenPackages(
 // Example: a handwritten file beside an obsolete commands.go remains untouched.
 func cleanupGeneratedCommands(outDir string) error {
 	entries, err := os.ReadDir(outDir)
-	if err != nil { return err }
+	if err != nil {
+		return err
+	}
 	for _, entry := range entries {
 		name := entry.Name()
-		if name != "commands_gen.go" && !(strings.HasPrefix(name, "commands_gen_") && strings.HasSuffix(name, ".go")) { continue }
-		if err := removeGeneratedCLI(filepath.Join(outDir, name)); err != nil { return err }
-	}
-	genDir := filepath.Join(outDir, "gen")
-	var dirs []string
-	err = filepath.WalkDir(genDir, func(path string, entry os.DirEntry, walkErr error) error {
-		if errors.Is(walkErr, os.ErrNotExist) && path == genDir { return nil }
-		if walkErr != nil { return walkErr }
-		if entry.IsDir() { dirs = append(dirs, path); return nil }
-		return removeGeneratedCLI(path)
-	})
-	if err != nil { return err }
-	for i := len(dirs) - 1; i >= 0; i-- {
-		entries, err := os.ReadDir(dirs[i])
-		if err != nil { return err }
-		if len(entries) == 0 {
-			if err := os.Remove(dirs[i]); err != nil { return err }
+		if name != "commands_gen.go" && !(strings.HasPrefix(name, "commands_gen_") && strings.HasSuffix(name, ".go")) {
+			continue
 		}
+		if err := removeGeneratedCLI(filepath.Join(outDir, name)); err != nil {
+			return err
+		}
+	}
+	return cleanupGeneratedCLIDir(filepath.Join(outDir, "gen"))
+}
+
+// cleanupGeneratedCLIDir removes owned commands and prunes empty directories.
+//
+// Example: a handwritten neighbor keeps its containing directory intact.
+func cleanupGeneratedCLIDir(dir string) error {
+	entries, err := os.ReadDir(dir)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	for _, entry := range entries {
+		path := filepath.Join(dir, entry.Name())
+		if entry.IsDir() {
+			if err := cleanupGeneratedCLIDir(path); err != nil {
+				return err
+			}
+			continue
+		}
+		if filepath.Ext(path) != ".go" {
+			continue
+		}
+		if err := removeGeneratedCLI(path); err != nil {
+			return err
+		}
+	}
+	entries, err = os.ReadDir(dir)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if len(entries) == 0 {
+		return os.Remove(dir)
 	}
 	return nil
 }
@@ -2213,20 +2242,36 @@ func cleanupGeneratedCommands(outDir string) error {
 //
 // Example: a handwritten file is retained during stale-output cleanup.
 func removeGeneratedCLI(path string) error {
-	generated, err := codegen.ReadGeneratedBy(path, "spec2cli")
-	if errors.Is(err, os.ErrNotExist) { return nil }
-	if err != nil { return err }
-	if !generated { return nil }
-	return os.Remove(path)
+	producer, err := codegen.ReadGeneratedProducer(path)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if producer != codegen.ProducerCLI {
+		return nil
+	}
+	if err := os.Remove(path); err != nil && !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	return nil
 }
 
 // writeGeneratedCLI refuses to overwrite a handwritten destination.
 //
 // Example: a conflicting commands.go causes generation to fail.
-func writeGeneratedCLI(path string, data []byte) error {
-	generated, err := codegen.ReadGeneratedBy(path, "spec2cli")
-	if err != nil && !errors.Is(err, os.ErrNotExist) { return err }
-	if err == nil && !generated { return fmt.Errorf("refusing to overwrite handwritten file %s", path) }
+func writeGeneratedCLI(
+	path string,
+	data []byte,
+) error {
+	producer, err := codegen.ReadGeneratedProducer(path)
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	if err == nil && producer != codegen.ProducerCLI {
+		return fmt.Errorf("refusing to overwrite handwritten file %s", path)
+	}
 	return os.WriteFile(path, data, 0o644)
 }
 

@@ -2133,6 +2133,9 @@ tracked in the Git index. The check does not modify the working tree or index
 and rejects active Go workspaces.
 `make clean` removes generator-owned outputs without deleting handwritten
 neighbors or spec overlays.
+An exact standalone supported generator header declares ownership; a
+handwritten file carrying that declaration is indistinguishable from generated
+output and must not use it.
 
 ### 2. AOSP Codegen Test
 
