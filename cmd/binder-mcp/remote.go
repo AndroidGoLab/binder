@@ -8,7 +8,6 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"strconv"
 	"strings"
 	"sync"
 	"unicode/utf16"
@@ -50,12 +49,6 @@ func runRemoteMode(
 		logger.Debugf(ctx, "auto-discovered device serial: %s", serial)
 	}
 
-	// Detect the device's API level via adb getprop.
-	apiLevel, err := detectRemoteAPILevel(serial)
-	if err != nil {
-		return fmt.Errorf("detecting API level: %w", err)
-	}
-	logger.Debugf(ctx, "detected device API level: %d", apiLevel)
 
 	// Create the proxy session: cross-compile daemon, push, start, forward, connect.
 	logger.Debugf(ctx, "creating proxy session to device %s", serial)
@@ -71,6 +64,7 @@ func runRemoteMode(
 	}()
 
 	rt := session.Transport()
+	apiLevel := rt.ProtocolCapabilities().APILevel
 
 	// Resolve the version table by probing the device through the daemon.
 	// Multiple revisions may exist per API level with different transaction
@@ -121,39 +115,6 @@ func discoverDeviceSerial() (string, error) {
 	return devices[0].Serial(), nil
 }
 
-// detectRemoteAPILevel queries the device's ro.build.version.sdk property
-// via adb shell to determine the Android API level.
-func detectRemoteAPILevel(serial string) (int, error) {
-	client, err := gadb.NewClient()
-	if err != nil {
-		return 0, fmt.Errorf("connecting to ADB server: %w", err)
-	}
-
-	devices, err := client.DeviceList()
-	if err != nil {
-		return 0, fmt.Errorf("listing devices: %w", err)
-	}
-
-	for _, dev := range devices {
-		if dev.Serial() != serial {
-			continue
-		}
-
-		output, err := dev.RunShellCommand("getprop", "ro.build.version.sdk")
-		if err != nil {
-			return 0, fmt.Errorf("getprop ro.build.version.sdk: %w", err)
-		}
-
-		level, err := strconv.Atoi(strings.TrimSpace(output))
-		if err != nil {
-			return 0, fmt.Errorf("parsing API level %q: %w", output, err)
-		}
-
-		return level, nil
-	}
-
-	return 0, fmt.Errorf("device %q not found", serial)
-}
 
 // probeRemoteVersionTable determines the correct version table for the
 // device by trying each candidate revision's listServices transaction code
@@ -164,6 +125,9 @@ func probeRemoteVersionTable(
 	rt *proxy.RemoteTransport,
 	apiLevel int,
 ) (versionaware.VersionTable, error) {
+	if apiLevel <= 0 {
+		return nil, fmt.Errorf("remote target API level is unknown")
+	}
 	// Deduplicate listServices codes across revisions: if two revisions
 	// share the same code, probing once suffices.
 	type candidate struct {
@@ -175,19 +139,17 @@ func probeRemoteVersionTable(
 	var candidates []candidate
 	seenCodes := map[binder.TransactionCode]bool{}
 
-	for _, level := range []int{apiLevel, versionaware.DefaultAPILevel} {
-		for _, rev := range versionaware.Revisions[level] {
-			compiled, ok := versionaware.Tables[rev]
-			if !ok {
-				continue
-			}
-			code := compiled.Resolve(serviceManagerDescriptor, "listServices")
-			if code == 0 || seenCodes[code] {
-				continue
-			}
-			seenCodes[code] = true
-			candidates = append(candidates, candidate{rev, compiled, code})
+	for _, rev := range versionaware.Revisions[apiLevel] {
+		compiled, ok := versionaware.Tables[rev]
+		if !ok {
+			continue
 		}
+		code := compiled.Resolve(serviceManagerDescriptor, "listServices")
+		if code == 0 || seenCodes[code] {
+			continue
+		}
+		seenCodes[code] = true
+		candidates = append(candidates, candidate{rev, compiled, code})
 	}
 
 	for _, c := range candidates {
@@ -635,6 +597,13 @@ func (b *remoteIBinder) Cookie() uintptr {
 
 func (b *remoteIBinder) Transport() binder.VersionAwareTransport {
 	return nil
+}
+
+// ProtocolCapabilities returns the daemon's negotiated target snapshot.
+//
+// Example: generated serializers can inspect the remote endpoint directly.
+func (b *remoteIBinder) ProtocolCapabilities() binder.ProtocolCapabilities {
+	return b.rsm.rt.ProtocolCapabilities()
 }
 
 func (b *remoteIBinder) Identity() binder.CallerIdentity {

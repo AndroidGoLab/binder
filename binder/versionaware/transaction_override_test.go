@@ -127,4 +127,9 @@ func TestSurfaceComposerAndroid14R35Capability(t *testing.T) {
 	require.True(t, (&Transport{surfaceComposerAndroid14R35: cfg.SurfaceComposerAndroid14R35}).UsesSurfaceComposerAndroid14R35())
 	require.False(t, (&Transport{}).UsesSurfaceComposerAndroid14R35())
 	require.False(t, (&Transport{overrides: VersionTable{"android.gui.ISurfaceComposer": {"getPhysicalDisplayIds": 6, "captureDisplayById": 26}}}).UsesSurfaceComposerAndroid14R35())
+	selected := (&Transport{apiLevel: 34, surfaceComposerAndroid14R35: true}).ProtocolCapabilities()
+	require.Equal(t, binder.SurfaceComposerCaptureAndroid14R35, selected.SurfaceComposerCapture)
+	unknown := (&Transport{apiLevel: 34}).ProtocolCapabilities()
+	require.Equal(t, binder.SurfaceComposerCaptureUnknown, unknown.SurfaceComposerCapture)
+	require.Equal(t, 34, unknown.APILevel)
 }

@@ -18,8 +18,8 @@ type profileProviderBinder struct {
 	profile parcel.DisplayInfoWireProfile
 }
 
-func (b *profileProviderBinder) DisplayInfoWireProfile() parcel.DisplayInfoWireProfile {
-	return b.profile
+func (b *profileProviderBinder) ProtocolCapabilities() ProtocolCapabilities {
+	return ProtocolCapabilities{DisplayInfoWireProfile: b.profile}
 }
 
 type profileProviderTransport struct {
@@ -27,8 +27,8 @@ type profileProviderTransport struct {
 	profile parcel.DisplayInfoWireProfile
 }
 
-func (t *profileProviderTransport) DisplayInfoWireProfile() parcel.DisplayInfoWireProfile {
-	return t.profile
+func (t *profileProviderTransport) ProtocolCapabilities() ProtocolCapabilities {
+	return ProtocolCapabilities{DisplayInfoWireProfile: t.profile}
 }
 func TestDisplayInfoWireProfileFromBinder(t *testing.T) {
 	if got := DisplayInfoWireProfileFromBinder(nil); got != parcel.DisplayInfoWireProfileUnknown {

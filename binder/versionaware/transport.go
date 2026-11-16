@@ -1127,7 +1127,15 @@ func (t *Transport) Transact(
 		}
 		data = adapted
 	}
-	return t.inner.Transact(ctx, handle, code, flags, data)
+	reply, err := t.inner.Transact(ctx, handle, code, flags, data)
+	if reply != nil {
+		caps := t.ProtocolCapabilities()
+		reply.SetTargetAPILevel(caps.APILevel)
+		if reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+			reply.SetDisplayInfoWireProfile(caps.DisplayInfoWireProfile)
+		}
+	}
+	return reply, err
 }
 
 // UnderlyingBinderTransport returns the wrapped transport for identity checks.
@@ -1216,6 +1224,18 @@ func (t *Transport) Close(ctx context.Context) error {
 // APILevel returns the detected Android API level.
 func (t *Transport) APILevel() int {
 	return t.apiLevel
+}
+
+// ProtocolCapabilities returns the connection's target-side protocol facts.
+// The capture contract may be automatically recognized or explicitly selected.
+//
+// Example: choose a capture request format without inferring it from the API.
+func (t *Transport) ProtocolCapabilities() binder.ProtocolCapabilities {
+	caps := binder.ProtocolCapabilities{APILevel: t.apiLevel}
+	if t.surfaceComposerAndroid14R35 {
+		caps.SurfaceComposerCapture = binder.SurfaceComposerCaptureAndroid14R35
+	}
+	return caps
 }
 
 // ActiveTable returns the current version table.

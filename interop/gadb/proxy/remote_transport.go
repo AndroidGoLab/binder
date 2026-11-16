@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net"
 	"sync"
+	"time"
 
 	"github.com/facebookincubator/go-belt/tool/logger"
 
@@ -12,12 +13,16 @@ import (
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
+// capabilityHandshakeTimeout bounds negotiation with an unresponsive daemon.
+const capabilityHandshakeTimeout = 5 * time.Second
+
 // RemoteTransport sends binder transactions over TCP to a device-side
 // Daemon. It implements a Transact method compatible with generated
 // proxy code.
 type RemoteTransport struct {
 	conn net.Conn
 	mu   sync.Mutex
+	capabilities binder.ProtocolCapabilities
 }
 
 // NewRemoteTransport connects to the daemon at the given TCP address.
@@ -29,7 +34,24 @@ func NewRemoteTransport(
 		return nil, fmt.Errorf("connecting to daemon at %s: %w", addr, err)
 	}
 
-	return &RemoteTransport{conn: conn}, nil
+	if err := conn.SetDeadline(time.Now().Add(capabilityHandshakeTimeout)); err != nil {
+		conn.Close()
+		return nil, fmt.Errorf("setting capability deadline: %w", err)
+	}
+	if err := writeCapabilitiesRequest(conn); err != nil {
+		conn.Close()
+		return nil, fmt.Errorf("sending capability request: %w", err)
+	}
+	caps, err := readCapabilitiesResponse(conn)
+	if err != nil {
+		conn.Close()
+		return nil, fmt.Errorf("negotiating capabilities: %w", err)
+	}
+	if err := conn.SetDeadline(time.Time{}); err != nil {
+		conn.Close()
+		return nil, fmt.Errorf("clearing capability deadline: %w", err)
+	}
+	return &RemoteTransport{conn: conn, capabilities: caps}, nil
 }
 
 // Transact sends a binder transaction request to the remote daemon
@@ -69,7 +91,17 @@ func (rt *RemoteTransport) Transact(
 		}
 	}
 
-	return parcel.FromBytes(replyData), nil
+	reply := parcel.FromBytes(replyData)
+	reply.SetTargetAPILevel(rt.capabilities.APILevel)
+	reply.SetDisplayInfoWireProfile(rt.capabilities.DisplayInfoWireProfile)
+	return reply, nil
+}
+
+// ProtocolCapabilities returns the daemon's negotiated target snapshot.
+//
+// Example: choose a target-specific wire format on a non-Android host.
+func (rt *RemoteTransport) ProtocolCapabilities() binder.ProtocolCapabilities {
+	return rt.capabilities
 }
 
 // Close closes the TCP connection to the daemon.

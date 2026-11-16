@@ -53,6 +53,52 @@ func (c *captureTransport) Transact(
 	return parcel.New(), nil
 }
 
+// TestReplyCarriesTargetCapabilities checks metadata before reply decoding.
+//
+// Example: a raw reply receives its connection's API level.
+func TestReplyCarriesTargetCapabilities(t *testing.T) {
+	t.Parallel()
+	transport := &Transport{inner: &captureTransport{}, apiLevel: 34}
+	reply, err := transport.Transact(context.Background(), 1, 2, 0, parcel.New())
+	require.NoError(t, err)
+	require.Equal(t, 34, reply.TargetAPILevel())
+	require.Equal(t, parcel.DisplayInfoWireProfileUnknown, reply.DisplayInfoWireProfile())
+}
+
+// profiledReplyTransport returns a reply with independently established metadata.
+//
+// Example: preserve a profile supplied by a lower transport.
+type profiledReplyTransport struct {
+	binder.Transport
+}
+
+// Transact returns a reply with its own DisplayInfo profile.
+//
+// Example: convey a verified layout through a version-aware wrapper.
+func (*profiledReplyTransport) Transact(
+	_ context.Context,
+	_ uint32,
+	_ binder.TransactionCode,
+	_ binder.TransactionFlags,
+	_ *parcel.Parcel,
+) (*parcel.Parcel, error) {
+	reply := parcel.New()
+	reply.SetDisplayInfoWireProfile(parcel.DisplayInfoWireProfileAndroid14Vsync)
+	return reply, nil
+}
+
+// TestReplyPreservesEvidencedProfile checks that unknown does not erase evidence.
+//
+// Example: an inner transport identifies the DisplayInfo reply layout.
+func TestReplyPreservesEvidencedProfile(t *testing.T) {
+	t.Parallel()
+	transport := &Transport{inner: &profiledReplyTransport{}, apiLevel: 34}
+	reply, err := transport.Transact(context.Background(), 1, 2, 0, parcel.New())
+	require.NoError(t, err)
+	require.Equal(t, parcel.DisplayInfoWireProfileAndroid14Vsync, reply.DisplayInfoWireProfile())
+	require.Equal(t, 34, reply.TargetAPILevel())
+}
+
 // TestAndroid10InterfaceTokenTranslation checks conversion and caller ownership.
 //
 // Example: a generated proxy sends an API 29 request with a binder argument.

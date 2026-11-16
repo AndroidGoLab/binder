@@ -4,6 +4,7 @@ package proxy
 
 import (
 	"context"
+	"encoding/binary"
 	"fmt"
 	"net"
 	"sync"
@@ -117,6 +118,7 @@ func (d *Daemon) handleConnection(
 	conn net.Conn,
 ) {
 	defer conn.Close()
+	first := true
 
 	for {
 		select {
@@ -125,7 +127,29 @@ func (d *Daemon) handleConnection(
 		default:
 		}
 
-		descriptor, code, flags, data, err := ReadRequest(conn)
+		var length uint32
+		if err := binary.Read(conn, binary.BigEndian, &length); err != nil {
+			logger.Debugf(ctx, "reading request length: %v", err)
+			return
+		}
+		if length == capabilitiesMarker {
+			if !first {
+				logger.Debugf(ctx, "capability request must be first")
+				return
+			}
+			first = false
+			if err := readCapabilitiesRequest(conn); err != nil {
+				logger.Debugf(ctx, "reading capability request: %v", err)
+				return
+			}
+			if err := writeCapabilitiesResponse(conn, d.transport.ProtocolCapabilities()); err != nil {
+				logger.Debugf(ctx, "writing capability response: %v", err)
+				return
+			}
+			continue
+		}
+		first = false
+		descriptor, code, flags, data, err := readRequestBody(conn, length)
 		if err != nil {
 			logger.Debugf(ctx, "reading request: %v", err)
 			return

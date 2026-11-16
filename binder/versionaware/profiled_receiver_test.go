@@ -22,6 +22,7 @@ type profileCaptureReceiver struct {
 	level   int
 	context parcel.BinderSerializationContext
 	profile parcel.DisplayInfoWireProfile
+	replyProfile parcel.DisplayInfoWireProfile
 }
 
 func (*profileCaptureReceiver) Descriptor() string { return "example.Callback" }
@@ -31,7 +32,9 @@ func (r *profileCaptureReceiver) OnTransaction(_ context.Context, _ binder.Trans
 	r.profile = data.DisplayInfoWireProfile()
 	data.SetTargetAPILevel(0)
 	data.SetDisplayInfoWireProfile(parcel.DisplayInfoWireProfileUnknown)
-	return parcel.New(), nil
+	reply := parcel.New()
+	reply.SetDisplayInfoWireProfile(r.replyProfile)
+	return reply, nil
 }
 func TestRegisterReceiverProfilesCallbacks(t *testing.T) {
 	inner := &profileCaptureTransport{}
@@ -54,5 +57,12 @@ func TestRegisterReceiverProfilesCallbacks(t *testing.T) {
 	reply, err = other.receiver.OnTransaction(context.Background(), 1, parcel.New())
 	if err != nil || receiver.level != 34 || reply.TargetAPILevel() != 34 {
 		t.Fatalf("second callback profile = %d, reply = %v, err = %v", receiver.level, reply.TargetAPILevel(), err)
+	}
+	receiver.replyProfile = parcel.DisplayInfoWireProfileAndroid14Vsync
+	data = parcel.New()
+	data.SetDisplayInfoWireProfile(parcel.DisplayInfoWireProfileAndroid14Initial)
+	reply, err = other.receiver.OnTransaction(context.Background(), 1, data)
+	if err != nil || reply.DisplayInfoWireProfile() != receiver.replyProfile {
+		t.Fatalf("callback reply profile = %v, err = %v", reply.DisplayInfoWireProfile(), err)
 	}
 }

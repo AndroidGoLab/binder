@@ -2318,6 +2318,18 @@ defer sess.Close(ctx)
 // binder calls are routed through the remote transport.
 ```
 
+`binder.ProtocolCapabilitiesFromBinder` reports the target API, DisplayInfo
+layout, and selected SurfaceComposer capture contract as a connection-owned
+snapshot. Zero values mean unknown, not unsupported. The Android 14 r35
+capture contract can be recognized from the target library or explicitly
+selected; API level alone does not establish it. The kernel Binder ioctl
+protocol version is separate from the Android target API.
+
+Remote sessions negotiate capabilities with the device daemon before sending
+transactions. A new client fails explicitly when connected to an older daemon;
+older clients can still use a new daemon without negotiation. The TCP proxy
+does not transport Binder callbacks or file descriptors.
+
 </details>
 
 <details>

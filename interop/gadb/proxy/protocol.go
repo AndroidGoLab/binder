@@ -21,6 +21,16 @@ const (
 	// maxMessageLen caps the maximum wire message to prevent
 	// unbounded allocations from corrupted or malicious frames.
 	maxMessageLen = 16 * 1024 * 1024 // 16 MiB
+	// capabilitiesMarker cannot be a legal legacy request length.
+	capabilitiesMarker uint32 = 0xffffffff
+	// capabilitiesVersion identifies the fixed BCP1 negotiation format.
+	capabilitiesVersion uint32 = 1
+	// capabilitiesRequestLen is the exact control request body size.
+	capabilitiesRequestLen = 8
+	// capabilitiesResponseLen is the exact control response payload size.
+	capabilitiesResponseLen = 20
+	// capabilitiesMagic identifies the capability negotiation protocol.
+	capabilitiesMagic = "BCP1"
 )
 
 // WriteRequest serializes a transaction request onto w.
@@ -63,6 +73,16 @@ func ReadRequest(
 	if err = binary.Read(r, binary.BigEndian, &totalLen); err != nil {
 		return "", 0, 0, nil, fmt.Errorf("reading request total_len: %w", err)
 	}
+	return readRequestBody(r, totalLen)
+}
+
+// readRequestBody parses a legacy request after its length has been read.
+//
+// Example: the daemon dispatches the reserved marker before parsing a request.
+func readRequestBody(
+	r io.Reader,
+	totalLen uint32,
+) (descriptor string, code uint32, flags uint32, data []byte, err error) {
 	if totalLen > maxMessageLen {
 		return "", 0, 0, nil, fmt.Errorf("request too large: %d bytes (max %d)", totalLen, maxMessageLen)
 	}

@@ -22,14 +22,20 @@ func (r *profiledReceiver) OnTransaction(
 	code binder.TransactionCode,
 	data *parcel.Parcel,
 ) (*parcel.Parcel, error) {
-	level := r.transport.APILevel()
+	caps := r.transport.ProtocolCapabilities()
 	profile := data.DisplayInfoWireProfile()
-	data.SetTargetAPILevel(level)
+	if profile == parcel.DisplayInfoWireProfileUnknown {
+		profile = caps.DisplayInfoWireProfile
+		data.SetDisplayInfoWireProfile(profile)
+	}
+	data.SetTargetAPILevel(caps.APILevel)
 	data.SetBinderSerializationContext(binder.NewBinderSerializationContext(r.transport))
 	reply, err := r.receiver.OnTransaction(ctx, code, data)
 	if reply != nil {
-		reply.SetTargetAPILevel(level)
-		reply.SetDisplayInfoWireProfile(profile)
+		reply.SetTargetAPILevel(caps.APILevel)
+		if reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+			reply.SetDisplayInfoWireProfile(profile)
+		}
 		reply.SetBinderSerializationContext(binder.NewBinderSerializationContext(r.transport))
 	}
 	return reply, err
