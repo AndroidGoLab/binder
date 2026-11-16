@@ -107,13 +107,12 @@ func MarshalForTypeWithRegistry(
 		return MarshalInfo{}
 	}
 
-	// Extract optional currentPkg (index 0) and currentDef (index 1).
-	var currentPkg, currentDef string
-	if len(pkgAndDef) > 0 {
-		currentPkg = pkgAndDef[0]
-	}
-	if len(pkgAndDef) > 1 {
-		currentDef = pkgAndDef[1]
+	name := ts.Name
+	if ts.Binding != nil {
+		if ts.Binding.Unresolved || ts.Binding.Canonical == "" {
+			return MarshalInfo{}
+		}
+		name = ts.Binding.Canonical
 	}
 
 	// The @utf8InCpp annotation only affects the in-memory representation
@@ -122,58 +121,36 @@ func MarshalForTypeWithRegistry(
 	// readUtf8FromUtf16 for these fields. We therefore do NOT special-case
 	// @utf8InCpp here -- all Strings use WriteString16/ReadString16.
 
-	if info, ok := marshalPrimitiveMap[ts.Name]; ok {
+	if info, ok := marshalPrimitiveMap[name]; ok {
 		return info
 	}
 
 	// Map types require inline code generation (count + key/value pairs).
 	// The IsMap flag signals code generators to emit map-specific serialization.
-	if ts.Name == "Map" {
+	if name == "Map" {
 		return MarshalInfo{IsMap: true}
 	}
 
-	// If we have a registry, look up the type to determine marshaling strategy.
 	if registry != nil {
-		// Try fully qualified name first.
-		if def, ok := registry.Lookup(ts.Name); ok {
-			return marshalForDefinition(def)
-		}
-		// For nested types: try currentDef + "." + name and
-		// progressively shorter parent paths within the definition
-		// (not above the package boundary).
-		if currentDef != "" && currentPkg != "" &&
-			len(currentDef) > len(currentPkg)+1 {
-			defPath := currentDef
-			pkgPrefix := currentPkg + "."
-			for strings.HasPrefix(defPath, pkgPrefix) && len(defPath) > len(pkgPrefix) {
-				candidate := defPath + "." + ts.Name
-				if def, ok := registry.Lookup(candidate); ok {
-					return marshalForDefinition(def)
-				}
-				lastDot := strings.LastIndex(defPath, ".")
-				if lastDot < 0 {
-					break
-				}
-				defPath = defPath[:lastDot]
+		if ts.Binding != nil {
+			if def, ok := registry.Lookup(name); ok {
+				return marshalForDefinition(def)
 			}
+			return MarshalInfo{}
 		}
-		// Try current package + name for same-package references.
-		if currentPkg != "" {
-			candidate := currentPkg + "." + ts.Name
-			if def, ok := registry.Lookup(candidate); ok {
+		r := NewTypeRefResolver(registry, "", nil)
+		if len(pkgAndDef) > 0 {
+			r.CurrentPkg = pkgAndDef[0]
+		}
+		if len(pkgAndDef) > 1 {
+			r.CurrentDef = pkgAndDef[1]
+		}
+		if qualified := r.resolveUserQualifiedName(name); qualified != "" {
+			if def, ok := registry.Lookup(qualified); ok {
 				return marshalForDefinition(def)
 			}
 		}
-		// Try short name lookup. When multiple types share the same
-		// short name, prefer the one closest to the current package.
-		candidates := registry.LookupAllByShortName(ts.Name)
-		if len(candidates) == 1 {
-			return marshalForDefinition(candidates[0].Def)
-		}
-		if len(candidates) > 1 {
-			best := pickBestDefCandidate(candidates, currentPkg)
-			return marshalForDefinition(best)
-		}
+		return MarshalInfo{}
 	}
 
 	// Parcelable types use MarshalParcel/UnmarshalParcel.
@@ -183,46 +160,6 @@ func MarshalForTypeWithRegistry(
 	}
 }
 
-// pickBestDefCandidate picks the best definition among multiple short-name
-// candidates using the same heuristic as pickBestCandidate:
-// proximity > non-stub > top-level > shorter package > alphabetical.
-func pickBestDefCandidate(
-	candidates []struct {
-		QualifiedName string
-		Def           parser.Definition
-	},
-	currentPkg string,
-) parser.Definition {
-	type item struct {
-		def  parser.Definition
-		s    scored
-	}
-
-	items := make([]item, len(candidates))
-	for i, c := range candidates {
-		pkg := packageFromQualified(c.QualifiedName)
-		fc := parcelFieldCount(c.Def)
-		items[i] = item{
-			def: c.Def,
-			s: scored{
-				qualifiedName: c.QualifiedName,
-				fieldCount:    fc,
-				prefixLen:     commonPrefixLen(currentPkg, pkg),
-				nested:        strings.Contains(c.Def.GetName(), "."),
-				isStub:        fc == -1,
-				pkgDepth:      strings.Count(pkg, ".") + 1,
-			},
-		}
-	}
-
-	best := items[0]
-	for _, it := range items[1:] {
-		if betterTypeCandidate(it.s, best.s) {
-			best = it
-		}
-	}
-	return best.def
-}
 
 // marshalForDefinition returns the MarshalInfo based on the definition kind.
 func marshalForDefinition(def parser.Definition) MarshalInfo {

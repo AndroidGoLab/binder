@@ -5,6 +5,7 @@ type TypeSpecifier struct {
 	Pos      Position
 	Annots   []*Annotation
 	Name     string
+	Binding  *TypeBinding
 	TypeArgs []*TypeSpecifier
 	IsArray  bool
 	// FixedSize holds the fixed-size array dimension expression (e.g., "6"

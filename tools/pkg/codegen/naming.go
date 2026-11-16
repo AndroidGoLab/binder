@@ -91,7 +91,8 @@ func AIDLTypeToGo(ts *parser.TypeSpecifier) string {
 
 // aidlTypeToGoInner converts an AIDL TypeSpecifier without handling @nullable.
 func aidlTypeToGoInner(ts *parser.TypeSpecifier) string {
-	if mapped, ok := aidlPrimitiveToGo[ts.Name]; ok {
+	name := typeIdentityName(ts)
+	if mapped, ok := aidlPrimitiveToGo[name]; ok {
 		base := mapped
 		if ts.IsArray {
 			return "[]" + base
@@ -99,7 +100,7 @@ func aidlTypeToGoInner(ts *parser.TypeSpecifier) string {
 		return base
 	}
 
-	switch ts.Name {
+	switch name {
 	case "List":
 		elem := "any"
 		if len(ts.TypeArgs) > 0 {
@@ -120,7 +121,13 @@ func aidlTypeToGoInner(ts *parser.TypeSpecifier) string {
 	// User-defined or unrecognized type. Dotted names (e.g.,
 	// "ActivityManager.RunningTaskInfo") represent nested types in AIDL;
 	// flatten them by converting each segment to PascalCase and joining.
-	goName := aidlDottedNameToGo(ts.Name)
+	if ts.Binding != nil {
+		if ts.Binding.Unresolved || ts.Binding.Type == "" {
+			return ""
+		}
+		name = ts.Binding.Type
+	}
+	goName := aidlDottedNameToGo(name)
 	if ts.IsArray {
 		return "[]" + goName
 	}

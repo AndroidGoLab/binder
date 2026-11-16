@@ -2,8 +2,12 @@ package main
 
 import (
 	"errors"
+	"go/ast"
+	"go/parser"
+	"go/token"
 	"os"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"testing"
 
@@ -52,4 +56,100 @@ interfaces:
 	info, err := os.Stat(filepath.Join(cleanOutput, "fuzztest", "smoke_test.go"))
 	require.NoError(t, err)
 	require.False(t, info.IsDir())
+}
+
+// TestRepeatedCharSequenceSpecGeneration preserves the supported Java wire projection.
+//
+// Example: a ClipData-style item retains its text reader and writer.
+func TestRepeatedCharSequenceSpecGeneration(t *testing.T) {
+	t.Parallel()
+	specs := t.TempDir()
+	fixture := `package: example
+go_package: example
+parcelables:
+  - name: ClipData
+    java_wire_format:
+      - name: Items
+        write_method: repeated
+        elements:
+          - name: Text
+            write_method: char_sequence
+            delegate_type: TextUtils
+          - name: Intent
+            write_method: typed_object
+`
+	require.NoError(t, os.WriteFile(filepath.Join(specs, "spec.yaml"), []byte(fixture), 0o644))
+	output := t.TempDir()
+	require.NoError(t, run(specs, output, "", false, "", 36))
+	file, err := parser.ParseFile(token.NewFileSet(), filepath.Join(output, "example", "clipdata.go"), nil, 0)
+	require.NoError(t, err)
+	calls := map[string]bool{}
+	ast.Inspect(file, func(n ast.Node) bool {
+		call, ok := n.(*ast.CallExpr)
+		if !ok {
+			return true
+		}
+		if selector, ok := call.Fun.(*ast.SelectorExpr); ok {
+			calls[selector.Sel.Name] = true
+		}
+		return true
+	})
+	require.True(t, calls["WritePlainCharSequence"])
+	require.True(t, calls["ReadPlainCharSequence"])
+}
+
+// TestRepeatedIdentityProjectionReportsError prevents losing a nested type identity.
+//
+// Example: a repeated delegate with an explicit type cannot be emitted as opaque.
+func TestRepeatedIdentityProjectionReportsError(t *testing.T) {
+	t.Parallel()
+	for _, method := range []string{"delegate", "typed_object"} {
+		t.Run(method, func(t *testing.T) {
+			specs := t.TempDir()
+			fixture := `package: example
+go_package: example
+parcelables:
+  - name: Holder
+    java_wire_format:
+      - name: Items
+        write_method: repeated
+        elements:
+          - name: Value
+            write_method: ` + method + `
+            delegate_type: example.Value
+`
+			require.NoError(t, os.WriteFile(filepath.Join(specs, "spec.yaml"), []byte(fixture), 0o644))
+			err := run(specs, t.TempDir(), "", false, "", 36)
+			require.Error(t, err)
+			require.True(t, strings.Contains(err.Error(), "Holder") && strings.Contains(err.Error(), "Items") && strings.Contains(err.Error(), "Value"))
+		})
+	}
+}
+
+// TestRepeatedTypedObjectKnownIdentityReportsError rejects an opaque projection.
+//
+// Example: a known parcelable named Value cannot be silently written as null.
+func TestRepeatedTypedObjectKnownIdentityReportsError(t *testing.T) {
+	t.Parallel()
+	specs := t.TempDir()
+	fixture := `package: example
+go_package: example
+parcelables:
+  - name: Value
+    java_wire_format:
+      - name: Number
+        write_method: int32
+  - name: Holder
+    java_wire_format:
+      - name: Items
+        write_method: repeated
+        elements:
+          - name: Value
+            write_method: typed_object
+`
+	require.NoError(t, os.WriteFile(filepath.Join(specs, "spec.yaml"), []byte(fixture), 0o644))
+	err := run(specs, t.TempDir(), "", false, "", 36)
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "Items")
+	require.Contains(t, err.Error(), "Value")
 }

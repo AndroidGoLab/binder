@@ -57,6 +57,10 @@ func main() {
 	defaultAPI := flag.Int("default-api", 36, "API level for the local version entry")
 	baseline3rdparty := flag.String("baseline-3rdparty", "", "Path to the baseline 3rdparty directory for param version diffing")
 	baselineAPI := flag.Int("baseline-api", 35, "API level of the baseline 3rdparty sources")
+	bindingsPath := flag.String("type-bindings", "", "Source-proven occurrence corrections YAML")
+	corpusRoot := flag.String("corpus-root", "", "Root for correction document paths (explicit-file mode)")
+	corpusVersion := flag.String("corpus-version", "", "Correction source version for the current corpus")
+	baselineCorpusVersion := flag.String("baseline-corpus-version", "", "Correction source version for the baseline corpus")
 
 	var searchPaths searchPathsFlag
 	flag.Var(&searchPaths, "I", "Search path for AIDL imports (can be repeated)")
@@ -64,6 +68,16 @@ func main() {
 	flag.Parse()
 
 	positionalFiles := flag.Args()
+
+	var corrections *resolver.TypeCorrections
+	if *bindingsPath != "" {
+		var err error
+		corrections, err = resolver.LoadTypeCorrections(*bindingsPath)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Error: loading type corrections: %v\n", err)
+			os.Exit(1)
+		}
+	}
 
 	if err := run(
 		*thirdpartyDir,
@@ -74,10 +88,26 @@ func main() {
 		*baselineAPI,
 		searchPaths,
 		positionalFiles,
+		typeCorrectionInput{
+			Corrections: corrections,
+			Root: *corpusRoot,
+			Version: *corpusVersion,
+			BaselineVersion: *baselineCorpusVersion,
+		},
 	); err != nil {
 		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
 		os.Exit(1)
 	}
+}
+
+// typeCorrectionInput selects source-proven occurrence corrections for each corpus.
+//
+// Example: current and API35 use distinct version selectors.
+type typeCorrectionInput struct {
+	Corrections     *resolver.TypeCorrections
+	Root            string
+	Version         string
+	BaselineVersion string
 }
 
 func run(
@@ -89,9 +119,25 @@ func run(
 	baselineAPI int,
 	searchPaths []string,
 	positionalFiles []string,
+	corrections typeCorrectionInput,
 ) error {
+	if corrections.Corrections != nil && corrections.Version == "" {
+		return fmt.Errorf("-corpus-version is required with -type-bindings")
+	}
+	if corrections.Corrections == nil && (corrections.Root != "" || corrections.Version != "" || corrections.BaselineVersion != "") {
+		return fmt.Errorf("corpus correction selectors require -type-bindings")
+	}
+	if corrections.Corrections != nil && baseline3rdparty != "" && corrections.BaselineVersion == "" {
+		return fmt.Errorf("-baseline-corpus-version is required with baseline type corrections")
+	}
+	if corrections.BaselineVersion != "" && (baseline3rdparty == "" || len(positionalFiles) > 0) {
+		return fmt.Errorf("-baseline-corpus-version requires a baseline discovery corpus")
+	}
 	if len(positionalFiles) > 0 {
-		return runExplicitFiles(outputDir, searchPaths, positionalFiles)
+		if corrections.Corrections != nil && corrections.Root == "" {
+			return fmt.Errorf("-corpus-root is required for explicit-file corrections")
+		}
+		return runExplicitFiles(outputDir, searchPaths, positionalFiles, corrections)
 	}
 
 	if thirdpartyDir == "" {
@@ -105,6 +151,7 @@ func run(
 		defaultAPI,
 		baseline3rdparty,
 		baselineAPI,
+		corrections,
 	)
 }
 
@@ -112,6 +159,7 @@ func runExplicitFiles(
 	outputDir string,
 	searchPaths []string,
 	files []string,
+	corrections typeCorrectionInput,
 ) error {
 	if len(searchPaths) == 0 {
 		return fmt.Errorf("no search paths specified; use -I <search-path>")
@@ -126,9 +174,17 @@ func runExplicitFiles(
 			continue
 		}
 	}
+	if err := r.BindTypes(); err != nil {
+		return fmt.Errorf("binding AIDL types: %w", err)
+	}
+	if corrections.Corrections != nil {
+		if err := corrections.Corrections.Apply(r, corrections.Root, corrections.Version, files, false); err != nil {
+			return fmt.Errorf("applying type corrections: %w", err)
+		}
+	}
 
 	allDefs := r.Registry.All()
-	specs := convertToSpecs(allDefs)
+	specs := convertToSpecs(allDefs, r.DefinitionDocuments)
 
 	return spec.WriteAllSpecs(outputDir, specs)
 }
@@ -140,6 +196,7 @@ func runDiscovery(
 	defaultAPI int,
 	baseline3rdparty string,
 	baselineAPI int,
+	corrections typeCorrectionInput,
 ) error {
 	absThirdparty, err := filepath.Abs(thirdpartyDir)
 	if err != nil {
@@ -177,11 +234,23 @@ func runDiscovery(
 		resolvedCount++
 	}
 	fmt.Fprintf(os.Stderr, "Resolved %d files (%d parse failures)\n", resolvedCount, parseFailCount)
+	if err := r.BindTypes(); err != nil {
+		return fmt.Errorf("binding AIDL types: %w", err)
+	}
+	if corrections.Corrections != nil {
+		root := corrections.Root
+		if root == "" {
+			root = absThirdparty
+		}
+		if err := corrections.Corrections.Apply(r, root, corrections.Version, aidlFiles, true); err != nil {
+			return fmt.Errorf("applying type corrections: %w", err)
+		}
+	}
 
 	allDefs := r.Registry.All()
 	fmt.Fprintf(os.Stderr, "Total definitions: %d\n", len(allDefs))
 
-	specs := convertToSpecs(allDefs)
+	specs := convertToSpecs(allDefs, r.DefinitionDocuments)
 
 	if fetchVersions {
 		if err := embedVersionCodes(absThirdparty, defaultAPI, specs); err != nil {
@@ -190,7 +259,7 @@ func runDiscovery(
 	}
 
 	if baseline3rdparty != "" {
-		if err := diffBaselineParams(baseline3rdparty, baselineAPI, defaultAPI, specs); err != nil {
+		if err := diffBaselineParams(baseline3rdparty, baselineAPI, defaultAPI, specs, corrections); err != nil {
 			return fmt.Errorf("diffing baseline params: %w", err)
 		}
 	}
@@ -208,6 +277,7 @@ func runDiscovery(
 // grouped by Go package.
 func convertToSpecs(
 	allDefs map[string]parser.Definition,
+	documents map[string]*parser.Document,
 ) map[string]*spec.PackageSpec {
 	specs := map[string]*spec.PackageSpec{}
 
@@ -220,7 +290,12 @@ func convertToSpecs(
 
 	for _, qualifiedName := range qualifiedNames {
 		def := allDefs[qualifiedName]
-		aidlPkg, typeName := splitQualifiedName(qualifiedName)
+		doc := documents[qualifiedName]
+		if doc == nil || doc.Package == nil {
+			continue
+		}
+		aidlPkg := doc.Package.Name
+		typeName := strings.TrimPrefix(qualifiedName, aidlPkg+".")
 		if aidlPkg == "" {
 			continue
 		}
@@ -244,29 +319,6 @@ func convertToSpecs(
 	}
 
 	return specs
-}
-
-// splitQualifiedName splits "android.os.IServiceManager" into
-// ("android.os", "IServiceManager"). For nested types like
-// "android.os.IServiceManager.InnerType", returns ("android.os", "IServiceManager.InnerType").
-func splitQualifiedName(
-	qualifiedName string,
-) (string, string) {
-	parts := strings.Split(qualifiedName, ".")
-	if len(parts) < 2 {
-		return "", qualifiedName
-	}
-
-	// Find the split point: the first segment that starts with an uppercase letter
-	// is the type name boundary. Everything before it is the package.
-	for i := 1; i < len(parts); i++ {
-		if len(parts[i]) > 0 && parts[i][0] >= 'A' && parts[i][0] <= 'Z' {
-			return strings.Join(parts[:i], "."), strings.Join(parts[i:], ".")
-		}
-	}
-
-	// Fallback: last segment is the type name.
-	return strings.Join(parts[:len(parts)-1], "."), parts[len(parts)-1]
 }
 
 func convertDefinition(
@@ -384,6 +436,7 @@ func convertTypeRef(
 
 	tr := spec.TypeRef{
 		Name:       ts.Name,
+		Binding:    ts.Binding,
 		IsArray:    ts.IsArray,
 		FixedSize:  ts.FixedSize,
 		IsNullable: hasAnnotation(ts.Annots, "nullable"),

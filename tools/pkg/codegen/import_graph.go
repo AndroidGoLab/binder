@@ -54,13 +54,39 @@ func BuildImportGraph(registry *resolver.TypeRegistry) *ImportGraph {
 	for qualifiedName, def := range allDefs {
 		defName := def.GetName()
 		srcPkg := packageFromDef(qualifiedName, defName)
+		if pkg, _, ok := registry.TypeBoundary(qualifiedName); ok {
+			srcPkg = pkg
+		}
 		if srcPkg == "" {
 			continue
 		}
 
-		typeNames := collectTypeNames(def)
-		for _, typeName := range typeNames {
-			targetPkg := g.resolveTypePkg(typeName, srcPkg, registry)
+		for _, ts := range collectTypeSpecs(def) {
+			if ts == nil {
+				continue
+			}
+			targetPkg := ""
+			if ts.Binding != nil {
+				if ts.Binding.Unresolved {
+					continue
+				}
+				targetPkg = ts.Binding.Package
+			}
+			if targetPkg == "" {
+				name := typeIdentityName(ts)
+				if name == "" || name == "List" || name == "Map" {
+					continue
+				}
+				if _, builtin := aidlPrimitiveToGo[name]; builtin {
+					continue
+				}
+				if ts.Binding != nil {
+					if _, ok := registry.Lookup(name); !ok {
+						continue
+					}
+				}
+				targetPkg = g.resolveTypePkg(name, srcPkg, registry)
+			}
 			if targetPkg == "" || targetPkg == srcPkg {
 				continue
 			}
@@ -479,6 +505,44 @@ func extractImportPath(line string) string {
 	return line[start+1 : start+1+end]
 }
 
+// collectTypeSpecs returns the references directly contained in a definition.
+//
+// Example: a method return and its parameters are separate references.
+func collectTypeSpecs(def parser.Definition) []*parser.TypeSpecifier {
+	var refs []*parser.TypeSpecifier
+	// appendType recursively includes generic arguments in dependency analysis.
+	//
+	// Example: List<Item> includes both the list and Item references.
+	var appendType func(*parser.TypeSpecifier)
+	appendType = func(ts *parser.TypeSpecifier) {
+		if ts == nil {
+			return
+		}
+		refs = append(refs, ts)
+		for _, arg := range ts.TypeArgs {
+			appendType(arg)
+		}
+	}
+	switch d := def.(type) {
+	case *parser.InterfaceDecl:
+		for _, method := range d.Methods {
+			appendType(method.ReturnType)
+			for _, param := range method.Params {
+				appendType(param.Type)
+			}
+		}
+	case *parser.ParcelableDecl:
+		for _, field := range d.Fields {
+			appendType(field.Type)
+		}
+	case *parser.UnionDecl:
+		for _, field := range d.Fields {
+			appendType(field.Type)
+		}
+	}
+	return refs
+}
+
 // collectTypeNames extracts all type names referenced by a definition.
 // These are the raw AIDL type names (possibly qualified) from fields,
 // method parameters, return types, etc.
@@ -533,10 +597,17 @@ func collectTypeSpecNames(ts *parser.TypeSpecifier) []string {
 
 	var names []string
 
-	// Skip primitives and built-in types.
-	if _, ok := aidlPrimitiveToGo[ts.Name]; !ok {
-		if ts.Name != "List" && ts.Name != "Map" {
-			names = append(names, ts.Name)
+	name := ts.Name
+	if ts.Binding != nil {
+		if ts.Binding.Unresolved || ts.Binding.Canonical == "" {
+			name = ""
+		} else {
+			name = ts.Binding.Canonical
+		}
+	}
+	if name != "" {
+		if _, ok := aidlPrimitiveToGo[name]; !ok && name != "List" && name != "Map" {
+			names = append(names, name)
 		}
 	}
 
@@ -553,37 +624,16 @@ func (g *ImportGraph) resolveTypePkg(
 	currentPkg string,
 	registry *resolver.TypeRegistry,
 ) string {
-	// Try fully qualified lookup.
-	if def, ok := registry.Lookup(typeName); ok {
-		return packageFromDef(typeName, def.GetName())
+	r := TypeRefResolver{Registry: registry, CurrentPkg: currentPkg}
+	name := r.resolveUserQualifiedName(typeName)
+	if name == "" {
+		return ""
 	}
-
-	// Try current package + name.
-	candidate := currentPkg + "." + typeName
-	if def, ok := registry.Lookup(candidate); ok {
-		return packageFromDef(candidate, def.GetName())
+	if pkg, _, ok := registry.TypeBoundary(name); ok {
+		return pkg
 	}
-
-	// Try short name lookup.
-	if qualifiedName, _, ok := registry.LookupQualifiedByShortName(typeName); ok {
-		if def, ok := registry.Lookup(qualifiedName); ok {
-			return packageFromDef(qualifiedName, def.GetName())
-		}
+	if def, ok := registry.Lookup(name); ok {
+		return packageFromDef(name, def.GetName())
 	}
-
-	// For dotted names, try resolving the first segment as a type.
-	if strings.Contains(typeName, ".") {
-		dotIdx := strings.IndexByte(typeName, '.')
-		firstPart := typeName[:dotIdx]
-		rest := typeName[dotIdx+1:]
-
-		if parentQualified, _, ok := registry.LookupQualifiedByShortName(firstPart); ok {
-			candidate := parentQualified + "." + rest
-			if def, ok := registry.Lookup(candidate); ok {
-				return packageFromDef(candidate, def.GetName())
-			}
-		}
-	}
-
 	return ""
 }

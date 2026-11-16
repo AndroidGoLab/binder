@@ -56,10 +56,14 @@ func detectRecursiveTypes(
 	pkgTypes := map[string]*typeDef{} // goName -> typeDef
 	for qualifiedName, def := range allDefs {
 		pkg := packageFromDef(qualifiedName, def.GetName())
+		typeName := def.GetName()
+		if boundPkg, boundType, ok := registry.TypeBoundary(qualifiedName); ok {
+			pkg, typeName = boundPkg, boundType
+		}
 		if pkg != currentPkg {
 			continue
 		}
-		goName := AIDLToGoName(def.GetName())
+		goName := AIDLToGoName(typeName)
 		pkgTypes[goName] = &typeDef{
 			qualifiedName: qualifiedName,
 			goName:        goName,
@@ -98,7 +102,7 @@ func detectRecursiveTypes(
 				}
 				// Skip references through arrays/slices — Go slices are
 				// already pointer-like and don't create infinite-size structs.
-				if field.Type.IsArray || field.Type.Name == "List" {
+				if field.Type.IsArray || typeIdentityName(field.Type) == "List" {
 					continue
 				}
 				if graph[goName] == nil {
@@ -132,6 +136,26 @@ func collectFieldTypeRefs(
 ) []string {
 	if ts == nil {
 		return nil
+	}
+	if ts.Binding != nil {
+		if ts.Binding.Unresolved || ts.Binding.Canonical == "" {
+			return nil
+		}
+		def, ok := registry.Lookup(ts.Binding.Canonical)
+		if !ok {
+			return nil
+		}
+		pkg, name := packageFromDef(ts.Binding.Canonical, def.GetName()), def.GetName()
+		if boundPkg, boundType, ok := registry.TypeBoundary(ts.Binding.Canonical); ok {
+			pkg, name = boundPkg, boundType
+		}
+		if ts.Binding.Package != "" {
+			pkg, name = ts.Binding.Package, ts.Binding.Type
+		}
+		if pkg != currentPkg {
+			return nil
+		}
+		return []string{name}
 	}
 
 	// Primitives don't reference user types.

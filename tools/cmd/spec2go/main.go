@@ -71,7 +71,9 @@ func run(
 	// Convert specs to parser AST and register in a type registry.
 	registry := resolver.NewTypeRegistry()
 	for _, ps := range specs {
-		registerPackageSpec(registry, ps, parcelableIndex)
+		if err := registerPackageSpec(registry, ps, parcelableIndex); err != nil {
+			return fmt.Errorf("registering package %s: %w", ps.AIDLPackage, err)
+		}
 	}
 
 	allDefs := registry.All()
@@ -243,30 +245,34 @@ func registerPackageSpec(
 	registry *resolver.TypeRegistry,
 	ps *spec.PackageSpec,
 	parcIdx parcelableIndex,
-) {
+) error {
 	for _, iface := range ps.Interfaces {
 		qualifiedName := ps.AIDLPackage + "." + iface.Name
 		def := convertInterfaceToAST(iface)
-		registry.Register(qualifiedName, def)
+		registry.RegisterInPackage(qualifiedName, ps.AIDLPackage, def)
 	}
 
 	for _, parc := range ps.Parcelables {
 		qualifiedName := ps.AIDLPackage + "." + parc.Name
-		def := convertParcelableToAST(parc, ps.AIDLPackage, parcIdx)
-		registry.Register(qualifiedName, def)
+		def, err := convertParcelableToAST(parc, ps.AIDLPackage, parcIdx)
+		if err != nil {
+			return fmt.Errorf("parcelable %s: %w", qualifiedName, err)
+		}
+		registry.RegisterInPackage(qualifiedName, ps.AIDLPackage, def)
 	}
 
 	for _, enum := range ps.Enums {
 		qualifiedName := ps.AIDLPackage + "." + enum.Name
 		def := convertEnumToAST(enum)
-		registry.Register(qualifiedName, def)
+		registry.RegisterInPackage(qualifiedName, ps.AIDLPackage, def)
 	}
 
 	for _, union := range ps.Unions {
 		qualifiedName := ps.AIDLPackage + "." + union.Name
 		def := convertUnionToAST(union)
-		registry.Register(qualifiedName, def)
+		registry.RegisterInPackage(qualifiedName, ps.AIDLPackage, def)
 	}
+	return nil
 }
 
 // convertInterfaceToAST converts an InterfaceSpec back to a parser.InterfaceDecl.
@@ -348,6 +354,7 @@ func convertTypeRefToAST(
 ) *parser.TypeSpecifier {
 	ts := &parser.TypeSpecifier{
 		Name:      tr.Name,
+		Binding:   tr.Binding,
 		IsArray:   tr.IsArray,
 		FixedSize: tr.FixedSize,
 	}
@@ -445,7 +452,7 @@ func convertParcelableToAST(
 	parc spec.ParcelableSpec,
 	currentPkg string,
 	parcIdx parcelableIndex,
-) *parser.ParcelableDecl {
+) (*parser.ParcelableDecl, error) {
 	decl := &parser.ParcelableDecl{
 		ParcName:         parc.Name,
 		Annots:           convertAnnotationNamesToAST(parc.Annotations),
@@ -477,6 +484,14 @@ func convertParcelableToAST(
 			if jwf.WriteMethod == "repeated" && len(jwf.Elements) > 0 {
 				var elems []parser.JavaWireField
 				for _, e := range jwf.Elements {
+					// Repeated codegen has no typed fields; don't erase an
+					// explicit or discoverable parcelable identity as a null marker.
+					if e.WriteMethod == "delegate" || e.WriteMethod == "typed_object" && (e.DelegateType != "" || parcIdx[delegateFieldName(e.Name)] != "") {
+						return nil, fmt.Errorf("repeated field %s element %s: %s identity cannot be projected", jwf.Name, e.Name, e.WriteMethod)
+					}
+					if e.WriteMethod == "repeated" || len(e.Elements) > 0 {
+						return nil, fmt.Errorf("repeated field %s element %s: nested repeated projection is unsupported", jwf.Name, e.Name)
+					}
 					elems = append(elems, parser.JavaWireField{
 						Name:        e.Name,
 						WriteMethod: e.WriteMethod,
@@ -593,7 +608,7 @@ func convertParcelableToAST(
 		decl.Constants = append(decl.Constants, convertConstantToAST(c))
 	}
 
-	return decl
+	return decl, nil
 }
 
 // convertFieldToAST converts a FieldSpec back to a parser.FieldDecl.
@@ -1174,10 +1189,7 @@ func newRegistryResolver(
 	registry *resolver.TypeRegistry,
 ) *resolver.Resolver {
 	r := resolver.New(nil)
-	// Transfer all definitions from our registry to the resolver's registry.
-	for qualifiedName, def := range registry.All() {
-		r.Registry.Register(qualifiedName, def)
-	}
+	r.Registry = registry
 	return r
 }
 

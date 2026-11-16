@@ -1,0 +1,48 @@
+corrections:
+  - &current
+    version: current
+    document: packages-modules-bluetooth/android/app/aidl/android/bluetooth/IBluetoothSocketManager.aidl
+    source_sha256: 7cdaf04cd64ff7108a9fa2d97efcf0203901fd2fb567ac81ad7ef21c9077206c
+    owner: android.bluetooth.IBluetoothSocketManager
+    method: connectSocket
+    parameter: 5
+    type_args: []
+    expected: {name: AttributionSource, array: false, fixed_size: '', type_args: []}
+    binding: {canonical: android.content.AttributionSource, package: android.content, type: AttributionSource}
+    evidence: packages-modules-bluetooth/android/app/src/com/android/bluetooth/btservice/BluetoothSocketManagerBinder.java imports android.content.AttributionSource; frameworks-base/core/java/android/content/AttributionSource.aidl declares it.
+  - <<: *current
+    method: connectSocketWithOffload
+    parameter: 10
+  - <<: *current
+    method: createSocketChannel
+    parameter: 5
+  - <<: *current
+    method: createSocketChannelWithOffload
+    parameter: 10
+  - <<: *current
+    method: requestMaximumTxDataLength
+    parameter: 1
+  - <<: *current
+    method: getL2capLocalChannelId
+    parameter: 1
+  - <<: *current
+    method: getL2capRemoteChannelId
+    parameter: 1
+  - &baseline
+    <<: *current
+    version: api35
+    source_sha256: e09b339be1d1a6ed08769211a984de498c03b7819972e99d1f9975490dbc6e66
+    method: getL2capLocalChannelId
+    parameter: 1
+  - <<: *baseline
+    method: getL2capRemoteChannelId
+  - version: current
+    document: packages-modules-bluetooth/service/aidl/android/bluetooth/IBluetoothManager.aidl
+    source_sha256: eeeb3d35ca1428e485e51a84628da603494cd7e71a3707b2e361a8a62340c749
+    owner: android.bluetooth.IBluetoothManager
+    method: getServiceMessenger
+    return: true
+    type_args: []
+    expected: {name: Messenger, array: false, fixed_size: '', type_args: []}
+    binding: {canonical: android.os.Messenger, package: android.os, type: Messenger}
+    evidence: packages-modules-bluetooth/service/src/com/android/server/bluetooth/BluetoothServiceBinder.java imports android.os.Messenger and overrides getServiceMessenger; frameworks-base/core/java/android/os/Messenger.aidl declares it.

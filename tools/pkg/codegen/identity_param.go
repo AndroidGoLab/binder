@@ -61,7 +61,7 @@ func identityFieldForParam(param *parser.ParamDecl) string {
 		return ""
 	}
 
-	if param.Type.Name != mapping.AIDLType {
+	if typeIdentityName(param.Type) != mapping.AIDLType {
 		return ""
 	}
 

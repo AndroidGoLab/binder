@@ -3,10 +3,100 @@ package main
 import (
 	"testing"
 
+	"github.com/AndroidGoLab/binder/tools/pkg/parser"
 	"github.com/AndroidGoLab/binder/tools/pkg/spec"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
+// bindTestTypes supplies identities for the legacy fixtures in this file.
+//
+// Example: a fixture named Item denotes the canonical identity Item.
+func bindTestTypes(params []spec.ParamSpec) {
+	for i := range params {
+		bindTestType(&params[i].Type)
+	}
+}
+
+// bindTestType binds one fixture type and its arguments.
+//
+// Example: a List<Item> fixture binds both List and Item.
+func bindTestType(ref *spec.TypeRef) {
+	if ref.Binding == nil {
+		ref.Binding = &parser.TypeBinding{Canonical: ref.Name}
+	}
+	for i := range ref.TypeArgs {
+		bindTestType(&ref.TypeArgs[i])
+	}
+}
+
+// diffMethodParams annotates fixture methods and fails on invalid identities.
+//
+// Example: a fixture type change produces two bounded variants.
+func diffMethodParams(oldMethod, newMethod spec.MethodSpec, oldAPI, newAPI int) []spec.ParamSpec {
+	bindTestTypes(oldMethod.Params)
+	bindTestTypes(newMethod.Params)
+	result, err := annotateVersionParams(oldMethod, newMethod, oldAPI, newAPI)
+	if err != nil {
+		panic(err)
+	}
+	return result
+}
+
+// paramsChanged compares fixture parameters and fails on invalid identities.
+//
+// Example: equal fixture types report no version change.
+func paramsChanged(old, new []spec.ParamSpec) bool {
+	bindTestTypes(old)
+	bindTestTypes(new)
+	changed, err := compareVersionParams(old, new)
+	if err != nil {
+		panic(err)
+	}
+	return changed
+}
+
+
+// TestVersionDiffCanonicalTypes compares semantic identities recursively.
+//
+// Example: imported and fully qualified names refer to the same type.
+func TestVersionDiffCanonicalTypes(t *testing.T) {
+	t.Parallel()
+
+	old := spec.MethodSpec{Params: []spec.ParamSpec{{Type: spec.TypeRef{
+		Name: "List", TypeArgs: []spec.TypeRef{{Name: "Item", Binding: &parser.TypeBinding{Canonical: "first.Item"}}},
+	}}}}
+	same := spec.MethodSpec{Params: []spec.ParamSpec{{Type: spec.TypeRef{
+		Name: "List", TypeArgs: []spec.TypeRef{{Name: "first.Item", Binding: &parser.TypeBinding{Canonical: "first.Item"}}},
+	}}}}
+	different := spec.MethodSpec{Params: []spec.ParamSpec{{Type: spec.TypeRef{
+		Name: "List", TypeArgs: []spec.TypeRef{{Name: "Item", Binding: &parser.TypeBinding{Canonical: "second.Item"}}},
+	}}}}
+
+	assert.False(t, paramsChanged(old.Params, same.Params))
+	require.Len(t, diffMethodParams(old, same, 34, 36), 1)
+	assert.True(t, paramsChanged(old.Params, different.Params))
+	result := diffMethodParams(old, different, 34, 36)
+	require.Len(t, result, 2)
+	assert.Equal(t, 34, result[0].MaxAPILevel)
+	assert.Equal(t, 36, result[1].MinAPILevel)
+}
+
+// TestVersionDiffRejectsUnresolvedIdentity prevents unknown types from being compared.
+//
+// Example: an unresolved generic argument requires a diagnostic.
+func TestVersionDiffRejectsUnresolvedIdentity(t *testing.T) {
+	t.Parallel()
+
+	params := []spec.ParamSpec{{Type: spec.TypeRef{
+		Name: "List", TypeArgs: []spec.TypeRef{{Name: "Item", Binding: &parser.TypeBinding{Unresolved: true}}},
+	}}}
+	require.Error(t, validateVersionParamIdentities(params))
+	require.NoError(t, validateVersionParamIdentities([]spec.ParamSpec{{Type: spec.TypeRef{
+		Name: "Item", Binding: &parser.TypeBinding{Canonical: "first.Item"},
+	}}}))
+	require.NoError(t, validateVersionParamIdentities([]spec.ParamSpec{{Type: spec.TypeRef{Name: "int"}}}))
+	require.Error(t, validateVersionParamIdentities([]spec.ParamSpec{{Type: spec.TypeRef{Name: "Item"}}}))
+}
 
 func TestDiffMethodParams_TrailingAddition(t *testing.T) {
 	oldMethod := spec.MethodSpec{

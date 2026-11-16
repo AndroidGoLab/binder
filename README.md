@@ -2071,11 +2071,27 @@ With the AOSP submodules in `tools/pkg/3rdparty/`:
 
 ```bash
 git submodule update --init --depth 1
-go run ./tools/cmd/aidl2spec -3rdparty tools/pkg/3rdparty -output specs/
+go run ./tools/cmd/aidl2spec -3rdparty tools/pkg/3rdparty -output specs/ -type-bindings tools/cmd/aidl2spec/type-bindings.yaml -corpus-version current
 go run ./tools/cmd/spec2go -specs specs/ -output . -smoke-tests
 ```
 
 This discovers all AIDL files across `frameworks-base`, `frameworks-native`, `hardware-interfaces`, and `system-hardware-interfaces`, infers search roots from package declarations, and generates Go proxies for all AOSP services. The current AOSP snapshot produces **5,178 Go files** across **407 packages**.
+
+Generated specs preserve the spelling of each AIDL type reference and record its
+resolved identity separately. The binding also retains a known package/type
+boundary for nested types; an unresolved reference is distinct from an older
+spec that has no binding metadata. Older specs remain readable, but references
+whose identity cannot be determined unambiguously must be regenerated from
+their AIDL source or supplied with an explicit binding. An explicit import
+identifies its target even when that target's definition is unavailable.
+
+The maintained `type-bindings.yaml` supplies source-cited corrections for
+specific occurrences whose source lacks an import. Corrections apply only
+after normal lexical and import resolution, and stale source, conflicting
+bindings, or unmatched selected records are errors. Explicit-file conversion
+does not load corrections automatically; pass `-type-bindings`, `-corpus-root`,
+and `-corpus-version` to select them. Baseline conversion uses its own
+`-baseline-corpus-version` and source root.
 
 ### Transaction Code Resolution
 

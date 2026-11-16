@@ -48,7 +48,7 @@ func TestMethodNativeContextReachability(t *testing.T) {
 		{"empty java wire", &parser.TypeSpecifier{Name: "EmptyJava"}, true},
 		{"direct java delegate", &parser.TypeSpecifier{Name: "JavaDelegate"}, true},
 		{"java wire override", &parser.TypeSpecifier{Name: "JavaOverride"}, false},
-		{"interface", &parser.TypeSpecifier{Name: "ISeparate"}, false},
+		{"interface", &parser.TypeSpecifier{Name: "ISeparate"}, true},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -61,5 +61,19 @@ func TestMethodNativeContextReachability(t *testing.T) {
 	param := &parser.MethodDecl{Params: []*parser.ParamDecl{{Type: &parser.TypeSpecifier{Name: "FutureNative"}, Direction: parser.DirectionOut}}}
 	if !methodNeedsNativeContext(param, opts) {
 		t.Fatal("out parameters must propagate native context")
+	}
+}
+
+// TestNativeContextBoundNestedType follows the bound nested definition.
+//
+// Example: a nested parcelable's bound native field requires context.
+func TestNativeContextBoundNestedType(t *testing.T) {
+	t.Parallel()
+	registry := resolver.NewTypeRegistry()
+	registry.RegisterInPackage("Vendor.Pkg.outer.native", "Vendor.Pkg", &parser.ParcelableDecl{ParcName: "native", NativeParcelable: true})
+	registry.RegisterInPackage("Vendor.Pkg.outer.inner", "Vendor.Pkg", &parser.ParcelableDecl{ParcName: "inner", Fields: []*parser.FieldDecl{{Type: &parser.TypeSpecifier{Name: "native", Binding: &parser.TypeBinding{Canonical: "Vendor.Pkg.outer.native", Package: "Vendor.Pkg", Type: "outer.native"}}}}})
+	ref := &parser.TypeSpecifier{Name: "inner", Binding: &parser.TypeBinding{Canonical: "Vendor.Pkg.outer.inner", Package: "Vendor.Pkg", Type: "outer.inner"}}
+	if !methodNeedsNativeContext(&parser.MethodDecl{ReturnType: ref}, GenOptions{Registry: registry}) {
+		t.Fatal("bound nested native field must require context")
 	}
 }

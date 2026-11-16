@@ -180,12 +180,12 @@ func writeUnionMarshalParcel(
 
 		f.P("\tcase %s:", tagConst)
 
-		if fieldType.IsArray || fieldType.Name == "List" {
+		if fieldType.IsArray || typeIdentityName(fieldType) == "List" {
 			writeArrayFieldToParcel(f, fieldType, fieldAccess, "p", structName, opts, typeRef)
 			continue
 		}
 
-		if fieldType.Name == "Map" {
+		if typeIdentityName(fieldType) == "Map" {
 			writeMapFieldToParcel(f, fieldType, fieldAccess, "p", opts, typeRef)
 			continue
 		}
@@ -281,13 +281,13 @@ func writeUnionUnmarshalParcel(
 
 		f.P("\tcase %s:", tagConst)
 
-		if fieldType.IsArray || fieldType.Name == "List" {
+		if fieldType.IsArray || typeIdentityName(fieldType) == "List" {
 			readArrayFieldFromParcel(f, fieldType, fieldAccess, "p", arrayIdx, structName, opts, typeRef)
 			arrayIdx++
 			continue
 		}
 
-		if fieldType.Name == "Map" {
+		if typeIdentityName(fieldType) == "Map" {
 			readMapFieldFromParcel(f, fieldType, fieldAccess, "p", mapIdx, opts, typeRef)
 			mapIdx++
 			continue

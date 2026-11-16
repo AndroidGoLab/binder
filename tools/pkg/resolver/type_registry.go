@@ -1,6 +1,7 @@
 package resolver
 
 import (
+	"strings"
 	"sync"
 
 	"github.com/AndroidGoLab/binder/tools/pkg/parser"
@@ -8,14 +9,16 @@ import (
 
 // TypeRegistry maps fully qualified AIDL names to their parsed definitions.
 type TypeRegistry struct {
-	mu   sync.RWMutex
-	Defs map[string]parser.Definition
+	mu       sync.RWMutex
+	Defs     map[string]parser.Definition
+	packages map[string]string
 }
 
 // NewTypeRegistry creates a new empty TypeRegistry.
 func NewTypeRegistry() *TypeRegistry {
 	return &TypeRegistry{
-		Defs: make(map[string]parser.Definition),
+		Defs:     make(map[string]parser.Definition),
+		packages: make(map[string]string),
 	}
 }
 
@@ -27,6 +30,45 @@ func (r *TypeRegistry) Register(
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	r.Defs[qualifiedName] = def
+	delete(r.packages, qualifiedName)
+}
+
+// RegisterInPackage records a definition and its authoritative AIDL package.
+//
+// Example: Vendor.Pkg.outer.Inner belongs to Vendor.Pkg.
+func (r *TypeRegistry) RegisterInPackage(
+	qualifiedName string,
+	pkg string,
+	def parser.Definition,
+) {
+	if pkg != "" && !strings.HasPrefix(qualifiedName, pkg+".") {
+		panic("qualified type name is outside its declared package")
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	r.Defs[qualifiedName] = def
+	if r.packages == nil {
+		r.packages = make(map[string]string)
+	}
+	r.packages[qualifiedName] = pkg
+}
+
+// TypeBoundary returns a registered type's authoritative package and relative name.
+//
+// Example: Vendor.Pkg.outer.Inner has relative name outer.Inner.
+func (r *TypeRegistry) TypeBoundary(
+	qualifiedName string,
+) (string, string, bool) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	pkg, ok := r.packages[qualifiedName]
+	if !ok {
+		return "", "", false
+	}
+	if pkg == "" {
+		return pkg, qualifiedName, true
+	}
+	return pkg, strings.TrimPrefix(qualifiedName, pkg+"."), true
 }
 
 // Lookup returns the definition for the given qualified name, or false if not found.

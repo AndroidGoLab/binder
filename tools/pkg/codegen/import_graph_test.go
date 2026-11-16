@@ -10,6 +10,22 @@ import (
 	"github.com/AndroidGoLab/binder/tools/pkg/resolver"
 )
 
+// TestImportGraphBoundIdentity uses the bound target instead of a local namesake.
+//
+// Example: client.Item can reference other.Item without creating a self-edge.
+func TestImportGraphBoundIdentity(t *testing.T) {
+	t.Parallel()
+	registry := resolver.NewTypeRegistry()
+	registry.Register("client.Item", &parser.ParcelableDecl{ParcName: "Item", Fields: []*parser.FieldDecl{
+		{FieldName: "value", Type: &parser.TypeSpecifier{Name: "Item", Binding: &parser.TypeBinding{Canonical: "other.Item", Package: "other", Type: "Item"}}},
+	}})
+	registry.Register("other.Item", &parser.ParcelableDecl{ParcName: "Item"})
+	graph := BuildImportGraph(registry)
+	assert.True(t, graph.Edges["client"]["other"])
+	assert.False(t, graph.Edges["client"]["client"])
+	assert.Nil(t, detectRecursiveTypes(registry, "client"))
+}
+
 func TestImportGraph_NoCycle(t *testing.T) {
 	registry := resolver.NewTypeRegistry()
 	registry.Register("pkg.a.TypeA", &parser.ParcelableDecl{

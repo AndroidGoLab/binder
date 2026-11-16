@@ -10,7 +10,7 @@ import (
 	"github.com/AndroidGoLab/binder/tools/pkg/spec"
 )
 
-// diffMethodParams compares oldMethod (from oldAPI) with newMethod (from newAPI)
+// annotateVersionParams compares oldMethod (from oldAPI) with newMethod (from newAPI)
 // and annotates params with MinAPILevel / MaxAPILevel to record cross-version
 // differences. The comparison walks params by position:
 //
@@ -19,12 +19,12 @@ import (
 //     new param gets MinAPILevel=newAPI. Both appear in the result.
 //   - Trailing params only in newMethod → MinAPILevel=newAPI.
 //   - Trailing params only in oldMethod → MaxAPILevel=oldAPI.
-func diffMethodParams(
+func annotateVersionParams(
 	oldMethod spec.MethodSpec,
 	newMethod spec.MethodSpec,
 	oldAPI int,
 	newAPI int,
-) []spec.ParamSpec {
+) ([]spec.ParamSpec, error) {
 	oldParams := oldMethod.Params
 	newParams := newMethod.Params
 
@@ -37,7 +37,11 @@ func diffMethodParams(
 
 	// Walk positions present in both versions.
 	for i := 0; i < minLen; i++ {
-		if oldParams[i].Type.Equal(newParams[i].Type) {
+		equal, err := oldParams[i].Type.EqualOccurrence(newParams[i].Type)
+		if err != nil {
+			return nil, fmt.Errorf("parameter %d: %w", i+1, err)
+		}
+		if equal {
 			result = append(result, newParams[i])
 			continue
 		}
@@ -66,24 +70,46 @@ func diffMethodParams(
 		result = append(result, p)
 	}
 
-	return result
+	return result, nil
 }
 
-// paramsChanged reports whether old and new param lists differ in length
+// compareVersionParams reports whether old and new param lists differ in length
 // or in the type at any shared position.
-func paramsChanged(
+func compareVersionParams(
 	old []spec.ParamSpec,
 	new []spec.ParamSpec,
-) bool {
+) (bool, error) {
+	if err := validateVersionParamIdentities(old); err != nil {
+		return false, fmt.Errorf("baseline: %w", err)
+	}
+	if err := validateVersionParamIdentities(new); err != nil {
+		return false, fmt.Errorf("current: %w", err)
+	}
 	if len(old) != len(new) {
-		return true
+		return true, nil
 	}
 	for i := range old {
-		if !old[i].Type.Equal(new[i].Type) {
-			return true
+		equal, err := old[i].Type.EqualOccurrence(new[i].Type)
+		if err != nil {
+			return false, fmt.Errorf("parameter %d: %w", i+1, err)
+		}
+		if !equal {
+			return true, nil
 		}
 	}
-	return false
+	return false, nil
+}
+
+// validateVersionParamIdentities rejects unknown identities before comparison.
+//
+// Example: unresolved nested generic arguments produce a diagnostic.
+func validateVersionParamIdentities(params []spec.ParamSpec) error {
+	for i, param := range params {
+		if _, err := param.Type.EqualIdentity(param.Type); err != nil {
+			return fmt.Errorf("parameter %d %q: %w", i+1, param.Name, err)
+		}
+	}
+	return nil
 }
 
 // diffBaselineParams parses AIDL files from the baseline 3rdparty directory,
@@ -95,6 +121,7 @@ func diffBaselineParams(
 	baselineAPI int,
 	newAPI int,
 	currentSpecs map[string]*spec.PackageSpec,
+	corrections typeCorrectionInput,
 ) error {
 	absBaseline, err := filepath.Abs(baseline3rdparty)
 	if err != nil {
@@ -128,9 +155,17 @@ func diffBaselineParams(
 			continue
 		}
 	}
+	if err := r.BindTypes(); err != nil {
+		return fmt.Errorf("binding baseline AIDL types: %w", err)
+	}
+	if corrections.Corrections != nil {
+		if err := corrections.Corrections.Apply(r, absBaseline, corrections.BaselineVersion, aidlFiles, true); err != nil {
+			return fmt.Errorf("applying baseline type corrections: %w", err)
+		}
+	}
 
 	allDefs := r.Registry.All()
-	baselineSpecs := convertToSpecs(allDefs)
+	baselineSpecs := convertToSpecs(allDefs, r.DefinitionDocuments)
 	fmt.Fprintf(os.Stderr, "Baseline: %d packages (%d parse failures)\n", len(baselineSpecs), parseFailCount)
 
 	// Build an index of baseline interface methods by descriptor+method name.
@@ -175,8 +210,16 @@ func diffBaselineParams(
 					// is new (handled by ResolveCode returning an error).
 					continue
 				}
-				if paramsChanged(baselineMethod.Params, m.Params) {
-					m.Params = diffMethodParams(baselineMethod, *m, baselineAPI, newAPI)
+				changed, err := compareVersionParams(baselineMethod.Params, m.Params)
+				if err != nil {
+					return fmt.Errorf("%s.%s: %w", iface.Descriptor, m.Name, err)
+				}
+				if changed {
+					params, err := annotateVersionParams(baselineMethod, *m, baselineAPI, newAPI)
+					if err != nil {
+						return fmt.Errorf("%s.%s: %w", iface.Descriptor, m.Name, err)
+					}
+					m.Params = params
 					diffCount++
 				}
 			}

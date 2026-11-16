@@ -46,11 +46,18 @@ func AIDLTypeToDexDescriptor(
 	}
 
 	name := ts.Name
+	if ts.Binding != nil {
+		if ts.Binding.Unresolved {
+			return ""
+		}
+		name = ts.Binding.Canonical
+	}
 
 	// Array types: prepend "[" to the element descriptor.
 	if ts.IsArray {
 		elemTS := &parser.TypeSpecifier{
 			Name:     ts.Name,
+			Binding:  ts.Binding,
 			TypeArgs: ts.TypeArgs,
 		}
 		elemDesc := AIDLTypeToDexDescriptor(elemTS, registry, currentPkg)
@@ -81,9 +88,20 @@ func AIDLTypeToDexDescriptor(
 	}
 
 	// Try to resolve via the type registry.
-	qualifiedName := resolveQualifiedName(name, registry, currentPkg)
+	qualifiedName := name
+	if ts.Binding == nil {
+		qualifiedName = resolveQualifiedName(name, registry, currentPkg)
+	}
 	if qualifiedName == "" {
 		return ""
+	}
+	if ts.Binding != nil {
+		if registry == nil {
+			return ""
+		}
+		if _, ok := registry.Lookup(qualifiedName); !ok {
+			return ""
+		}
 	}
 
 	// Enums in AIDL are serialized as their backing type (int, long, etc.),
@@ -100,6 +118,21 @@ func AIDLTypeToDexDescriptor(
 				if desc, ok := aidlPrimitiveToDex[backingType]; ok {
 					return desc
 				}
+			}
+		}
+	}
+	if ts.Binding != nil {
+		if ts.Binding.Package == "" || ts.Binding.Type == "" {
+			return ""
+		}
+		return "L" + strings.ReplaceAll(ts.Binding.Package, ".", "/") + "/" + strings.ReplaceAll(ts.Binding.Type, ".", "$") + ";"
+	}
+	if registry != nil {
+		if def, ok := registry.Lookup(qualifiedName); ok {
+			typeName := def.GetName()
+			if strings.Contains(typeName, ".") && strings.HasSuffix(qualifiedName, "."+typeName) {
+				pkg := strings.TrimSuffix(qualifiedName, "."+typeName)
+				return "L" + strings.ReplaceAll(pkg, ".", "/") + "/" + strings.ReplaceAll(typeName, ".", "$") + ";"
 			}
 		}
 	}

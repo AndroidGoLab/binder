@@ -232,14 +232,14 @@ func fieldRequiresBinderImport(
 			return false
 		}
 	}
-	if ts.Name == "IBinder" {
+	if typeIdentityName(ts) == "IBinder" {
 		return true
 	}
-	if ts.IsArray || ts.Name == "List" {
+	if ts.IsArray || typeIdentityName(ts) == "List" {
 		elemType := elementTypeSpec(ts)
 		return fieldRequiresBinderImport(elemType, opts, typeRef)
 	}
-	if ts.Name == "Map" {
+	if typeIdentityName(ts) == "Map" {
 		keyType := mapKeyTypeSpec(ts)
 		valType := mapValTypeSpec(ts)
 		return fieldRequiresBinderImport(keyType, opts, typeRef) ||
@@ -275,12 +275,12 @@ func writeMarshalParcel(
 		// so marshalForType sees them when choosing the write method.
 		fieldType := fieldTypeWithAnnotations(field)
 
-		if fieldType.IsArray || fieldType.Name == "List" {
+		if fieldType.IsArray || typeIdentityName(fieldType) == "List" {
 			writeArrayFieldToParcel(f, fieldType, fieldAccess, "p", structName, opts, typeRef)
 			continue
 		}
 
-		if fieldType.Name == "Map" {
+		if typeIdentityName(fieldType) == "Map" {
 			writeMapFieldToParcel(f, fieldType, fieldAccess, "p", opts, typeRef)
 			continue
 		}
@@ -366,7 +366,7 @@ func writeArrayFieldToParcel(
 	// Fixed-size byte arrays (e.g. byte[128]) use WriteFixedByteArray which
 	// writes int32(N) + exactly N raw bytes, matching the C++ Parcel::writeData
 	// for std::array<int8_t, N>.
-	if elemType.Name == "byte" && ts.FixedSize != "" {
+	if typeIdentityName(elemType) == "byte" && ts.FixedSize != "" {
 		goFixedSize := resolveFixedSizeExpr(ts.FixedSize, structName)
 		f.P("\t%s.WriteFixedByteArray(%s, %s)", parcelVar, fieldAccess, goFixedSize)
 		return
@@ -375,7 +375,7 @@ func writeArrayFieldToParcel(
 	// The NDK AIDL backend uses AParcel_writeByteArray for byte[] which
 	// writes int32(len) + compact bytes (padded to 4 at the end), not
 	// per-element padded writes. Use WriteByteArray/ReadByteArray directly.
-	if elemType.Name == "byte" {
+	if typeIdentityName(elemType) == "byte" {
 		f.P("\t%s.WriteByteArray(%s)", parcelVar, fieldAccess)
 		return
 	}
@@ -442,13 +442,13 @@ func writeUnmarshalParcel(
 		f.P("\t\treturn nil")
 		f.P("\t}")
 
-		if fieldType.IsArray || fieldType.Name == "List" {
+		if fieldType.IsArray || typeIdentityName(fieldType) == "List" {
 			readArrayFieldFromParcel(f, fieldType, "s."+goFieldName, "p", arrayIdx, structName, opts, typeRef)
 			arrayIdx++
 			continue
 		}
 
-		if fieldType.Name == "Map" {
+		if typeIdentityName(fieldType) == "Map" {
 			readMapFieldFromParcel(f, fieldType, "s."+goFieldName, "p", mapIdx, opts, typeRef)
 			mapIdx++
 			continue
@@ -559,7 +559,7 @@ func readArrayFieldFromParcel(
 
 	// Fixed-size byte arrays (e.g. byte[128]) use ReadFixedByteArray which
 	// reads int32(N) + exactly N raw bytes.
-	if elemType.Name == "byte" && ts.FixedSize != "" {
+	if typeIdentityName(elemType) == "byte" && ts.FixedSize != "" {
 		goFixedSize := resolveFixedSizeExpr(ts.FixedSize, structName)
 		f.P("")
 		f.P("\t%s, _err = %s.ReadFixedByteArray(%s)", fieldAccess, parcelVar, goFixedSize)
@@ -571,7 +571,7 @@ func readArrayFieldFromParcel(
 
 	// The NDK AIDL backend uses AParcel_readByteArray for byte[] which
 	// reads int32(len) + compact bytes, not per-element padded reads.
-	if elemType.Name == "byte" {
+	if typeIdentityName(elemType) == "byte" {
 		f.P("")
 		f.P("\t%s, _err = %s.ReadByteArray()", fieldAccess, parcelVar)
 		f.P("\tif _err != nil {")
@@ -666,8 +666,8 @@ func writeMapFieldToParcel(
 
 	// Map values (or keys) can be List<T> or T[] types, which have no
 	// single WriteExpr and require inline array serialization.
-	valIsList := valType.IsArray || valType.Name == "List"
-	keyIsList := keyType.IsArray || keyType.Name == "List"
+	valIsList := valType.IsArray || typeIdentityName(valType) == "List"
+	keyIsList := keyType.IsArray || typeIdentityName(keyType) == "List"
 
 	if (keyInfo.WriteExpr != "" || keyIsList) && (valInfo.WriteExpr != "" || valIsList) {
 		f.P("\t\tfor _k, _v := range %s {", fieldAccess)
@@ -754,8 +754,8 @@ func readMapFieldFromParcel(
 
 	// Map values (or keys) can be List<T> or T[] types, which have no
 	// single ReadExpr and require inline array deserialization.
-	valIsList := valType.IsArray || valType.Name == "List"
-	keyIsList := keyType.IsArray || keyType.Name == "List"
+	valIsList := valType.IsArray || typeIdentityName(valType) == "List"
+	keyIsList := keyType.IsArray || typeIdentityName(keyType) == "List"
 
 	if (keyReadExpr != "" || keyIsList) && (valReadExpr != "" || valIsList) {
 		f.P("\t\tfor _mi := int32(0); _mi < %s; _mi++ {", countVar)
@@ -837,7 +837,7 @@ func isNullableParcelableField(
 		return false
 	}
 	// Arrays, lists, and maps are nullable via nil slice/map in Go.
-	if field.Type.IsArray || field.Type.Name == "List" || field.Type.Name == "Map" {
+	if field.Type.IsArray || typeIdentityName(field.Type) == "List" || typeIdentityName(field.Type) == "Map" {
 		return false
 	}
 	fieldType := fieldTypeWithAnnotations(field)

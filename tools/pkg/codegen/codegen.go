@@ -53,6 +53,15 @@ func (g *Generator) SetSkipErrors(
 func (g *Generator) GenerateFile(
 	doc *parser.Document,
 ) (_err error) {
+	if err := g.Resolver.RegisterDocument(doc); err != nil {
+		return fmt.Errorf("registering AIDL document: %w", err)
+	}
+	if err := g.Resolver.BindTypes(); err != nil {
+		return fmt.Errorf("binding AIDL types: %w", err)
+	}
+	if err := NormalizeTypeBindings(g.Resolver.Registry); err != nil {
+		return fmt.Errorf("normalizing AIDL types: %w", err)
+	}
 	if errs := g.validateDocument(doc); len(errs) > 0 {
 		if !g.SkipErrors {
 			return errors.Join(errs...)
@@ -100,6 +109,12 @@ func (g *Generator) GenerateFile(
 // Use SetSkipErrors(true) to skip definitions that fail codegen and continue.
 func (g *Generator) GenerateAll() (_err error) {
 	registry := g.Resolver.Registry
+	if err := g.Resolver.BindTypes(); err != nil {
+		return fmt.Errorf("binding AIDL types: %w", err)
+	}
+	if err := NormalizeTypeBindings(registry); err != nil {
+		return fmt.Errorf("normalizing AIDL types: %w", err)
+	}
 	allDefs := registry.All()
 
 	// Build the import graph for cycle detection. SCC and back-edge
@@ -122,9 +137,9 @@ func (g *Generator) GenerateAll() (_err error) {
 	generatedFiles := make(map[string]bool)
 	generatedDirs := make(map[string]bool)
 	for qualifiedName, def := range allDefs {
-		pkg := packageFromDef(qualifiedName, def.GetName())
+		pkg, typeName := definitionParts(registry, qualifiedName, def)
 		outDir := filepath.Join(g.OutputDir, AIDLToGoPackage(pkg))
-		fileName := AIDLToGoFileName(def.GetName())
+		fileName := AIDLToGoFileName(typeName)
 		generatedFiles[filepath.Join(outDir, fileName)] = true
 		if !skippedDefs[qualifiedName] {
 			generatedDirs[outDir] = true
@@ -137,9 +152,9 @@ func (g *Generator) GenerateAll() (_err error) {
 		if !skippedDefs[qualifiedName] {
 			continue
 		}
-		pkg := packageFromDef(qualifiedName, def.GetName())
+		pkg, typeName := definitionParts(registry, qualifiedName, def)
 		outDir := filepath.Join(g.OutputDir, AIDLToGoPackage(pkg))
-		fileName := AIDLToGoFileName(def.GetName())
+		fileName := AIDLToGoFileName(typeName)
 		if err := removeSkippedGeneratedFile(filepath.Join(outDir, fileName)); err != nil {
 			return fmt.Errorf("removing skipped definition %s: %w", qualifiedName, err)
 		}
@@ -157,7 +172,7 @@ func (g *Generator) GenerateAll() (_err error) {
 			continue
 		}
 
-		pkg := packageFromDef(qualifiedName, def.GetName())
+		pkg, typeName := definitionParts(registry, qualifiedName, def)
 		goPackage := lastPackageSegment(pkg)
 		if goPackage == "" {
 			goPackage = "aidl"
@@ -180,7 +195,7 @@ func (g *Generator) GenerateAll() (_err error) {
 		}
 
 		outDir := filepath.Join(g.OutputDir, AIDLToGoPackage(pkg))
-		fileName := AIDLToGoFileName(def.GetName())
+		fileName := AIDLToGoFileName(typeName)
 
 		if err := writeOutputFile(outDir, fileName, src); err != nil {
 			if g.SkipErrors {
@@ -313,7 +328,7 @@ func (g *Generator) expandCycleTypes(
 		if !ok {
 			continue
 		}
-		origPkg := packageFromDef(qn, def.GetName())
+		origPkg, _ := definitionParts(registry, qn, def)
 		pkgToTypes[origPkg] = typesPkg
 	}
 
@@ -327,7 +342,7 @@ func (g *Generator) expandCycleTypes(
 			if !ok {
 				continue
 			}
-			origPkg := packageFromDef(qn, def.GetName())
+			origPkg, _ := definitionParts(registry, qn, def)
 
 			// Find types referenced by this definition, including
 			// JavaWireFormat delegate/typed_object GoType references
@@ -343,7 +358,7 @@ func (g *Generator) expandCycleTypes(
 				if !ok {
 					continue
 				}
-				resolvedPkg := packageFromDef(resolvedQN, resolvedDef.GetName())
+				resolvedPkg, _ := definitionParts(registry, resolvedQN, resolvedDef)
 				if resolvedPkg != origPkg {
 					continue // different package — not a co-package dependency
 				}
@@ -369,17 +384,8 @@ func resolveTypeQN(
 	currentPkg string,
 	registry *resolver.TypeRegistry,
 ) string {
-	if _, ok := registry.Lookup(typeName); ok {
-		return typeName
-	}
-	candidate := currentPkg + "." + typeName
-	if _, ok := registry.Lookup(candidate); ok {
-		return candidate
-	}
-	if qn, _, ok := registry.LookupQualifiedByShortName(typeName); ok {
-		return qn
-	}
-	return ""
+	r := TypeRefResolver{Registry: registry, CurrentPkg: currentPkg}
+	return r.resolveUserQualifiedName(typeName)
 }
 
 // generateCycleTypeSource generates Go source for a type in a "types"
@@ -399,7 +405,7 @@ func (g *Generator) generateCycleTypeSource(
 	}
 
 	goPackage := "types"
-	origPkg := packageFromDef(qualifiedName, def.GetName())
+	origPkg, _ := definitionParts(registry, qualifiedName, def)
 
 	// For interface types, generate ONLY the Go interface definition
 	// (no proxy/stub). The proxy/stub stays in the original package.
@@ -509,9 +515,9 @@ func (g *Generator) detectGoNameCollisions(
 	skipped := map[string]bool{}
 
 	for qualifiedName, def := range allDefs {
-		pkg := packageFromDef(qualifiedName, def.GetName())
+		pkg, typeName := definitionParts(g.Resolver.Registry, qualifiedName, def)
 		goPkgPath := AIDLToGoPackage(pkg)
-		goTypeName := AIDLToGoName(def.GetName())
+		goTypeName := AIDLToGoName(typeName)
 		key := goPkgPath + "/" + goTypeName
 
 		prev, exists := seen[key]
@@ -568,9 +574,9 @@ func (g *Generator) GenerateAllSmokeTests() (_err error) {
 			continue
 		}
 
-		pkg := packageFromDef(qualifiedName, def.GetName())
+		pkg, typeName := definitionParts(registry, qualifiedName, def)
 		outDir := filepath.Join(g.OutputDir, AIDLToGoPackage(pkg))
-		fileName := AIDLToGoFileName(def.GetName())
+		fileName := AIDLToGoFileName(typeName)
 		proxyFile := filepath.Join(outDir, fileName)
 		if _, err := os.Stat(proxyFile); err != nil {
 			continue
@@ -616,21 +622,43 @@ func (g *Generator) generateDefinition(
 	extraOptions ...GenOption,
 ) ([]byte, error) {
 	registry := g.Resolver.Registry
-	aidlPkg := packageFromDef(qualifiedName, def.GetName())
+	aidlPkg, typeName := definitionParts(registry, qualifiedName, def)
 	baseOpts := []GenOption{WithRegistry(registry), WithCurrentPkg(aidlPkg), WithCurrentDef(qualifiedName)}
 	baseOpts = append(baseOpts, extraOptions...)
 	switch d := def.(type) {
 	case *parser.InterfaceDecl:
-		return GenerateInterface(d, goPackage, qualifiedName, baseOpts...)
+		copy := *d
+		copy.IntfName = typeName
+		return GenerateInterface(&copy, goPackage, qualifiedName, baseOpts...)
 	case *parser.ParcelableDecl:
-		return GenerateParcelable(d, goPackage, qualifiedName, baseOpts...)
+		copy := *d
+		copy.ParcName = typeName
+		return GenerateParcelable(&copy, goPackage, qualifiedName, baseOpts...)
 	case *parser.EnumDecl:
-		return GenerateEnum(d, goPackage, baseOpts...)
+		copy := *d
+		copy.EnumName = typeName
+		return GenerateEnum(&copy, goPackage, baseOpts...)
 	case *parser.UnionDecl:
-		return GenerateUnion(d, goPackage, qualifiedName, baseOpts...)
+		copy := *d
+		copy.UnionName = typeName
+		return GenerateUnion(&copy, goPackage, qualifiedName, baseOpts...)
 	default:
 		return nil, fmt.Errorf("unsupported definition type %T", def)
 	}
+}
+
+// definitionParts returns the recorded AIDL package and relative type name.
+//
+// Example: Vendor.Pkg.outer.Inner belongs to Vendor.Pkg as outer.Inner.
+func definitionParts(
+	registry *resolver.TypeRegistry,
+	qualifiedName string,
+	def parser.Definition,
+) (string, string) {
+	if pkg, typeName, ok := registry.TypeBoundary(qualifiedName); ok {
+		return pkg, typeName
+	}
+	return packageFromDef(qualifiedName, def.GetName()), def.GetName()
 }
 
 // writeOutputFile creates the directory and writes the file.

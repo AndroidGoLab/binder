@@ -246,7 +246,7 @@ func writeStubConstructor(
 	// Delegate each method to the impl.
 	for _, m := range decl.Methods {
 		goName := AIDLToGoName(m.MethodName)
-		hasReturn := m.ReturnType != nil && m.ReturnType.Name != "void"
+		hasReturn := m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void"
 		regular, _ := classifyParams(m.Params)
 		wrapNameMap := disambiguateParams(regular)
 
@@ -318,7 +318,7 @@ func writeStubCase(
 	goName := AIDLToGoName(m.MethodName)
 	constName := "Transaction" + interfaceName + goName
 	isOneway := m.Oneway || interfaceOneway
-	hasReturn := m.ReturnType != nil && m.ReturnType.Name != "void"
+	hasReturn := m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void"
 
 	f.P("\tcase %s:", constName)
 
@@ -438,12 +438,12 @@ func writeStubOutParam(
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 ) {
-	if param.Type.IsArray || param.Type.Name == "List" {
+	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
 		writeStubWriteOutArray(f, param.Type, varName, opts, typeRef)
 		return
 	}
 
-	if param.Type.Name == "Map" {
+	if typeIdentityName(param.Type) == "Map" {
 		writeStubWriteOutMap(f, param.Type, varName, opts, typeRef)
 		return
 	}
@@ -487,7 +487,7 @@ func writeStubWriteOutArray(
 ) {
 	elemType := elementTypeSpec(ts)
 
-	if elemType.Name == "byte" {
+	if typeIdentityName(elemType) == "byte" {
 		f.P("\t\t_reply.WriteByteArray(%s)", varName)
 		return
 	}
@@ -598,12 +598,12 @@ func writeStubReadParam(
 	typeRef *TypeRefResolver,
 	errDeclared bool,
 ) bool {
-	if param.Type.IsArray || param.Type.Name == "List" {
+	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
 		writeStubReadArrayParam(f, param.Type, varName, opts, typeRef)
 		return false
 	}
 
-	if param.Type.Name == "Map" {
+	if typeIdentityName(param.Type) == "Map" {
 		writeStubReadMapParam(f, param.Type, varName, opts, typeRef)
 		return false
 	}
@@ -739,7 +739,7 @@ func writeStubReadArrayParam(
 	elemType := elementTypeSpec(ts)
 
 	// Compact byte[] uses ReadByteArray instead of per-element reads.
-	if elemType.Name == "byte" {
+	if typeIdentityName(elemType) == "byte" {
 		f.P("\t\tvar %s %s", varName, goType)
 		f.P("\t\t{")
 		f.P("\t\t\t_bytes, _err := _data.ReadByteArray()")
@@ -839,8 +839,8 @@ func writeStubReadMapParam(
 	f.P("\t\t\tif _mapCount >= 0 {")
 	f.P("\t\t\t\t%s = make(%s, _mapCount)", varName, goType)
 
-	valIsList := valType.IsArray || valType.Name == "List"
-	keyIsList := keyType.IsArray || keyType.Name == "List"
+	valIsList := valType.IsArray || typeIdentityName(valType) == "List"
+	keyIsList := keyType.IsArray || typeIdentityName(keyType) == "List"
 
 	if (keyReadExpr != "" || keyIsList) && (valReadExpr != "" || valIsList) {
 		f.P("\t\t\t\tfor _mi := int32(0); _mi < _mapCount; _mi++ {")
@@ -915,11 +915,11 @@ func writeStubWriteReturn(
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 ) {
-	if retType.IsArray || retType.Name == "List" {
+	if retType.IsArray || typeIdentityName(retType) == "List" {
 		elemType := elementTypeSpec(retType)
 
 		// AIDL uses compact writeByteArray for byte[], not per-element.
-		if elemType.Name == "byte" {
+		if typeIdentityName(elemType) == "byte" {
 			f.P("\t\t_reply.WriteByteArray(_result)")
 			return
 		}
@@ -955,7 +955,7 @@ func writeStubWriteReturn(
 		return
 	}
 
-	if retType.Name == "Map" {
+	if typeIdentityName(retType) == "Map" {
 		keyType := mapKeyTypeSpec(retType)
 		valType := mapValTypeSpec(retType)
 		keyInfo := marshalForTypeWithCycleCheck(keyType, opts, typeRef)
@@ -966,8 +966,8 @@ func writeStubWriteReturn(
 		f.P("\t\t} else {")
 		f.P("\t\t\t_reply.WriteInt32(int32(len(_result)))")
 
-		valIsList := valType.IsArray || valType.Name == "List"
-		keyIsList := keyType.IsArray || keyType.Name == "List"
+		valIsList := valType.IsArray || typeIdentityName(valType) == "List"
+		keyIsList := keyType.IsArray || typeIdentityName(keyType) == "List"
 
 		if keyInfo.WriteExpr != "" || keyIsList || valInfo.WriteExpr != "" || valIsList {
 			f.P("\t\t\tfor _k, _v := range _result {")
@@ -1143,7 +1143,7 @@ func writeProxyMethod(
 ) {
 	goName := AIDLToGoName(m.MethodName)
 	isOneway := m.Oneway || interfaceOneway
-	hasReturn := m.ReturnType != nil && m.ReturnType.Name != "void"
+	hasReturn := m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void"
 
 	// Classify parameters: some are auto-filled from CallerIdentity
 	// and omitted from the proxy method signature.
@@ -1318,7 +1318,7 @@ func writeAllParamsNormally(
 	for _, wp := range wireParams {
 		param := m.Params[wp.index]
 		if wp.identityField != "" {
-			expr := fmt.Sprintf(identityWriteExpr[param.Type.Name], "_identity."+wp.identityField)
+			expr := fmt.Sprintf(identityWriteExpr[typeIdentityName(param.Type)], "_identity."+wp.identityField)
 			f.P("\t%s", expr)
 			continue
 		}
@@ -1362,7 +1362,7 @@ func writeSignatureAwareParams(
 	for _, wp := range wireParams {
 		param := m.Params[wp.index]
 		if wp.identityField != "" {
-			expr := fmt.Sprintf(identityWriteExpr[param.Type.Name], "_identity."+wp.identityField)
+			expr := fmt.Sprintf(identityWriteExpr[typeIdentityName(param.Type)], "_identity."+wp.identityField)
 			f.P("\t\t%s", expr)
 			continue
 		}
@@ -1381,7 +1381,7 @@ func writeSignatureAwareParams(
 		param := m.Params[wp.index]
 		f.P("\t\t\tcase %d:", wi)
 		if wp.identityField != "" {
-			expr := fmt.Sprintf(identityWriteExpr[param.Type.Name], "_identity."+wp.identityField)
+			expr := fmt.Sprintf(identityWriteExpr[typeIdentityName(param.Type)], "_identity."+wp.identityField)
 			f.P("\t\t\t\t%s", expr)
 		} else {
 			writeParamToParcelIndented(f, param, nameMap, hasReturn, opts, typeRef, "\t\t\t\t")
@@ -1408,12 +1408,12 @@ func writeParamToParcelIndented(
 ) {
 	varName := paramGoName(param, nameMap)
 
-	if param.Type.IsArray || param.Type.Name == "List" {
+	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
 		writeArrayToParcelWithIndent(f, param.Type, varName, hasReturn, opts, typeRef, indent)
 		return
 	}
 
-	if param.Type.Name == "Map" {
+	if typeIdentityName(param.Type) == "Map" {
 		writeMapToParcel(f, param.Type, varName, hasReturn, opts, typeRef, "_data", indent, "p.Remote.Transport()")
 		return
 	}
@@ -1490,7 +1490,7 @@ func writeArrayToParcelWithIndent(
 ) {
 	elemType := elementTypeSpec(ts)
 
-	if elemType.Name == "byte" {
+	if typeIdentityName(elemType) == "byte" {
 		f.P("%s_data.WriteByteArray(%s)", indent, varName)
 		return
 	}
@@ -1541,12 +1541,12 @@ func writeParamToParcel(
 ) {
 	varName := paramGoName(param, nameMap)
 
-	if param.Type.IsArray || param.Type.Name == "List" {
+	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
 		writeArrayToParcel(f, param.Type, varName, hasReturn, opts, typeRef)
 		return
 	}
 
-	if param.Type.Name == "Map" {
+	if typeIdentityName(param.Type) == "Map" {
 		writeMapToParcel(f, param.Type, varName, hasReturn, opts, typeRef, "_data", "\t", "p.Remote.Transport()")
 		return
 	}
@@ -1636,7 +1636,7 @@ func writeArrayToParcel(
 
 	// AIDL uses compact writeByteArray for byte[], not per-element
 	// WritePaddedByte. This matches the NDK AParcel_writeByteArray format.
-	if elemType.Name == "byte" {
+	if typeIdentityName(elemType) == "byte" {
 		f.P("\t_data.WriteByteArray(%s)", varName)
 		return
 	}
@@ -1685,7 +1685,7 @@ func writeArrayToParcel(
 // not each element, so we strip @nullable from the element annotations to
 // avoid generating incorrect pointer-type casts like *EnumType(raw).
 func elementTypeSpec(ts *parser.TypeSpecifier) *parser.TypeSpecifier {
-	if ts.Name == "List" && len(ts.TypeArgs) > 0 {
+	if typeIdentityName(ts) == "List" && len(ts.TypeArgs) > 0 {
 		return ts.TypeArgs[0]
 	}
 
@@ -1693,6 +1693,7 @@ func elementTypeSpec(ts *parser.TypeSpecifier) *parser.TypeSpecifier {
 	// Strip @nullable because it applies to the array, not the elements.
 	return &parser.TypeSpecifier{
 		Name:     ts.Name,
+		Binding:  ts.Binding,
 		Annots:   stripNullableAnnotation(ts.Annots),
 		TypeArgs: ts.TypeArgs,
 		IsArray:  false,
@@ -1719,12 +1720,12 @@ func readReturnValue(
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 ) {
-	if retType.IsArray || retType.Name == "List" {
+	if retType.IsArray || typeIdentityName(retType) == "List" {
 		readArrayFromReply(f, retType, opts, typeRef)
 		return
 	}
 
-	if retType.Name == "Map" {
+	if typeIdentityName(retType) == "Map" {
 		readMapFromReply(f, retType, opts, typeRef, "_reply", "_result", "\t", "return _result, _err")
 		return
 	}
@@ -1816,7 +1817,7 @@ func readArrayFromReply(
 
 	// AIDL uses compact readByteArray for byte[], not per-element
 	// ReadPaddedByte. This matches the NDK AParcel_readByteArray format.
-	if elemType.Name == "byte" {
+	if typeIdentityName(elemType) == "byte" {
 		f.P("\t_result, _err = _reply.ReadByteArray()")
 		f.P("\tif _err != nil {")
 		f.P("\t\treturn _result, _err")
@@ -1921,12 +1922,12 @@ func readOutParam(
 	varName := paramGoName(param, nameMap)
 
 	// Handle array/List out-params by reading element-by-element.
-	if param.Type.IsArray || param.Type.Name == "List" {
+	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
 		readOutParamArray(f, param.Type, varName, hasReturn, opts, typeRef, outArrayIdx)
 		return
 	}
 
-	if param.Type.Name == "Map" {
+	if typeIdentityName(param.Type) == "Map" {
 		readMapFromReply(f, param.Type, opts, typeRef, "_reply", varName, "\t", errReturnStr(hasReturn))
 		return
 	}
@@ -2012,7 +2013,7 @@ func readOutParamArray(
 
 	// AIDL uses compact readByteArray for byte[], not per-element
 	// ReadPaddedByte. This matches the NDK AParcel_readByteArray format.
-	if elemType.Name == "byte" {
+	if typeIdentityName(elemType) == "byte" {
 		errReturn := "\t\treturn _err"
 		if hasReturn {
 			errReturn = "\t\treturn _result, _err"
@@ -2231,8 +2232,8 @@ func readMapFromReply(
 	f.P("%s\tif _mapCount >= 0 {", indent)
 	f.P("%s\t\t%s = make(%s, _mapCount)", indent, destVar, goType)
 
-	valIsList := valType.IsArray || valType.Name == "List"
-	keyIsList := keyType.IsArray || keyType.Name == "List"
+	valIsList := valType.IsArray || typeIdentityName(valType) == "List"
+	keyIsList := keyType.IsArray || typeIdentityName(keyType) == "List"
 
 	if (keyReadExpr != "" || keyIsList) && (valReadExpr != "" || valIsList) {
 		f.P("%s\t\tfor _mi := int32(0); _mi < _mapCount; _mi++ {", indent)
@@ -2461,7 +2462,7 @@ func methodSignature(
 	typeRef *TypeRefResolver,
 ) string {
 	goName := AIDLToGoName(m.MethodName)
-	hasReturn := m.ReturnType != nil && m.ReturnType.Name != "void"
+	hasReturn := m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void"
 
 	regularParams, _ := classifyParams(m.Params)
 	nameMap := disambiguateParams(regularParams)
@@ -2616,7 +2617,7 @@ func isLikelyParcelable(ts *parser.TypeSpecifier) bool {
 	if ts == nil {
 		return false
 	}
-	switch ts.Name {
+	switch typeIdentityName(ts) {
 	case "", "void",
 		"int", "long", "boolean", "byte", "float", "double", "char",
 		"String", "IBinder", "ParcelFileDescriptor",

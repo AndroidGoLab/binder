@@ -74,7 +74,7 @@ func (v *validator) validateInterface(d *parser.InterfaceDecl) {
 
 		oneway := m.Oneway || d.Oneway
 		if oneway {
-			if m.ReturnType.Name != "void" {
+			if m.ReturnType == nil || (m.ReturnType.Binding != nil && (m.ReturnType.Binding.Unresolved || m.ReturnType.Binding.Canonical != "void")) || (m.ReturnType.Binding == nil && m.ReturnType.Name != "void") {
 				v.addError(m.Pos, "oneway method must return void")
 			}
 		}
@@ -131,6 +131,26 @@ func (v *validator) validateTypeSpec(ts *parser.TypeSpecifier) {
 	}
 
 	name := ts.Name
+	if ts.Binding != nil {
+		if err := ts.Binding.Validate(); err != nil {
+			v.addError(ts.Pos, "invalid type binding: "+err.Error())
+			return
+		}
+		if ts.Binding.Unresolved {
+			v.addError(ts.Pos, "unresolved type: "+name)
+			return
+		}
+		name = ts.Binding.Canonical
+		identity := parser.BuiltinTypeIdentity(name)
+		if identity == "" && (v.lookupType == nil || !v.lookupType(name)) {
+			v.addError(ts.Pos, "unavailable type: "+name)
+			return
+		}
+		for _, arg := range ts.TypeArgs {
+			v.validateTypeSpec(arg)
+		}
+		return
+	}
 
 	// Built-in types are always valid.
 	if IsBuiltin(name) {
@@ -141,7 +161,7 @@ func (v *validator) validateTypeSpec(ts *parser.TypeSpecifier) {
 	}
 
 	// Generic container types: List and Map are valid with type args.
-	if name == "List" || name == "Map" {
+	if identity := parser.BuiltinTypeIdentity(name); identity == "List" || identity == "Map" {
 		for _, arg := range ts.TypeArgs {
 			v.validateTypeSpec(arg)
 		}

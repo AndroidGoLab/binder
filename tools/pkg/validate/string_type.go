@@ -13,3 +13,20 @@ func (t *StringType) String() string {
 	}
 	return "String"
 }
+
+// CharSequenceType represents the AIDL CharSequence type.
+//
+// Example: CharSequence retains its identity separately from String.
+type CharSequenceType struct{}
+
+// resolvedTypeNode marks CharSequence as a resolved type.
+//
+// Example: a CharSequenceType can be stored in BuiltinTypes.
+func (t *CharSequenceType) resolvedTypeNode() {}
+
+// String returns the AIDL name of CharSequence.
+//
+// Example: a CharSequenceType returns "CharSequence".
+func (t *CharSequenceType) String() string {
+	return "CharSequence"
+}

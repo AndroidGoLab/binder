@@ -1,6 +1,11 @@
 package codegen
 
 import (
+	"errors"
+	"fmt"
+	"sort"
+	"strings"
+
 	"github.com/AndroidGoLab/binder/tools/pkg/parser"
 	"github.com/AndroidGoLab/binder/tools/pkg/resolver"
 )
@@ -15,6 +20,168 @@ type GenOptions struct {
 	// sub-package to break an import cycle. The callback receives the
 	// qualified AIDL name and the types sub-package AIDL name.
 	CycleTypeCallback func(qualifiedName, typesPkg string)
+}
+
+// typeIdentityName returns the bound identity or the legacy source spelling.
+//
+// Example: a bound java.util.List reference returns List.
+func typeIdentityName(ts *parser.TypeSpecifier) string {
+	if ts.Binding != nil {
+		if ts.Binding.Unresolved {
+			return ""
+		}
+		return ts.Binding.Canonical
+	}
+	return ts.Name
+}
+
+// NormalizeTypeBindings resolves legacy references before semantic generation.
+// Contextual identities are never replaced by a same-named registry entry.
+//
+// Example: an ambiguous legacy Item reports both candidate names.
+func NormalizeTypeBindings(registry *resolver.TypeRegistry) error {
+	if registry == nil {
+		return fmt.Errorf("cannot normalize type references without a registry")
+	}
+	defs := registry.All()
+	names := make([]string, 0, len(defs))
+	for name := range defs {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	var errs []error
+	pending := make(map[*parser.TypeSpecifier]*parser.TypeBinding)
+	var visit func(string, *parser.TypeSpecifier)
+	// visit normalizes one reference and its recursively nested type arguments.
+	//
+	// Example: List<Item> visits Item before resolving List.
+	visit = func(owner string, ts *parser.TypeSpecifier) {
+		if ts == nil {
+			return
+		}
+		for _, arg := range ts.TypeArgs {
+			visit(owner, arg)
+		}
+		name := ts.Name
+		if ts.Binding != nil {
+			if err := ts.Binding.Validate(); err != nil {
+				errs = append(errs, fmt.Errorf("%s: invalid binding for %q: %w", owner, name, err))
+				return
+			}
+			if ts.Binding.Unresolved || ts.Binding.Canonical == "" {
+				errs = append(errs, fmt.Errorf("%s: unresolved type %q", owner, name))
+				return
+			}
+			name = ts.Binding.Canonical
+		}
+		if builtin := parser.BuiltinTypeIdentity(name); builtin != "" {
+			name = builtin
+		}
+		if name == "ParcelableHolder" {
+			errs = append(errs, fmt.Errorf("%s: unsupported ParcelableHolder generation: implement its wire semantics before generating this type", owner))
+			return
+		}
+		if _, ok := aidlPrimitiveToGo[name]; ok || name == "List" || name == "Map" {
+			if ts.Binding == nil || ts.Binding.Canonical != name {
+				pending[ts] = &parser.TypeBinding{Canonical: name}
+			}
+			return
+		}
+		if ts.Binding != nil {
+			if _, ok := defs[name]; !ok {
+				errs = append(errs, fmt.Errorf("%s: unavailable type %q", owner, name))
+				return
+			}
+			if pkg, relative, ok := registry.TypeBoundary(name); ok && pkg != "" {
+				switch {
+				case ts.Binding.Package == "":
+					pending[ts] = &parser.TypeBinding{Canonical: name, Package: pkg, Type: relative}
+				case ts.Binding.Package != pkg || ts.Binding.Type != relative:
+					errs = append(errs, fmt.Errorf("%s: type %q has conflicting package/type boundary", owner, name))
+				}
+			}
+			return
+		}
+		var candidates []string
+		if _, ok := defs[name]; ok && strings.Contains(name, ".") {
+			candidates = append(candidates, name)
+		} else {
+			for _, candidate := range names {
+				if candidate == name || strings.HasSuffix(candidate, "."+name) {
+					candidates = append(candidates, candidate)
+				}
+			}
+		}
+		if len(candidates) != 1 {
+			errs = append(errs, fmt.Errorf("%s: cannot resolve legacy type %q (candidates: %s); regenerate from AIDL or supply explicit identity", owner, name, strings.Join(candidates, ", ")))
+			return
+		}
+		binding := &parser.TypeBinding{Canonical: candidates[0]}
+		if pkg, name, ok := registry.TypeBoundary(binding.Canonical); ok && pkg != "" {
+			binding.Package, binding.Type = pkg, name
+		}
+		pending[ts] = binding
+	}
+	for _, name := range names {
+		switch d := defs[name].(type) {
+		case *parser.InterfaceDecl:
+			for _, m := range d.Methods {
+				visit(name, m.ReturnType)
+				for _, p := range m.Params {
+					visit(name, p.Type)
+				}
+			}
+			for _, c := range d.Constants {
+				visit(name, c.Type)
+			}
+		case *parser.ParcelableDecl:
+			for _, f := range d.Fields {
+				visit(name, f.Type)
+			}
+			for _, c := range d.Constants {
+				visit(name, c.Type)
+			}
+		case *parser.EnumDecl:
+			visit(name, d.BackingType)
+		case *parser.UnionDecl:
+			for _, f := range d.Fields {
+				visit(name, f.Type)
+			}
+			for _, c := range d.Constants {
+				visit(name, c.Type)
+			}
+		}
+	}
+	if err := errors.Join(errs...); err != nil {
+		return err
+	}
+	for _, name := range names {
+		iface, ok := defs[name].(*parser.InterfaceDecl)
+		if !ok {
+			continue
+		}
+		for _, method := range iface.Methods {
+			for _, param := range method.Params {
+				if param.Direction == parser.DirectionOut || param.Type == nil {
+					continue
+				}
+				ts := *param.Type
+				if binding := pending[param.Type]; binding != nil {
+					ts.Binding = binding
+				}
+				if AIDLTypeToDexDescriptor(&ts, registry, "") == "" {
+					errs = append(errs, fmt.Errorf("%s.%s: cannot determine DEX descriptor for parameter %q; supply an exact package/type boundary", name, method.MethodName, param.Type.Name))
+				}
+			}
+		}
+	}
+	if err := errors.Join(errs...); err != nil {
+		return err
+	}
+	for ts, binding := range pending {
+		ts.Binding = binding
+	}
+	return nil
 }
 
 // marshalForType returns the MarshalInfo for a type, using the registry
@@ -40,21 +207,35 @@ func marshalForTypeWithCycleCheck(
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 ) MarshalInfo {
+	name := ts.Name
+	if ts.Binding != nil {
+		if ts.Binding.Unresolved || ts.Binding.Canonical == "" {
+			return opaqueTypeMarshalInfo
+		}
+		name = ts.Binding.Canonical
+		if _, builtin := aidlPrimitiveToGo[name]; !builtin && name != "List" && name != "Map" {
+			if typeRef != nil && typeRef.Registry != nil {
+				if _, ok := typeRef.Registry.Lookup(name); !ok {
+					return opaqueTypeMarshalInfo
+				}
+			}
+		}
+	}
 	if typeRef != nil {
-		if typeRef.IsCycleBroken(ts.Name) {
+		if typeRef.IsCycleBroken(name) {
 			// Cycle-broken interfaces must stay opaque: their proxy
 			// constructor (NewXxxProxy) lives in the original package,
 			// not the types sub-package. Cycle-broken parcelables are
 			// fine — MarshalParcel/UnmarshalParcel exist in the types
 			// sub-package.
-			if typeRef.isInterfaceType(ts.Name) {
+			if typeRef.isInterfaceType(name) {
 				return opaqueTypeMarshalInfo
 			}
 		}
 		// If the type would resolve to any (unknown, forward-declared,
 		// or cycle-broken without a types sub-package), it cannot be
 		// marshaled/unmarshaled.
-		if typeRef.isUnresolvableType(ts.Name) {
+		if typeRef.isUnresolvableType(name) {
 			return opaqueTypeMarshalInfo
 		}
 		// Check what the type actually resolves to in Go.

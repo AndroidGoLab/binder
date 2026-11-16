@@ -20,6 +20,8 @@ type Resolver struct {
 	Registry       *TypeRegistry
 	Resolved       map[string]bool
 	SkipUnresolved bool
+	// DefinitionDocuments retains each definition's file-scoped imports.
+	DefinitionDocuments map[string]*parser.Document
 }
 
 // New creates a Resolver that searches the given paths for AIDL files.
@@ -27,9 +29,10 @@ func New(
 	searchPaths []string,
 ) *Resolver {
 	return &Resolver{
-		SearchPaths: searchPaths,
-		Registry:    NewTypeRegistry(),
-		Resolved:    make(map[string]bool),
+		SearchPaths:         searchPaths,
+		Registry:            NewTypeRegistry(),
+		Resolved:            make(map[string]bool),
+		DefinitionDocuments: make(map[string]*parser.Document),
 	}
 }
 
@@ -83,10 +86,29 @@ func (r *Resolver) ResolveDocument(
 	return r.resolveDocument(doc, filename)
 }
 
+// RegisterDocument registers a document and resolves its imports without
+// deduplicating it by filename.
+//
+// Example: an in-memory document can be generated without a source file.
+func (r *Resolver) RegisterDocument(doc *parser.Document) error {
+	if doc == nil {
+		return fmt.Errorf("resolver: nil document")
+	}
+	filename := "<memory>"
+	if doc.Package != nil && doc.Package.Pos.Filename != "" {
+		filename = doc.Package.Pos.Filename
+	}
+	return r.resolveDocument(doc, filename)
+}
+
 func (r *Resolver) resolveDocument(
 	doc *parser.Document,
 	filename string,
 ) error {
+	if r.DefinitionDocuments == nil {
+		r.DefinitionDocuments = make(map[string]*parser.Document)
+	}
+
 	pkg := ""
 	if doc.Package != nil {
 		pkg = doc.Package.Name
@@ -97,8 +119,9 @@ func (r *Resolver) resolveDocument(
 		if pkg != "" {
 			qualifiedName = pkg + "." + def.GetName()
 		}
-		r.Registry.Register(qualifiedName, def)
-		r.registerNestedTypes(qualifiedName, def)
+		r.DefinitionDocuments[qualifiedName] = doc
+		r.Registry.RegisterInPackage(qualifiedName, pkg, def)
+		r.registerNestedTypes(qualifiedName, def, doc)
 	}
 
 	for _, imp := range doc.Imports {
@@ -115,6 +138,7 @@ func (r *Resolver) resolveDocument(
 func (r *Resolver) registerNestedTypes(
 	parentName string,
 	def parser.Definition,
+	doc *parser.Document,
 ) {
 	var nested []parser.Definition
 	switch d := def.(type) {
@@ -128,8 +152,13 @@ func (r *Resolver) registerNestedTypes(
 
 	for _, nd := range nested {
 		qualifiedName := parentName + "." + nd.GetName()
-		r.Registry.Register(qualifiedName, nd)
-		r.registerNestedTypes(qualifiedName, nd)
+		r.DefinitionDocuments[qualifiedName] = doc
+		pkg := ""
+		if doc.Package != nil {
+			pkg = doc.Package.Name
+		}
+		r.Registry.RegisterInPackage(qualifiedName, pkg, nd)
+		r.registerNestedTypes(qualifiedName, nd, doc)
 	}
 }
 
@@ -138,6 +167,9 @@ func (r *Resolver) resolveImport(
 	qualifiedName string,
 ) error {
 	if _, ok := r.Registry.Lookup(qualifiedName); ok {
+		return nil
+	}
+	if isIgnorableImport(qualifiedName) {
 		return nil
 	}
 
@@ -174,4 +206,20 @@ func (r *Resolver) resolveImport(
 		return nil
 	}
 	return fmt.Errorf("cannot find AIDL file for %q in search paths", qualifiedName)
+}
+
+// isIgnorableImport identifies AIDL's builtins and exact Java-style imports.
+//
+// Example: importing android.os.IBinder does not require an AIDL source file.
+func isIgnorableImport(name string) bool {
+	if parser.BuiltinTypeIdentity(name) != "" {
+		return true
+	}
+	switch name {
+	case "android.os.IInterface", "android.os.IBinder", "android.os.Parcelable", "android.os.Parcel",
+		"android.content.Context", "java.lang.String", "java.lang.CharSequence":
+		return true
+	default:
+		return false
+	}
 }

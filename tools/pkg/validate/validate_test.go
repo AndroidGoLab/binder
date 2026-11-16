@@ -8,6 +8,24 @@ import (
 	"github.com/AndroidGoLab/binder/tools/pkg/parser"
 )
 
+
+// TestValidateRawFileDescriptor distinguishes the builtin from namesakes.
+//
+// Example: vendor.FileDescriptor requires an actual declaration.
+func TestValidateRawFileDescriptor(t *testing.T) {
+	t.Parallel()
+	doc, err := parser.Parse("test.aidl", []byte(`
+		package client;
+		interface IService {
+			void send(in FileDescriptor raw, in vendor.FileDescriptor custom, in java.io.FileDescriptor javaFd);
+		}
+	`))
+	require.NoError(t, err)
+	errs := Validate(doc, nil)
+	require.Len(t, errs, 2)
+	assert.Contains(t, errs[0].Error(), "vendor.FileDescriptor")
+	assert.Contains(t, errs[1].Error(), "java.io.FileDescriptor")
+}
 func TestValidate_BuiltinTypes(t *testing.T) {
 	doc, err := parser.Parse("test.aidl", []byte(`
 		package com.example;

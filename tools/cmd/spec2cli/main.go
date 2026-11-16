@@ -86,6 +86,7 @@ type methodInfo struct {
 type paramInfo struct {
 	Name  string
 	Type  string
+	Ref   *spec.TypeRef
 	IsOut bool // true for "out" params — passed as zero values, no CLI flag
 }
 
@@ -93,6 +94,7 @@ type paramInfo struct {
 type structField struct {
 	Name string
 	Type string
+	Ref  *spec.TypeRef
 }
 
 // structInfo holds metadata for a known parcelable struct.
@@ -505,6 +507,9 @@ func run(
 	if err != nil {
 		return fmt.Errorf("reading specs: %w", err)
 	}
+	if err := normalizeCLITypeBindings(specs); err != nil {
+		return fmt.Errorf("normalizing spec identities: %w", err)
+	}
 	fmt.Fprintf(os.Stderr, "Read %d package specs\n", len(specs))
 
 	// Detect module root and scan existing Go proxy methods.
@@ -595,18 +600,32 @@ func run(
 	// These are potential sub-interfaces (obtained via a parent, not via
 	// ServiceManager).
 	returnedDescriptors := map[string]bool{}
+	typeDescriptors := make([]string, 0)
+	for _, ps := range specs {
+		for _, iface := range ps.Interfaces {
+			typeDescriptors = append(typeDescriptors, iface.Descriptor)
+		}
+		for _, p := range ps.Parcelables {
+			typeDescriptors = append(typeDescriptors, ps.AIDLPackage+"."+p.Name)
+		}
+		for _, e := range ps.Enums {
+			typeDescriptors = append(typeDescriptors, ps.AIDLPackage+"."+e.Name)
+		}
+		for _, u := range ps.Unions {
+			typeDescriptors = append(typeDescriptors, ps.AIDLPackage+"."+u.Name)
+		}
+	}
+	sort.Strings(typeDescriptors)
 	for _, ps := range specs {
 		for _, iface := range ps.Interfaces {
 			for _, m := range iface.Methods {
-				rt := m.ReturnType.Name
-				if rt == "" {
-					continue
+				rt, err := returnedTypeIdentity(m.ReturnType, typeDescriptors)
+				if err != nil {
+					return fmt.Errorf("%s.%s return type: %w", iface.Descriptor, m.Name, err)
 				}
-				// Qualify unqualified names with the current package.
-				if !strings.Contains(rt, ".") && ps.AIDLPackage != "" {
-					rt = ps.AIDLPackage + "." + rt
+				if rt != "" {
+					returnedDescriptors[rt] = true
 				}
-				returnedDescriptors[rt] = true
 			}
 		}
 	}
@@ -941,6 +960,7 @@ func collectStructsAndEnums(
 			si.Fields = append(si.Fields, structField{
 				Name: goFieldName,
 				Type: goFieldType,
+				Ref:  &f.Type,
 			})
 		}
 		knownStructs[key] = si
@@ -966,6 +986,7 @@ func collectStructsAndEnums(
 			si.Fields = append(si.Fields, structField{
 				Name: goFieldName,
 				Type: goFieldType,
+				Ref:  &f.Type,
 			})
 		}
 		knownStructs[key] = si
@@ -983,12 +1004,75 @@ func collectServiceMappings(
 	}
 }
 
+// returnedTypeIdentity identifies a scalar returned AIDL type without guessing imports.
+//
+// Example: an imported interface retains its fully qualified descriptor.
+func returnedTypeIdentity(
+	ref spec.TypeRef,
+	descriptors []string,
+) (string, error) {
+	if ref.Name == "" || ref.Name == "void" || ref.IsArray || len(ref.TypeArgs) != 0 {
+		return "", nil
+	}
+	if ref.Binding != nil {
+		if ref.Binding.Unresolved || ref.Binding.Canonical == "" {
+			return "", fmt.Errorf("type %q has unresolved identity", ref.Name)
+		}
+		return ref.Binding.Canonical, nil
+	}
+	switch ref.Name {
+	case "boolean", "byte", "char", "int", "long", "float", "double", "String", "CharSequence", "IBinder", "ParcelFileDescriptor":
+		return "", nil
+	}
+	var matches []string
+	for _, descriptor := range descriptors {
+		if descriptor == ref.Name {
+			return descriptor, nil
+		}
+	}
+	for _, descriptor := range descriptors {
+		if strings.HasSuffix(descriptor, "."+ref.Name) {
+			if len(matches) == 0 || matches[len(matches)-1] != descriptor {
+				matches = append(matches, descriptor)
+			}
+		}
+	}
+	if len(matches) == 1 {
+		return matches[0], nil
+	}
+	return "", fmt.Errorf("type %q has no unique identity (candidates: %s); regenerate the spec from AIDL", ref.Name, strings.Join(matches, ", "))
+}
+
 // typeRefToGoType converts a spec.TypeRef to a Go type string,
 // using the same logic as codegen.AIDLTypeToGo but working from specs.
 func typeRefToGoType(
 	tr spec.TypeRef,
 	currentAIDLPkg string,
 ) string {
+	if tr.Binding != nil && tr.Binding.Type != "" {
+		name := codegen.AIDLToGoName(tr.Binding.Type)
+		if tr.IsArray {
+			return "[]" + name
+		}
+		if tr.IsNullable {
+			return "*" + name
+		}
+		return name
+	}
+	name := tr.Name
+	if tr.Binding != nil && !tr.Binding.Unresolved {
+		name = tr.Binding.Canonical
+	}
+	switch name {
+	case "List", "java.util.List":
+		if len(tr.TypeArgs) > 0 {
+			return "[]" + typeRefToGoType(tr.TypeArgs[0], currentAIDLPkg)
+		}
+	case "Map", "java.util.Map":
+		if len(tr.TypeArgs) >= 2 {
+			return "map[" + typeRefToGoType(tr.TypeArgs[0], currentAIDLPkg) + "]" + typeRefToGoType(tr.TypeArgs[1], currentAIDLPkg)
+		}
+	}
 	ts := typeRefToTypeSpecifier(tr)
 	goType := codegen.AIDLTypeToGo(ts)
 
@@ -1001,12 +1085,16 @@ func typeRefToTypeSpecifier(
 ) *parser.TypeSpecifier {
 	ts := &parser.TypeSpecifier{
 		Name:      tr.Name,
+		Binding:   tr.Binding,
 		IsArray:   tr.IsArray,
 		FixedSize: tr.FixedSize,
 	}
 
 	if tr.IsNullable {
 		ts.Annots = append(ts.Annots, &parser.Annotation{Name: "nullable"})
+	}
+	for _, name := range tr.Annotations {
+		ts.Annots = append(ts.Annots, &parser.Annotation{Name: name})
 	}
 
 	for _, arg := range tr.TypeArgs {
@@ -1152,11 +1240,16 @@ func convertMethodSpec(
 		mi.Params = append(mi.Params, paramInfo{
 			Name:  sanitizeGoIdent(p.Name),
 			Type:  goType,
+			Ref:   &p.Type,
 			IsOut: p.Direction == spec.DirectionOut,
 		})
 	}
 
-	if m.ReturnType.Name != "" && m.ReturnType.Name != "void" {
+	returnName := m.ReturnType.Name
+	if m.ReturnType.Binding != nil {
+		returnName = m.ReturnType.Binding.Canonical
+	}
+	if returnName != "" && returnName != "void" {
 		mi.ReturnType = typeRefToGoType(m.ReturnType, aidlPackage)
 	}
 
@@ -1165,30 +1258,153 @@ func convertMethodSpec(
 
 // ---- Type classification ----
 
-// resolveTypeKey resolves a Go type string to its knownStructs/knownEnums
-// key ("importPath:TypeName") using the interface's import context.
-// When the type is not found in the interface's own package, it falls
-// back to the global typeByShortName index for cross-package resolution.
-func commonPrefixLen(
-	a string,
-	b string,
-) int {
-	n := len(a)
-	if len(b) < n {
-		n = len(b)
+
+// normalizeCLITypeBindings resolves legacy references before CLI generation.
+//
+// Example: ambiguous Item references report all candidates instead of guessing.
+func normalizeCLITypeBindings(specs map[string]*spec.PackageSpec) error {
+	definitions := make(map[string]*parser.TypeBinding)
+	for _, ps := range specs {
+		add := func(name string) {
+			canonical := ps.AIDLPackage + "." + name
+			definitions[canonical] = &parser.TypeBinding{Canonical: canonical, Package: ps.AIDLPackage, Type: name}
+		}
+		for _, d := range ps.Interfaces { add(d.Name) }
+		for _, d := range ps.Parcelables { add(d.Name) }
+		for _, d := range ps.Enums { add(d.Name) }
+		for _, d := range ps.Unions { add(d.Name) }
 	}
-	for i := 0; i < n; i++ {
-		if a[i] != b[i] {
-			return i
+	names := make([]string, 0, len(definitions))
+	for name := range definitions { names = append(names, name) }
+	sort.Strings(names)
+	var errs []error
+	var visit func(string, *spec.TypeRef)
+	visit = func(owner string, ref *spec.TypeRef) {
+		for i := range ref.TypeArgs { visit(owner, &ref.TypeArgs[i]) }
+		name := ref.Name
+		if ref.Binding != nil {
+			if err := ref.Binding.Validate(); err != nil {
+				errs = append(errs, fmt.Errorf("%s: invalid binding for %q: %w", owner, name, err))
+				return
+			}
+			if ref.Binding.Unresolved {
+				errs = append(errs, fmt.Errorf("%s: unresolved type %q; regenerate from AIDL", owner, name))
+				return
+			}
+			name = ref.Binding.Canonical
+		}
+		if name == "" {
+			return
+		}
+		builtin := parser.BuiltinTypeIdentity(name)
+		if builtin == "ParcelableHolder" {
+			errs = append(errs, fmt.Errorf("%s: builtin ParcelableHolder is unsupported by CLI generation", owner))
+			return
+		}
+		if builtin != "" {
+			if ref.Binding == nil || builtin != name {
+				ref.Binding = &parser.TypeBinding{Canonical: builtin}
+			}
+			return
+		}
+		if ref.Binding != nil {
+			definition := definitions[name]
+			if definition == nil {
+				errs = append(errs, fmt.Errorf("%s: unavailable type %q; provide its definition or regenerate from AIDL", owner, name))
+				return
+			}
+			if ref.Binding.Package == "" {
+				ref.Binding = definition
+			}
+			return
+		}
+		var candidates []string
+		if definitions[name] != nil && strings.Contains(name, ".") {
+			candidates = append(candidates, name)
+		} else {
+			for _, candidate := range names {
+				if candidate == name || strings.HasSuffix(candidate, "."+name) {
+					candidates = append(candidates, candidate)
+				}
+			}
+		}
+		if len(candidates) != 1 {
+			errs = append(errs, fmt.Errorf("%s: cannot resolve legacy type %q (candidates: %s); regenerate from AIDL or supply explicit identity", owner, name, strings.Join(candidates, ", ")))
+			return
+		}
+		ref.Binding = definitions[candidates[0]]
+	}
+	keys := make([]string, 0, len(specs))
+	for key := range specs { keys = append(keys, key) }
+	sort.Strings(keys)
+	for _, key := range keys {
+		ps := specs[key]
+		for i := range ps.Interfaces {
+			d := &ps.Interfaces[i]
+			for j := range d.Methods {
+				m := &d.Methods[j]
+				owner := ps.AIDLPackage + "." + d.Name + "." + m.Name
+				visit(owner+" return", &m.ReturnType)
+				for k := range m.Params { visit(owner+" parameter "+m.Params[k].Name, &m.Params[k].Type) }
+			}
+		}
+		for i := range ps.Parcelables {
+			d := &ps.Parcelables[i]
+			for j := range d.Fields { visit(ps.AIDLPackage+"."+d.Name+"."+d.Fields[j].Name, &d.Fields[j].Type) }
+		}
+		for i := range ps.Unions {
+			d := &ps.Unions[i]
+			for j := range d.Fields { visit(ps.AIDLPackage+"."+d.Name+"."+d.Fields[j].Name, &d.Fields[j].Type) }
 		}
 	}
-	return n
+	return errors.Join(errs...)
+}
+
+// typeArgRef selects a generic argument without discarding its identity.
+//
+// Example: Map<K,V> selects V at index 1.
+func typeArgRef(refs []*spec.TypeRef, index int) *spec.TypeRef {
+	if len(refs) == 0 || refs[0] == nil || index >= len(refs[0].TypeArgs) {
+		return nil
+	}
+	return &refs[0].TypeArgs[index]
+}
+
+// arrayElementRef follows List's element while retaining array element identity.
+//
+// Example: List<Item> selects Item; Item[] retains Item.
+func arrayElementRef(refs ...*spec.TypeRef) *spec.TypeRef {
+	if len(refs) == 0 || refs[0] == nil {
+		return nil
+	}
+	ref := refs[0]
+	name := ref.Name
+	if ref.Binding != nil {
+		name = ref.Binding.Canonical
+	}
+	if !ref.IsArray && (name == "List" || name == "java.util.List") {
+		return typeArgRef(refs, 0)
+	}
+	return ref
 }
 
 func resolveTypeKey(
 	typeStr string,
 	ifaceImportPath string,
+	refs ...*spec.TypeRef,
 ) string {
+	if len(refs) > 0 && refs[0] != nil && refs[0].Binding != nil {
+		binding := refs[0].Binding
+		if binding.Unresolved || binding.Package == "" || binding.Type == "" {
+			return ""
+		}
+		var name strings.Builder
+		for _, part := range strings.Split(binding.Type, ".") {
+			name.WriteString(codegen.AIDLToGoName(part))
+		}
+		pkg := codegen.AIDLToGoPackage(binding.Package)
+		return modulePath + "/" + pkg + ":" + name.String()
+	}
 	bare := typeStr
 	for strings.HasPrefix(bare, "*") || strings.HasPrefix(bare, "[]") {
 		if strings.HasPrefix(bare, "*") {
@@ -1204,80 +1420,17 @@ func resolveTypeKey(
 		// binder.IBinder is special-cased elsewhere.
 		return bare
 	}
-
-	// Try same-package first.
-	localKey := ifaceImportPath + ":" + bare
-	if knownStructs[localKey] != nil || knownEnums[localKey] || knownInterfaceGoTypes[localKey] || knownGoTypes[localKey] != "" {
-		return localKey
+	if key, ok := typeByShortName[bare]; ok {
+		return key
 	}
-
-	// Fall back to cross-package lookup via short name index.
-	if globalKey, ok := typeByShortName[bare]; ok && globalKey != "" {
-		return globalKey
-	}
-
-	// Ambiguous short name (exists in multiple packages) — pick the
-	// entry whose import path shares the longest prefix with the
-	// calling interface's package. Tiebreak: prefer shorter package
-	// path (more canonical) then alphabetically first.
-	if _, ok := typeByShortName[bare]; ok {
-		bestKey := ""
-		bestPrefix := 0
-		bestDepth := 999
-		for key := range knownStructs {
-			parts := strings.SplitN(key, ":", 2)
-			if len(parts) == 2 && parts[1] == bare {
-				prefix := commonPrefixLen(ifaceImportPath, parts[0])
-				depth := strings.Count(parts[0], "/") + 1
-				if prefix > bestPrefix ||
-					(prefix == bestPrefix && depth < bestDepth) ||
-					(prefix == bestPrefix && depth == bestDepth && key < bestKey) {
-					bestPrefix = prefix
-					bestDepth = depth
-					bestKey = key
-				}
-			}
-		}
-		for key := range knownEnums {
-			parts := strings.SplitN(key, ":", 2)
-			if len(parts) == 2 && parts[1] == bare {
-				prefix := commonPrefixLen(ifaceImportPath, parts[0])
-				depth := strings.Count(parts[0], "/") + 1
-				if prefix > bestPrefix ||
-					(prefix == bestPrefix && depth < bestDepth) ||
-					(prefix == bestPrefix && depth == bestDepth && key < bestKey) {
-					bestPrefix = prefix
-					bestDepth = depth
-					bestKey = key
-				}
-			}
-		}
-		for key := range knownInterfaceGoTypes {
-			parts := strings.SplitN(key, ":", 2)
-			if len(parts) == 2 && parts[1] == bare {
-				prefix := commonPrefixLen(ifaceImportPath, parts[0])
-				depth := strings.Count(parts[0], "/") + 1
-				if prefix > bestPrefix ||
-					(prefix == bestPrefix && depth < bestDepth) ||
-					(prefix == bestPrefix && depth == bestDepth && key < bestKey) {
-					bestPrefix = prefix
-					bestDepth = depth
-					bestKey = key
-				}
-			}
-		}
-		if bestKey != "" {
-			return bestKey
-		}
-	}
-
-	return localKey
+	return ifaceImportPath + ":" + bare
 }
 
 // classifyType determines how a parameter type should be handled.
 func classifyType(
 	typeStr string,
 	iface *interfaceInfo,
+	refs ...*spec.TypeRef,
 ) typeKind {
 	if _, ok := primitiveTypes[typeStr]; ok {
 		return kindPrimitive
@@ -1288,12 +1441,10 @@ func classifyType(
 		if _, ok := primitiveTypes[inner]; ok {
 			return kindNullablePrimitive
 		}
-		innerKind := classifyType(inner, iface)
+		innerKind := classifyType(inner, iface, refs...)
 		switch innerKind {
 		case kindUnsupported:
-			// Fall through to nullable wrapping a JSON-serializable type
-			// rather than rejecting the entire method.
-			return kindNullable
+			return kindUnsupported
 		case kindInterfaceType, kindInterface:
 			// Go interfaces are inherently nilable — strip the pointer.
 			return innerKind
@@ -1328,7 +1479,7 @@ func classifyType(
 	if strings.HasPrefix(typeStr, "[]") {
 		// Propagate unsupported element types so the method is skipped
 		// instead of generating broken array serialization code.
-		elemKind := classifyType(typeStr[2:], iface)
+		elemKind := classifyType(typeStr[2:], iface, arrayElementRef(refs...))
 		if elemKind == kindUnsupported {
 			return kindUnsupported
 		}
@@ -1336,7 +1487,10 @@ func classifyType(
 	}
 
 	// Resolve type using import context.
-	key := resolveTypeKey(typeStr, iface.ImportPath)
+	key := resolveTypeKey(typeStr, iface.ImportPath, refs...)
+	if key == "" {
+		return kindUnsupported
+	}
 	if knownEnums[key] {
 		return kindEnum
 	}
@@ -1435,7 +1589,7 @@ func allParamsSupported(
 	goParamTypes := goProxyMethodParamTypes[methodKey]
 
 	for _, p := range effectiveParams {
-		kind := classifyType(p.Type, iface)
+		kind := classifyType(p.Type, iface, p.Ref)
 		switch kind {
 		case kindUnsupported:
 			return false
@@ -1466,7 +1620,7 @@ func allParamsSupported(
 				continue
 			}
 
-			specKey := resolveTypeKey(p.Type, iface.ImportPath)
+			specKey := resolveTypeKey(p.Type, iface.ImportPath, p.Ref)
 			if !strings.Contains(specKey, ":") {
 				continue
 			}
@@ -1553,6 +1707,7 @@ func typePkgAlias(
 func classifyFieldType(
 	typeStr string,
 	si *structInfo,
+	refs ...*spec.TypeRef,
 ) typeKind {
 	if _, ok := primitiveTypes[typeStr]; ok {
 		return kindPrimitive
@@ -1563,7 +1718,7 @@ func classifyFieldType(
 		if _, ok := primitiveTypes[inner]; ok {
 			return kindNullablePrimitive
 		}
-		innerKind := classifyFieldType(inner, si)
+		innerKind := classifyFieldType(inner, si, refs...)
 		switch innerKind {
 		case kindInterfaceType, kindInterface:
 			// Go interfaces are inherently nilable — strip the pointer.
@@ -1596,14 +1751,17 @@ func classifyFieldType(
 	if strings.HasPrefix(typeStr, "[]") {
 		// Propagate unsupported element types so the field is skipped
 		// instead of generating broken array serialization code.
-		elemKind := classifyFieldType(typeStr[2:], si)
+		elemKind := classifyFieldType(typeStr[2:], si, arrayElementRef(refs...))
 		if elemKind == kindUnsupported {
 			return kindUnsupported
 		}
 		return kindComplexArray
 	}
 
-	key := resolveTypeKey(typeStr, si.ImportPath)
+	key := resolveTypeKey(typeStr, si.ImportPath, refs...)
+	if key == "" {
+		return kindUnsupported
+	}
 	if knownEnums[key] {
 		return kindEnum
 	}
@@ -1634,12 +1792,13 @@ type genContext struct {
 // expression using the import aliases in the generated code.
 func (gc *genContext) resolveGoType(
 	typeStr string,
+	refs ...*spec.TypeRef,
 ) string {
 	if strings.HasPrefix(typeStr, "*") {
-		return "*" + gc.resolveGoType(typeStr[1:])
+		return "*" + gc.resolveGoType(typeStr[1:], refs...)
 	}
 	if strings.HasPrefix(typeStr, "[]") {
-		return "[]" + gc.resolveGoType(typeStr[2:])
+		return "[]" + gc.resolveGoType(typeStr[2:], arrayElementRef(refs...))
 	}
 	if strings.HasPrefix(typeStr, "map[") {
 		depth := 0
@@ -1660,7 +1819,7 @@ func (gc *genContext) resolveGoType(
 		}
 		keyType := typeStr[4:keyEnd]
 		valType := typeStr[keyEnd+1:]
-		return "map[" + gc.resolveGoType(keyType) + "]" + gc.resolveGoType(valType)
+		return "map[" + gc.resolveGoType(keyType, typeArgRef(refs, 0)) + "]" + gc.resolveGoType(valType, typeArgRef(refs, 1))
 	}
 
 	if _, ok := primitiveTypes[typeStr]; ok {
@@ -1673,6 +1832,11 @@ func (gc *genContext) resolveGoType(
 		return typeStr
 	}
 
+	if len(refs) > 0 && refs[0] != nil && refs[0].Binding != nil && refs[0].Binding.Type != "" {
+		key := resolveTypeKey(typeStr, gc.iface.ImportPath, refs...)
+		parts := strings.SplitN(key, ":", 2)
+		return gc.ensureImport(parts[0]) + "." + parts[1]
+	}
 	// Qualified type "pkg.Type".
 	if strings.Contains(typeStr, ".") {
 		parts := strings.SplitN(typeStr, ".", 2)
@@ -1691,7 +1855,7 @@ func (gc *genContext) resolveGoType(
 	}
 
 	// Check if the type is in a different package via cross-package lookup.
-	key := resolveTypeKey(typeStr, gc.iface.ImportPath)
+	key := resolveTypeKey(typeStr, gc.iface.ImportPath, refs...)
 	if strings.Contains(key, ":") {
 		parts := strings.SplitN(key, ":", 2)
 		importPath := parts[0]
@@ -1711,12 +1875,13 @@ func (gc *genContext) resolveGoType(
 func (gc *genContext) resolveFieldGoType(
 	typeStr string,
 	parentSI *structInfo,
+	refs ...*spec.TypeRef,
 ) string {
 	if strings.HasPrefix(typeStr, "*") {
-		return "*" + gc.resolveFieldGoType(typeStr[1:], parentSI)
+		return "*" + gc.resolveFieldGoType(typeStr[1:], parentSI, refs...)
 	}
 	if strings.HasPrefix(typeStr, "[]") {
-		return "[]" + gc.resolveFieldGoType(typeStr[2:], parentSI)
+		return "[]" + gc.resolveFieldGoType(typeStr[2:], parentSI, arrayElementRef(refs...))
 	}
 	if strings.HasPrefix(typeStr, "map[") {
 		depth := 0
@@ -1737,7 +1902,7 @@ func (gc *genContext) resolveFieldGoType(
 		}
 		keyType := typeStr[4:keyEnd]
 		valType := typeStr[keyEnd+1:]
-		return "map[" + gc.resolveFieldGoType(keyType, parentSI) + "]" + gc.resolveFieldGoType(valType, parentSI)
+		return "map[" + gc.resolveFieldGoType(keyType, parentSI, typeArgRef(refs, 0)) + "]" + gc.resolveFieldGoType(valType, parentSI, typeArgRef(refs, 1))
 	}
 
 	if _, ok := primitiveTypes[typeStr]; ok {
@@ -1750,6 +1915,11 @@ func (gc *genContext) resolveFieldGoType(
 		return typeStr
 	}
 
+	if len(refs) > 0 && refs[0] != nil && refs[0].Binding != nil && refs[0].Binding.Type != "" {
+		key := resolveTypeKey(typeStr, parentSI.ImportPath, refs...)
+		parts := strings.SplitN(key, ":", 2)
+		return gc.ensureImport(parts[0]) + "." + parts[1]
+	}
 	if strings.Contains(typeStr, ".") {
 		parts := strings.SplitN(typeStr, ".", 2)
 		pkgAlias := parts[0]
@@ -1760,7 +1930,7 @@ func (gc *genContext) resolveFieldGoType(
 	}
 
 	// Check if the type is in a different package via cross-package lookup.
-	key := resolveTypeKey(typeStr, parentSI.ImportPath)
+	key := resolveTypeKey(typeStr, parentSI.ImportPath, refs...)
 	if strings.Contains(key, ":") {
 		parts := strings.SplitN(key, ":", 2)
 		importPath := parts[0]
@@ -1936,6 +2106,9 @@ func writeCommandsGenPackages(
 	groups := map[string]*pkgGroup{}
 
 	for _, iface := range interfaces {
+		if subInterfaceDescriptors[iface.Descriptor] {
+			continue
+		}
 		if iface.ImportPath == modulePath {
 			continue
 		}
@@ -2436,7 +2609,7 @@ func writeMethodCmd(
 	for _, p := range m.Params {
 		if p.IsOut {
 			// Out params are zero-valued — no CLI flag needed.
-			resolvedType := gc.resolveGoType(p.Type)
+			resolvedType := gc.resolveGoType(p.Type, p.Ref)
 			fmt.Fprintf(buf, "\t\t\tvar %s %s\n", paramVarName(p), resolvedType)
 			continue
 		}
@@ -2488,7 +2661,7 @@ func writeParamFlag(
 	p paramInfo,
 	gc *genContext,
 ) {
-	kind := classifyType(p.Type, gc.iface)
+	kind := classifyType(p.Type, gc.iface, p.Ref)
 	flagName := p.Name
 
 	switch kind {
@@ -2512,7 +2685,7 @@ func writeParamFlag(
 		fmt.Fprintf(buf, "\t_ = cmd.MarkFlagRequired(%q)\n", flagName)
 
 	case kindStruct:
-		key := resolveTypeKey(p.Type, gc.iface.ImportPath)
+		key := resolveTypeKey(p.Type, gc.iface.ImportPath, p.Ref)
 		si := knownStructs[key]
 		if si != nil {
 			writeStructFlags(buf, flagName, si, gc, 0)
@@ -2539,10 +2712,10 @@ func writeParamFlag(
 
 	case kindNullable:
 		inner := p.Type[1:]
-		innerKind := classifyType(inner, gc.iface)
+		innerKind := classifyType(inner, gc.iface, p.Ref)
 		switch innerKind {
 		case kindStruct:
-			key := resolveTypeKey(inner, gc.iface.ImportPath)
+			key := resolveTypeKey(inner, gc.iface.ImportPath, p.Ref)
 			si := knownStructs[key]
 			if si != nil {
 				writeStructFlags(buf, flagName, si, gc, 0)
@@ -2577,7 +2750,7 @@ func writeStructFlags(
 
 	for _, f := range si.Fields {
 		flagName := prefix + "-" + camelToKebab(f.Name)
-		fKind := classifyFieldType(f.Type, si)
+		fKind := classifyFieldType(f.Type, si, f.Ref)
 
 		switch fKind {
 		case kindPrimitive:
@@ -2601,7 +2774,7 @@ func writeStructFlags(
 			fmt.Fprintf(buf, "\tcmd.Flags().Int32(%q, 0, %q)\n", flagName, prefix+"."+f.Name+" (enum)")
 
 		case kindStruct:
-			key := resolveTypeKey(f.Type, si.ImportPath)
+			key := resolveTypeKey(f.Type, si.ImportPath, f.Ref)
 			innerSI := knownStructs[key]
 			if innerSI != nil && depth < 3 {
 				writeStructFlags(buf, flagName, innerSI, gc, depth+1)
@@ -2622,7 +2795,7 @@ func writeParamExtraction(
 	p paramInfo,
 	gc *genContext,
 ) {
-	kind := classifyType(p.Type, gc.iface)
+	kind := classifyType(p.Type, gc.iface, p.Ref)
 	flagName := p.Name
 	varName := paramVarName(p)
 
@@ -2638,10 +2811,10 @@ func writeParamExtraction(
 		writePrimitiveArrayExtraction(buf, p.Type, flagName, varName)
 
 	case kindStruct:
-		writeStructExtraction(buf, p.Type, flagName, varName, gc, 0)
+		writeStructExtraction(buf, p.Type, flagName, varName, gc, 0, p.Ref)
 
 	case kindEnum:
-		writeEnumExtraction(buf, p.Type, flagName, varName, gc)
+		writeEnumExtraction(buf, p.Type, flagName, varName, gc, p.Ref)
 
 	case kindBinderIBinder:
 		writeBinderExtraction(buf, flagName, varName)
@@ -2650,16 +2823,16 @@ func writeParamExtraction(
 		writeInterfaceExtraction(buf, flagName, varName)
 
 	case kindInterfaceType:
-		writeInterfaceTypeExtraction(buf, p.Type, flagName, varName, gc)
+		writeInterfaceTypeExtraction(buf, p.Type, flagName, varName, gc, p.Ref)
 
 	case kindNullable:
-		writeNullableExtraction(buf, p.Type, flagName, varName, gc)
+		writeNullableExtraction(buf, p.Type, flagName, varName, gc, p.Ref)
 
 	case kindNullablePrimitive:
 		writeNullablePrimitiveExtraction(buf, p.Type, flagName, varName)
 
 	case kindMap, kindComplexArray:
-		writeJSONExtraction(buf, p.Type, flagName, varName, gc)
+		writeJSONExtraction(buf, p.Type, flagName, varName, gc, p.Ref)
 
 	}
 }
@@ -2747,15 +2920,16 @@ func writeStructExtraction(
 	varName string,
 	gc *genContext,
 	depth int,
+	refs ...*spec.TypeRef,
 ) {
-	key := resolveTypeKey(typeStr, gc.iface.ImportPath)
+	key := resolveTypeKey(typeStr, gc.iface.ImportPath, refs...)
 	si := knownStructs[key]
 	if si == nil || depth > 3 {
-		writeJSONExtraction(buf, typeStr, prefix, varName, gc)
+		writeJSONExtraction(buf, typeStr, prefix, varName, gc, refs...)
 		return
 	}
 
-	qualifiedType := gc.resolveGoType(typeStr)
+	qualifiedType := gc.resolveGoType(typeStr, refs...)
 	fmt.Fprintf(buf, "\t\t\tvar %s %s\n", varName, qualifiedType)
 
 	for _, f := range si.Fields {
@@ -2775,7 +2949,7 @@ func writeStructFieldExtraction(
 	gc *genContext,
 	depth int,
 ) {
-	fKind := classifyFieldType(f.Type, parentSI)
+	fKind := classifyFieldType(f.Type, parentSI, f.Ref)
 
 	switch fKind {
 	case kindPrimitive:
@@ -2788,11 +2962,11 @@ func writeStructFieldExtraction(
 	case kindEnum:
 		tmpVar := "_" + sanitizeVarName(strings.ReplaceAll(flagName, "-", "_"))
 		fmt.Fprintf(buf, "\t\t\t%s, _ := cmd.Flags().GetInt32(%q)\n", tmpVar, flagName)
-		qualType := gc.resolveFieldGoType(f.Type, parentSI)
+		qualType := gc.resolveFieldGoType(f.Type, parentSI, f.Ref)
 		fmt.Fprintf(buf, "\t\t\t%s = %s(%s)\n", fieldAccess, qualType, tmpVar)
 
 	case kindStruct:
-		key := resolveTypeKey(f.Type, parentSI.ImportPath)
+		key := resolveTypeKey(f.Type, parentSI.ImportPath, f.Ref)
 		innerSI := knownStructs[key]
 		if innerSI != nil && depth < 3 {
 			for _, innerF := range innerSI.Fields {
@@ -2876,6 +3050,7 @@ func writeEnumExtraction(
 	flagName string,
 	varName string,
 	gc *genContext,
+	refs ...*spec.TypeRef,
 ) {
 	tmpVar := varName + "Raw"
 	fmt.Fprintf(buf, "\t\t\t%s, err := cmd.Flags().GetInt32(%q)\n", tmpVar, flagName)
@@ -2883,7 +3058,7 @@ func writeEnumExtraction(
 	fmt.Fprintf(buf, "\t\t\t\treturn fmt.Errorf(\"reading flag %s: %%w\", err)\n", flagName)
 	buf.WriteString("\t\t\t}\n")
 
-	qualType := gc.resolveGoType(typeStr)
+	qualType := gc.resolveGoType(typeStr, refs...)
 	fmt.Fprintf(buf, "\t\t\t%s := %s(%s)\n\n", varName, qualType, tmpVar)
 }
 
@@ -2925,11 +3100,12 @@ func writeInterfaceTypeExtraction(
 	flagName string,
 	varName string,
 	gc *genContext,
+	refs ...*spec.TypeRef,
 ) {
 	// Nullable interface types (*IFoo) arrive here after classifyType
 	// strips the pointer (Go interfaces are inherently nilable).
 	typeStr = strings.TrimPrefix(typeStr, "*")
-	qualType := gc.resolveGoType(typeStr)
+	qualType := gc.resolveGoType(typeStr, refs...)
 
 	bareName := typeStr
 	proxyPkg := gc.ifaceAlias
@@ -2941,7 +3117,7 @@ func writeInterfaceTypeExtraction(
 	// For cross-package interface types, the proxy constructor lives
 	// in the type's package, not the calling interface's package.
 	// Resolve using the cross-package lookup.
-	key := resolveTypeKey(typeStr, gc.iface.ImportPath)
+	key := resolveTypeKey(typeStr, gc.iface.ImportPath, refs...)
 	if strings.Contains(key, ":") {
 		parts := strings.SplitN(key, ":", 2)
 		importPath := parts[0]
@@ -2976,19 +3152,20 @@ func writeNullableExtraction(
 	flagName string,
 	varName string,
 	gc *genContext,
+	refs ...*spec.TypeRef,
 ) {
 	inner := typeStr[1:]
-	innerKind := classifyType(inner, gc.iface)
+	innerKind := classifyType(inner, gc.iface, refs...)
 
 	switch innerKind {
 	case kindStruct:
-		key := resolveTypeKey(inner, gc.iface.ImportPath)
+		key := resolveTypeKey(inner, gc.iface.ImportPath, refs...)
 		si := knownStructs[key]
 		if si == nil {
-			writeJSONExtraction(buf, typeStr, flagName, varName, gc)
+			writeJSONExtraction(buf, typeStr, flagName, varName, gc, refs...)
 			return
 		}
-		qualifiedType := gc.resolveGoType(inner)
+		qualifiedType := gc.resolveGoType(inner, refs...)
 		innerVar := varName + "Val"
 		fmt.Fprintf(buf, "\t\t\tvar %s %s\n", innerVar, qualifiedType)
 		for _, f := range si.Fields {
@@ -3000,7 +3177,7 @@ func writeNullableExtraction(
 
 	case kindEnum:
 		fmt.Fprintf(buf, "\t\t\t%sStr, _ := cmd.Flags().GetString(%q)\n", varName, flagName)
-		qualType := gc.resolveGoType(inner)
+		qualType := gc.resolveGoType(inner, refs...)
 		fmt.Fprintf(buf, "\t\t\tvar %s *%s\n", varName, qualType)
 		fmt.Fprintf(buf, "\t\t\tif %sStr != \"\" {\n", varName)
 		fmt.Fprintf(buf, "\t\t\t\t_v, _err := strconv.ParseInt(%sStr, 0, 32)\n", varName)
@@ -3012,7 +3189,7 @@ func writeNullableExtraction(
 		buf.WriteString("\t\t\t}\n\n")
 
 	default:
-		writeJSONExtraction(buf, typeStr, flagName, varName, gc)
+		writeJSONExtraction(buf, typeStr, flagName, varName, gc, refs...)
 	}
 }
 
@@ -3082,8 +3259,9 @@ func writeJSONExtraction(
 	flagName string,
 	varName string,
 	gc *genContext,
+	refs ...*spec.TypeRef,
 ) {
-	qualType := gc.resolveGoType(typeStr)
+	qualType := gc.resolveGoType(typeStr, refs...)
 
 	fmt.Fprintf(buf, "\t\t\t%sJSON, err := cmd.Flags().GetString(%q)\n", varName, flagName)
 	buf.WriteString("\t\t\tif err != nil {\n")

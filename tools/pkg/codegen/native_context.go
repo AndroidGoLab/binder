@@ -28,12 +28,14 @@ func typeNeedsNativeContext(ts *parser.TypeSpecifier, opts GenOptions, seen map[
 			return true
 		}
 	}
-	if _, primitive := aidlPrimitiveToGo[ts.Name]; primitive || ts.Name == "List" || ts.Name == "Map" {
+	name := typeIdentityName(ts)
+	if _, primitive := aidlPrimitiveToGo[name]; primitive || name == "List" || name == "Map" {
 		return false
 	}
-	r := NewTypeRefResolver(opts.Registry, opts.CurrentPkg, NewGoFile("reachability"))
-	r.CurrentDef = opts.CurrentDef
-	name := r.resolveUserQualifiedName(ts.Name)
+	if ts.Binding == nil {
+		r := TypeRefResolver{Registry: opts.Registry, CurrentPkg: opts.CurrentPkg, CurrentDef: opts.CurrentDef}
+		name = r.resolveUserQualifiedName(ts.Name)
+	}
 	if name == "" || seen[name] {
 		return false
 	}
@@ -42,7 +44,7 @@ func typeNeedsNativeContext(ts *parser.TypeSpecifier, opts GenOptions, seen map[
 		return false
 	}
 	seen[name] = true
-	opts.CurrentPkg = packageFromDef(name, def.GetName())
+	opts.CurrentPkg, _ = definitionParts(opts.Registry, name, def)
 	opts.CurrentDef = name
 	switch d := def.(type) {
 	case *parser.ParcelableDecl:

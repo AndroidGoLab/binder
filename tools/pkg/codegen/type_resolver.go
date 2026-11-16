@@ -76,6 +76,14 @@ func (r *TypeRefResolver) GoTypeRef(ts *parser.TypeSpecifier) string {
 	if ts == nil {
 		return ""
 	}
+	if ts.Binding != nil {
+		if ts.Binding.Unresolved || ts.Binding.Canonical == "" {
+			return ""
+		}
+		bound := *ts
+		bound.Name = ts.Binding.Canonical
+		ts = &bound
+	}
 
 	goType := r.goTypeRefInner(ts)
 
@@ -123,8 +131,20 @@ func (r *TypeRefResolver) goTypeRefInner(ts *parser.TypeSpecifier) string {
 		return "map[" + key + "]" + val
 	}
 
-	// User-defined type. Try to resolve via the registry.
-	goName := r.resolveUserType(ts.Name)
+	// A contextual binding is exact, even when its definition is unavailable.
+	var goName string
+	if ts.Binding != nil {
+		if r.Registry != nil {
+			if _, ok := r.Registry.Lookup(ts.Name); ok {
+				goName = r.qualifiedGoRef(ts.Name, ts.Binding)
+			}
+		}
+		if goName == "" {
+			return ""
+		}
+	} else {
+		goName = r.resolveUserType(ts.Name)
+	}
 	if goName == "" {
 		goName = "any"
 	}
@@ -157,240 +177,36 @@ func (r *TypeRefResolver) resolveUserType(aidlName string) string {
 // resolveUserTypeUncached performs the actual type resolution without caching.
 func (r *TypeRefResolver) resolveUserTypeUncached(aidlName string) string {
 	if name := r.resolveUserQualifiedName(aidlName); name != "" {
-		return r.qualifiedGoRef(name, aidlName)
+		return r.qualifiedGoRef(name, nil)
 	}
 	return "any"
 }
 
-// resolveUserQualifiedName follows the same identity rules as Go type rendering.
+// resolveUserQualifiedName resolves a legacy spelling only when it is unique.
+//
+// Example: Item with two candidate packages cannot be resolved.
 func (r *TypeRefResolver) resolveUserQualifiedName(aidlName string) string {
-	// Try fully qualified lookup first (e.g., "android.os.Bundle").
-	if qualifiedName, ok := r.tryResolve(aidlName); ok {
-		return qualifiedName
+	if r.Registry == nil {
+		return ""
 	}
-
-	// Try short name lookup. When multiple types share the same short name,
-	// prefer the one whose package shares the longest common prefix with the
-	// current package (closest sibling/cousin in the package hierarchy).
+	if strings.Contains(aidlName, ".") {
+		if _, ok := r.Registry.Lookup(aidlName); ok {
+			return aidlName
+		}
+		return ""
+	}
 	candidates := r.Registry.LookupAllByShortName(aidlName)
 	if len(candidates) == 1 {
 		return candidates[0].QualifiedName
 	}
-	if len(candidates) > 1 {
-		best := r.pickBestCandidate(candidates)
-		return best
-	}
-
-	// For dotted names like "ActivityManager.RunningTaskInfo", try resolving
-	// the first segment and appending the rest as a nested type.
-	if strings.Contains(aidlName, ".") {
-		if qualifiedName, ok := r.resolveNestedType(aidlName); ok {
-			return qualifiedName
-		}
-	}
-
-	// Unknown type: fall back to any to avoid compile errors.
 	return ""
-}
-
-// pickBestCandidate selects the best match among multiple short-name
-// candidates by preferring:
-//  1. Types with actual content (fields) over empty stubs.
-//  2. Closer package proximity (longer common prefix with CurrentPkg).
-//  3. Alphabetically first for determinism.
-func (r *TypeRefResolver) pickBestCandidate(
-	candidates []struct {
-		QualifiedName string
-		Def           parser.Definition
-	},
-) string {
-	items := make([]scored, len(candidates))
-	for i, c := range candidates {
-		pkg := packageFromQualified(c.QualifiedName)
-		fc := parcelFieldCount(c.Def)
-		items[i] = scored{
-			qualifiedName: c.QualifiedName,
-			fieldCount:    fc,
-			prefixLen:     commonPrefixLen(r.CurrentPkg, pkg),
-			nested:        strings.Contains(c.Def.GetName(), "."),
-			isStub:        fc == -1,
-			pkgDepth:      strings.Count(pkg, ".") + 1,
-		}
-	}
-
-	best := items[0]
-	for _, s := range items[1:] {
-		if betterTypeCandidate(s, best) {
-			best = s
-		}
-	}
-
-	return best.qualifiedName
-}
-
-// parcelFieldCount returns the number of fields if the definition is a
-// ParcelableDecl, or -1 otherwise (non-parcelable types are never penalized).
-// Parcelables with zero fields AND *StableParcelable annotations are
-// considered stubs and return -1 to deprioritize them.
-func parcelFieldCount(def parser.Definition) int {
-	pd, ok := def.(*parser.ParcelableDecl)
-	if !ok {
-		return -1
-	}
-	if len(pd.Fields) == 0 && isStableParcelableStub(pd) {
-		return -1
-	}
-	return len(pd.Fields)
-}
-
-// isStableParcelableStub returns true if the parcelable has no fields and
-// has *StableParcelable annotations, indicating it's a stub with the real
-// implementation in another language.
-func isStableParcelableStub(pd *parser.ParcelableDecl) bool {
-	if len(pd.Fields) > 0 {
-		return false
-	}
-	for _, a := range pd.Annots {
-		switch a.Name {
-		case "JavaOnlyStableParcelable", "NdkOnlyStableParcelable", "RustOnlyStableParcelable":
-			return true
-		}
-	}
-	return pd.CppHeader != "" || pd.NdkHeader != "" || pd.RustType != ""
-}
-
-// scored holds scoring info for a type candidate during ambiguous short-name resolution.
-type scored struct {
-	qualifiedName string
-	fieldCount    int
-	prefixLen     int
-	nested        bool
-	isStub        bool
-	pkgDepth      int // number of dot-separated segments in the package
-}
-
-// betterTypeCandidate returns true if a should be preferred over b.
-// Resolution order:
-//  1. Longer common prefix with CurrentPkg (closer package).
-//  2. Non-stub over stub (stubs have *StableParcelable or forward-declared annotations).
-//  3. Top-level types over nested types.
-//  4. Shorter package path (simpler/more canonical).
-//  5. Alphabetically first for determinism.
-func betterTypeCandidate(a, b scored) bool {
-	if a.prefixLen != b.prefixLen {
-		return a.prefixLen > b.prefixLen
-	}
-	if a.isStub != b.isStub {
-		return !a.isStub
-	}
-	if a.nested != b.nested {
-		return !a.nested
-	}
-	if a.pkgDepth != b.pkgDepth {
-		return a.pkgDepth < b.pkgDepth
-	}
-	return a.qualifiedName < b.qualifiedName
-}
-
-// commonPrefixLen returns the length of the longest common dot-separated
-// prefix between two package names.
-func commonPrefixLen(a, b string) int {
-	aParts := strings.Split(a, ".")
-	bParts := strings.Split(b, ".")
-	n := len(aParts)
-	if len(bParts) < n {
-		n = len(bParts)
-	}
-	common := 0
-	for i := 0; i < n; i++ {
-		if aParts[i] != bParts[i] {
-			break
-		}
-		common += len(aParts[i]) + 1 // +1 for the dot
-	}
-	return common
-}
-
-// resolveNestedType attempts to resolve a dotted AIDL type name by looking up
-// the first segment as a type and treating the rest as nested type segments.
-// E.g., "ActivityManager.RunningTaskInfo" -> look up "ActivityManager" to find
-// "android.app.ActivityManager", then derive "android.app.ActivityManager.RunningTaskInfo".
-func (r *TypeRefResolver) resolveNestedType(aidlName string) (string, bool) {
-	dotIdx := strings.IndexByte(aidlName, '.')
-	if dotIdx < 0 {
-		return "", false
-	}
-
-	firstPart := aidlName[:dotIdx]
-	rest := aidlName[dotIdx+1:]
-
-	// Try short name lookup for the first segment.
-	if parentQualified, _, ok := r.Registry.LookupQualifiedByShortName(firstPart); ok {
-		candidate := parentQualified + "." + rest
-		if _, ok := r.Registry.Lookup(candidate); ok {
-			return candidate, true
-		}
-	}
-
-	// Try current package.
-	if r.CurrentPkg != "" {
-		candidate := r.CurrentPkg + "." + aidlName
-		if _, ok := r.Registry.Lookup(candidate); ok {
-			return candidate, true
-		}
-	}
-
-	return "", false
-}
-
-// tryResolve attempts a fully qualified lookup and returns the qualified name.
-func (r *TypeRefResolver) tryResolve(name string) (string, bool) {
-	if _, ok := r.Registry.Lookup(name); ok {
-		return name, true
-	}
-
-	if !strings.Contains(name, ".") {
-		// For nested types: try CurrentDef + "." + name and
-		// progressively shorter parent paths, but only within the
-		// current definition (not above the package boundary).
-		// E.g., for CurrentDef = "pkg.CodecInfo.Transport":
-		//   try "pkg.CodecInfo.Transport.A2dp"
-		//   try "pkg.CodecInfo.A2dp"
-		// But NOT "pkg.A2dp" — that's the package level, handled below.
-		if r.CurrentDef != "" && r.CurrentPkg != "" &&
-			len(r.CurrentDef) > len(r.CurrentPkg)+1 {
-			// Only climb within nested type names, not into parent packages.
-			defPath := r.CurrentDef
-			pkgPrefix := r.CurrentPkg + "."
-			for strings.HasPrefix(defPath, pkgPrefix) && len(defPath) > len(pkgPrefix) {
-				candidate := defPath + "." + name
-				if _, ok := r.Registry.Lookup(candidate); ok {
-					return candidate, true
-				}
-				lastDot := strings.LastIndex(defPath, ".")
-				if lastDot < 0 {
-					break
-				}
-				defPath = defPath[:lastDot]
-			}
-		}
-		// Try current package + name for same-package references.
-		if r.CurrentPkg != "" {
-			candidate := r.CurrentPkg + "." + name
-			if _, ok := r.Registry.Lookup(candidate); ok {
-				return candidate, true
-			}
-		}
-	}
-
-	return "", false
 }
 
 // qualifiedGoRef returns the Go type reference for a fully qualified AIDL name,
 // adding an import if the type is from a different package.
 func (r *TypeRefResolver) qualifiedGoRef(
 	qualifiedName string,
-	originalName string,
+	binding *parser.TypeBinding,
 ) string {
 	// Check if the definition is a forward-declared parcelable (no fields,
 	// has cpp_header). These produce no generated code, so use any.
@@ -399,6 +215,10 @@ func (r *TypeRefResolver) qualifiedGoRef(
 	}
 
 	typePkg, goTypeName := r.splitQualifiedName(qualifiedName)
+	if binding != nil && binding.Package != "" {
+		typePkg = binding.Package
+		goTypeName = aidlDottedNameToGo(binding.Type)
+	}
 
 	// Same package: no qualifier needed.
 	if typePkg == r.CurrentPkg {
@@ -484,23 +304,7 @@ func (r *TypeRefResolver) isUnresolvableType(aidlName string) bool {
 		return false
 	}
 
-	// Check if the type can be resolved via the registry.
-	_, found := r.Registry.Lookup(aidlName)
-	var qualifiedName string
-	switch {
-	case found:
-		qualifiedName = aidlName
-	case r.CurrentPkg != "":
-		candidate := r.CurrentPkg + "." + aidlName
-		if _, ok := r.Registry.Lookup(candidate); ok {
-			qualifiedName = candidate
-		}
-	}
-	if qualifiedName == "" {
-		if qn, _, ok := r.Registry.LookupQualifiedByShortName(aidlName); ok {
-			qualifiedName = qn
-		}
-	}
+	qualifiedName := r.resolveUserQualifiedName(aidlName)
 
 	if qualifiedName == "" {
 		// Type not found in registry at all.
@@ -522,40 +326,13 @@ func (r *TypeRefResolver) isGoInterfaceType(aidlName string) bool {
 	return r.isInterfaceType(aidlName)
 }
 
-// resolveQualifiedName resolves an AIDL type name to a fully qualified
-// registry key. It tries direct lookup first, then prepends the current
-// package for unqualified names. Returns "" if not found.
-func (r *TypeRefResolver) resolveQualifiedName(aidlName string) string {
-	if _, ok := r.Registry.Lookup(aidlName); ok {
-		return aidlName
-	}
-
-	// Only prepend the current package for unqualified names.
-	// A dotted name like "android.os.IRemoteCallback" is already
-	// fully qualified; prepending CurrentPkg would produce a wrong
-	// key like "android.location.android.os.IRemoteCallback".
-	if r.CurrentPkg != "" && !strings.Contains(aidlName, ".") {
-		candidate := r.CurrentPkg + "." + aidlName
-		if _, ok := r.Registry.Lookup(candidate); ok {
-			return candidate
-		}
-	}
-
-	return ""
-}
 
 // isInterfaceType returns true if the AIDL type resolves to an interface.
 func (r *TypeRefResolver) isInterfaceType(aidlName string) bool {
 	if r.Registry == nil {
 		return false
 	}
-	// Try to resolve the type name via sequential fallback.
-	qn := r.resolveQualifiedName(aidlName)
-	if qn == "" {
-		if resolved, _, ok := r.Registry.LookupQualifiedByShortName(aidlName); ok {
-			qn = resolved
-		}
-	}
+	qn := r.resolveUserQualifiedName(aidlName)
 	if qn == "" {
 		return false
 	}
@@ -590,26 +367,16 @@ func (r *TypeRefResolver) resolveTypePkg(aidlName string) string {
 		return ""
 	}
 
-	// Try fully qualified lookup.
-	if def, ok := r.Registry.Lookup(aidlName); ok {
-		return packageFromDef(aidlName, def.GetName())
+	name := r.resolveUserQualifiedName(aidlName)
+	if name == "" {
+		return ""
 	}
-
-	// Try current package + name.
-	if r.CurrentPkg != "" {
-		candidate := r.CurrentPkg + "." + aidlName
-		if def, ok := r.Registry.Lookup(candidate); ok {
-			return packageFromDef(candidate, def.GetName())
-		}
+	if pkg, _, ok := r.Registry.TypeBoundary(name); ok {
+		return pkg
 	}
-
-	// Try short name lookup.
-	if qualifiedName, _, ok := r.Registry.LookupQualifiedByShortName(aidlName); ok {
-		if def, ok := r.Registry.Lookup(qualifiedName); ok {
-			return packageFromDef(qualifiedName, def.GetName())
-		}
+	if def, ok := r.Registry.Lookup(name); ok {
+		return packageFromDef(name, def.GetName())
 	}
-
 	return ""
 }
 
@@ -617,6 +384,9 @@ func (r *TypeRefResolver) resolveTypePkg(aidlName string) string {
 // Go type name by looking up the definition in the registry to determine the
 // correct boundary between package and type name.
 func (r *TypeRefResolver) splitQualifiedName(qualifiedName string) (string, string) {
+	if pkg, name, ok := r.Registry.TypeBoundary(qualifiedName); ok {
+		return pkg, aidlDottedNameToGo(name)
+	}
 	if def, ok := r.Registry.Lookup(qualifiedName); ok {
 		defName := def.GetName()
 		pkg := packageFromDef(qualifiedName, defName)
