@@ -15,39 +15,39 @@ const (
 
 // Java Parcel.writeValue type tags.
 const (
-	valNull             int32 = -1
-	valString           int32 = 0
-	valInteger          int32 = 1
-	valMap              int32 = 2
-	valBundle           int32 = 3
-	valParcelable       int32 = 4
-	valShort            int32 = 5
-	valLong             int32 = 6
-	valFloat            int32 = 7
-	valDouble           int32 = 8
-	valBoolean          int32 = 9
-	valCharSequence     int32 = 10
-	valList             int32 = 11
-	valSparseArray      int32 = 12
-	valByteArray        int32 = 13
-	valStringArray      int32 = 14
-	valIBinder          int32 = 15
-	valParcelableArray  int32 = 16
-	valObjectArray      int32 = 17
-	valIntArray         int32 = 18
-	valLongArray        int32 = 19
-	valByte             int32 = 20
-	valSerializable     int32 = 21
-	valBooleanArray     int32 = 23
-	valCharSequenceArr  int32 = 24
+	valNull              int32 = -1
+	valString            int32 = 0
+	valInteger           int32 = 1
+	valMap               int32 = 2
+	valBundle            int32 = 3
+	valParcelable        int32 = 4
+	valShort             int32 = 5
+	valLong              int32 = 6
+	valFloat             int32 = 7
+	valDouble            int32 = 8
+	valBoolean           int32 = 9
+	valCharSequence      int32 = 10
+	valList              int32 = 11
+	valSparseArray       int32 = 12
+	valByteArray         int32 = 13
+	valStringArray       int32 = 14
+	valIBinder           int32 = 15
+	valParcelableArray   int32 = 16
+	valObjectArray       int32 = 17
+	valIntArray          int32 = 18
+	valLongArray         int32 = 19
+	valByte              int32 = 20
+	valSerializable      int32 = 21
+	valBooleanArray      int32 = 23
+	valCharSequenceArr   int32 = 24
 	valPersistableBundle int32 = 25
-	valSize             int32 = 26
-	valSizeF            int32 = 27
-	valDoubleArray      int32 = 28
-	valChar             int32 = 29
-	valShortArray       int32 = 30
-	valCharArray        int32 = 31
-	valFloatArray       int32 = 32
+	valSize              int32 = 26
+	valSizeF             int32 = 27
+	valDoubleArray       int32 = 28
+	valChar              int32 = 29
+	valShortArray        int32 = 30
+	valCharArray         int32 = 31
+	valFloatArray        int32 = 32
 )
 
 // isLengthPrefixed returns true if the given writeValue type tag uses a

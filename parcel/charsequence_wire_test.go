@@ -29,6 +29,7 @@ func TestCharSequenceWireProfiles(t *testing.T) {
 	// https://android.googlesource.com/platform/frameworks/base/+/android-10.0.0_r1/core/java/android/text/TextUtils.java
 	// https://android.googlesource.com/platform/frameworks/base/+/android-14.0.0_r35/core/java/android/text/TextUtils.java
 	for _, tc := range []struct {
+		api  int
 		text []byte
 	}{
 		{29, []byte{1, 0, 0, 0, 0xe9, 0, 0, 0}},
@@ -148,6 +149,7 @@ func TestCharSequenceSupportedSpans(t *testing.T) {
 			style = spanWords(style, 9)
 		}
 		for _, tc := range []struct {
+			id      int32
 			payload []byte
 		}{
 			{1, spanString16(nil, "ALIGN_NORMAL")}, {2, spanWords(nil, 1)},
