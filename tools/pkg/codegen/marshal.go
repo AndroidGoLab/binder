@@ -155,7 +155,7 @@ func MarshalForTypeWithRegistry(
 
 	// Parcelable types use MarshalParcel/UnmarshalParcel.
 	return MarshalInfo{
-		WriteExpr: "%s.MarshalParcel(_data)",
+		WriteExpr: "%s.MarshalParcel(ctx, _data)",
 		ReadExpr:  "%s.UnmarshalParcel(_reply)",
 	}
 }
@@ -174,7 +174,7 @@ func marshalForDefinition(def parser.Definition) MarshalInfo {
 		}
 	default:
 		return MarshalInfo{
-			WriteExpr: "%s.MarshalParcel(_data)",
+			WriteExpr: "%s.MarshalParcel(ctx, _data)",
 			ReadExpr:  "%s.UnmarshalParcel(_reply)",
 		}
 	}

@@ -465,11 +465,11 @@ func writeStubOutParam(
 	}
 
 	if info.IsInterface {
-		f.P("\t\tbinder.WriteBinderToParcel(ctx, _reply, %s.AsBinder(), s.Transport)", varName)
+		f.P("\t\tif _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(%s), s.Transport); _err != nil { return nil, _err }", varName)
 		return
 	}
 	if info.IsIBinder {
-		f.P("\t\tbinder.WriteBinderToParcel(ctx, _reply, %s, s.Transport)", varName)
+		f.P("\t\tif _err := binder.WriteBinderToParcel(ctx, _reply, %s, s.Transport); _err != nil { return nil, _err }", varName)
 		return
 	}
 
@@ -510,9 +510,9 @@ func writeStubWriteOutArray(
 			f.P("\t\t\t\t\treturn nil, _err")
 			f.P("\t\t\t\t}")
 		case elemInfo.IsInterface:
-			f.P("\t\t\t\tbinder.WriteBinderToParcel(ctx, _reply, _item.AsBinder(), s.Transport)")
+			f.P("\t\t\t\tif _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_item), s.Transport); _err != nil { return nil, _err }")
 		case elemInfo.IsIBinder:
-			f.P("\t\t\t\tbinder.WriteBinderToParcel(ctx, _reply, _item, s.Transport)")
+			f.P("\t\t\t\tif _err := binder.WriteBinderToParcel(ctx, _reply, _item, s.Transport); _err != nil { return nil, _err }")
 		default:
 			f.P("\t\t\t\t%s", writeExpr)
 		}
@@ -657,11 +657,11 @@ func writeStubReadParam(
 		proxyConstructor := interfaceProxyConstructor(typeRef, param.Type)
 		f.P("\t\tvar %s %s", varName, goType)
 		f.P("\t\t{")
-		f.P("\t\t\t_%sHandle, _err := _data.ReadStrongBinder()", param.ParamName)
+		f.P("\t\t\t_%sBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})", param.ParamName)
 		f.P("\t\t\tif _err != nil {")
 		f.P("\t\t\t\treturn nil, _err")
 		f.P("\t\t\t}")
-		f.P("\t\t\t%s = %s(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _%sHandle))", varName, proxyConstructor, param.ParamName)
+		f.P("\t\t\tif _%sBinder != nil { %s = %s(_%sBinder) }", param.ParamName, varName, proxyConstructor, param.ParamName)
 		f.P("\t\t}")
 		// _err was declared inside a block scope, so it does not affect
 		// the outer scope.
@@ -674,11 +674,11 @@ func writeStubReadParam(
 		goType := resolveTypeRef(typeRef, param.Type)
 		f.P("\t\tvar %s %s", varName, goType)
 		f.P("\t\t{")
-		f.P("\t\t\t_%sHandle, _err := _data.ReadStrongBinder()", param.ParamName)
+		f.P("\t\t\t_%sBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})", param.ParamName)
 		f.P("\t\t\tif _err != nil {")
 		f.P("\t\t\t\treturn nil, _err")
 		f.P("\t\t\t}")
-		f.P("\t\t\t%s = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _%sHandle)", varName, param.ParamName)
+		f.P("\t\t\t%s = _%sBinder", varName, param.ParamName)
 		f.P("\t\t}")
 		// _err was declared inside a block scope, so it does not affect
 		// the outer scope.
@@ -780,17 +780,17 @@ func writeStubReadArrayParam(
 			f.P("\t\t\t\t\t}")
 		case elemInfo.IsInterface:
 			proxyConstructor := interfaceProxyConstructor(typeRef, elemType)
-			f.P("\t\t\t\t\t_handle, _err := %s", elemReadExpr)
+			f.P("\t\t\t\t\t_binder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})")
 			f.P("\t\t\t\t\tif _err != nil {")
 			f.P("\t\t\t\t\t\treturn nil, _err")
 			f.P("\t\t\t\t\t}")
-			f.P("\t\t\t\t\t%s[_i] = %s(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _handle))", varName, proxyConstructor)
+			f.P("\t\t\t\t\tif _binder != nil { %s[_i] = %s(_binder) }", varName, proxyConstructor)
 		case elemInfo.IsIBinder:
-			f.P("\t\t\t\t\t_handle, _err := %s", elemReadExpr)
+			f.P("\t\t\t\t\t_binder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})")
 			f.P("\t\t\t\t\tif _err != nil {")
 			f.P("\t\t\t\t\t\treturn nil, _err")
 			f.P("\t\t\t\t\t}")
-			f.P("\t\t\t\t\t%s[_i] = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _handle)", varName)
+			f.P("\t\t\t\t\t%s[_i] = _binder", varName)
 		case elemInfo.NeedsCast:
 			elemGoType := resolveTypeRef(typeRef, elemType)
 			f.P("\t\t\t\t\t_raw, _err := %s", elemReadExpr)
@@ -942,9 +942,9 @@ func writeStubWriteReturn(
 				f.P("\t\t\t\t\treturn nil, _err")
 				f.P("\t\t\t\t}")
 			case elemInfo.IsInterface:
-				f.P("\t\t\t\tbinder.WriteBinderToParcel(ctx, _reply, _item.AsBinder(), s.Transport)")
+				f.P("\t\t\t\tif _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_item), s.Transport); _err != nil { return nil, _err }")
 			case elemInfo.IsIBinder:
-				f.P("\t\t\t\tbinder.WriteBinderToParcel(ctx, _reply, _item, s.Transport)")
+				f.P("\t\t\t\tif _err := binder.WriteBinderToParcel(ctx, _reply, _item, s.Transport); _err != nil { return nil, _err }")
 			default:
 				f.P("\t\t\t\t%s", writeExpr)
 			}
@@ -1018,11 +1018,11 @@ func writeStubWriteReturn(
 	}
 
 	if info.IsInterface {
-		f.P("\t\tbinder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)")
+		f.P("\t\tif _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil { return nil, _err }")
 		return
 	}
 	if info.IsIBinder {
-		f.P("\t\tbinder.WriteBinderToParcel(ctx, _reply, _result, s.Transport)")
+		f.P("\t\tif _err := binder.WriteBinderToParcel(ctx, _reply, _result, s.Transport); _err != nil { return nil, _err }")
 		return
 	}
 
@@ -1452,11 +1452,15 @@ func writeParamToParcelIndented(
 	}
 
 	if info.IsInterface {
-		f.P("%sbinder.WriteBinderToParcel(ctx, _data, %s.AsBinder(), p.Remote.Transport())", indent, varName)
+		f.P("%sif _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(%s), p.Remote.Transport()); _err != nil {", indent, varName)
+		if hasReturn { f.P("%s\treturn _result, _err", indent) } else { f.P("%s\treturn _err", indent) }
+		f.P("%s}", indent)
 		return
 	}
 	if info.IsIBinder {
-		f.P("%sbinder.WriteBinderToParcel(ctx, _data, %s, p.Remote.Transport())", indent, varName)
+		f.P("%sif _err := binder.WriteBinderToParcel(ctx, _data, %s, p.Remote.Transport()); _err != nil {", indent, varName)
+		if hasReturn { f.P("%s\treturn _result, _err", indent) } else { f.P("%s\treturn _err", indent) }
+		f.P("%s}", indent)
 		return
 	}
 
@@ -1516,9 +1520,13 @@ func writeArrayToParcelWithIndent(
 			}
 			f.P("%s\t\t}", indent)
 		case elemInfo.IsInterface:
-			f.P("%s\t\tbinder.WriteBinderToParcel(ctx, _data, _item.AsBinder(), p.Remote.Transport())", indent)
+			f.P("%s\t\tif _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(_item), p.Remote.Transport()); _err != nil {", indent)
+			if hasReturn { f.P("%s\t\t\treturn _result, _err", indent) } else { f.P("%s\t\t\treturn _err", indent) }
+			f.P("%s\t\t}", indent)
 		case elemInfo.IsIBinder:
-			f.P("%s\t\tbinder.WriteBinderToParcel(ctx, _data, _item, p.Remote.Transport())", indent)
+			f.P("%s\t\tif _err := binder.WriteBinderToParcel(ctx, _data, _item, p.Remote.Transport()); _err != nil {", indent)
+			if hasReturn { f.P("%s\t\t\treturn _result, _err", indent) } else { f.P("%s\t\t\treturn _err", indent) }
+			f.P("%s\t\t}", indent)
 		default:
 			f.P("%s\t\t%s", indent, writeExpr)
 		}
@@ -1593,11 +1601,15 @@ func writeParamToParcel(
 	// both remote proxies (BINDER_TYPE_HANDLE) and local stubs
 	// (BINDER_TYPE_BINDER) transparently.
 	if info.IsInterface {
-		f.P("\tbinder.WriteBinderToParcel(ctx, _data, %s.AsBinder(), p.Remote.Transport())", varName)
+		f.P("\tif _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(%s), p.Remote.Transport()); _err != nil {", varName)
+		if hasReturn { f.P("\t\treturn _result, _err") } else { f.P("\t\treturn _err") }
+		f.P("\t}")
 		return
 	}
 	if info.IsIBinder {
-		f.P("\tbinder.WriteBinderToParcel(ctx, _data, %s, p.Remote.Transport())", varName)
+		f.P("\tif _err := binder.WriteBinderToParcel(ctx, _data, %s, p.Remote.Transport()); _err != nil {", varName)
+		if hasReturn { f.P("\t\treturn _result, _err") } else { f.P("\t\treturn _err") }
+		f.P("\t}")
 		return
 	}
 
@@ -1666,11 +1678,15 @@ func writeArrayToParcel(
 		case elemInfo.IsInterface:
 			// Interface elements must use WriteBinderToParcel to handle
 			// both remote proxies and local stubs transparently.
-			f.P("\t\t\tbinder.WriteBinderToParcel(ctx, _data, _item.AsBinder(), p.Remote.Transport())")
+			f.P("\t\t\tif _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(_item), p.Remote.Transport()); _err != nil {")
+			if hasReturn { f.P("\t\t\t\treturn _result, _err") } else { f.P("\t\t\t\treturn _err") }
+			f.P("\t\t\t}")
 		case elemInfo.IsIBinder:
 			// IBinder elements must use WriteBinderToParcel to handle
 			// both remote proxies and local stubs transparently.
-			f.P("\t\t\tbinder.WriteBinderToParcel(ctx, _data, _item, p.Remote.Transport())")
+			f.P("\t\t\tif _err := binder.WriteBinderToParcel(ctx, _data, _item, p.Remote.Transport()); _err != nil {")
+			if hasReturn { f.P("\t\t\t\treturn _result, _err") } else { f.P("\t\t\t\treturn _err") }
+			f.P("\t\t\t}")
 		default:
 			f.P("\t\t\t%s", writeExpr)
 		}
@@ -1773,20 +1789,20 @@ func readReturnValue(
 
 	if info.IsInterface {
 		proxyConstructor := interfaceProxyConstructor(typeRef, retType)
-		f.P("\t_handle, _err := %s", readExpr)
+		f.P("\t_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())")
 		f.P("\tif _err != nil {")
 		f.P("\t\treturn _result, _err")
 		f.P("\t}")
-		f.P("\t_result = %s(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))", proxyConstructor)
+		f.P("\tif _binder != nil { _result = %s(_binder) }", proxyConstructor)
 		return
 	}
 
 	if info.IsIBinder {
-		f.P("\t_handle, _err := %s", readExpr)
+		f.P("\t_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())")
 		f.P("\tif _err != nil {")
 		f.P("\t\treturn _result, _err")
 		f.P("\t}")
-		f.P("\t_result = binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle)")
+		f.P("\t_result = _binder")
 		return
 	}
 
@@ -1876,17 +1892,17 @@ func readArrayFromReply(
 		f.P("\t\t\t}")
 	case elemInfo.IsInterface:
 		proxyConstructor := interfaceProxyConstructor(typeRef, elemType)
-		f.P("\t\t\t_handle, _err := %s", elemReadExpr)
+		f.P("\t\t\t_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())")
 		f.P("\t\t\tif _err != nil {")
 		f.P("\t\t\t\treturn _result, _err")
 		f.P("\t\t\t}")
-		f.P("\t\t\t_result[_i] = %s(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))", proxyConstructor)
+		f.P("\t\t\tif _binder != nil { _result[_i] = %s(_binder) }", proxyConstructor)
 	case elemInfo.IsIBinder:
-		f.P("\t\t\t_handle, _err := %s", elemReadExpr)
+		f.P("\t\t\t_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())")
 		f.P("\t\t\tif _err != nil {")
 		f.P("\t\t\t\treturn _result, _err")
 		f.P("\t\t\t}")
-		f.P("\t\t\t_result[_i] = binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle)")
+		f.P("\t\t\t_result[_i] = _binder")
 	case elemInfo.NeedsCast:
 		elemGoType := resolveTypeRef(typeRef, elemType)
 		f.P("\t\t\t_raw, _err := %s", elemReadExpr)
@@ -2066,17 +2082,17 @@ func readOutParamArray(
 			f.P("\t\t\t}")
 		case elemInfo.IsInterface:
 			proxyConstructor := interfaceProxyConstructor(typeRef, elemType)
-			f.P("\t\t\t_handle, _err := %s", elemReadExpr)
+			f.P("\t\t\t_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())")
 			f.P("\t\t\tif _err != nil {")
 			f.P("\t\t\t%s", innerErrReturn)
 			f.P("\t\t\t}")
-			f.P("\t\t\t%s[_i] = %s(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))", varName, proxyConstructor)
+			f.P("\t\t\tif _binder != nil { %s[_i] = %s(_binder) }", varName, proxyConstructor)
 		case elemInfo.IsIBinder:
-			f.P("\t\t\t_handle, _err := %s", elemReadExpr)
+			f.P("\t\t\t_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())")
 			f.P("\t\t\tif _err != nil {")
 			f.P("\t\t\t%s", innerErrReturn)
 			f.P("\t\t\t}")
-			f.P("\t\t\t%s[_i] = binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle)", varName)
+			f.P("\t\t\t%s[_i] = _binder", varName)
 		case elemInfo.NeedsCast:
 			elemGoType := resolveTypeRef(typeRef, elemType)
 			f.P("\t\t\t_raw, _err := %s", elemReadExpr)
@@ -2189,10 +2205,10 @@ func writeMapElemExpr(
 	case info.IsInterface:
 		// Interface elements must use WriteBinderToParcel to handle
 		// both remote proxies and local stubs transparently.
-		f.P("%sbinder.WriteBinderToParcel(ctx, %s, %s.AsBinder(), %s)", indent, parcelVar, elemVar, transportExpr)
+		f.P("%sif _err := binder.WriteBinderToParcel(ctx, %s, binder.InterfaceBinder(%s), %s); _err != nil { %s }", indent, parcelVar, elemVar, transportExpr, errReturn)
 	case info.IsIBinder:
 		// IBinder elements must use WriteBinderToParcel.
-		f.P("%sbinder.WriteBinderToParcel(ctx, %s, %s, %s)", indent, parcelVar, elemVar, transportExpr)
+		f.P("%sif _err := binder.WriteBinderToParcel(ctx, %s, %s, %s); _err != nil { %s }", indent, parcelVar, elemVar, transportExpr, errReturn)
 	default:
 		f.P("%s%s", indent, writeExpr)
 	}
@@ -2287,6 +2303,10 @@ func writeMapWriteArrayElem(
 			f.P("%s\tif _err := %s; _err != nil {", indent, fmt.Sprintf(writeExpr, "_arrItem"))
 			f.P("%s\t\t%s", indent, errReturn)
 			f.P("%s\t}", indent)
+		case elemInfo.IsInterface:
+			f.P("%s\tif _err := binder.WriteBinderToParcel(ctx, %s, binder.InterfaceBinder(_arrItem), nil); _err != nil { %s }", indent, parcelVar, errReturn)
+		case elemInfo.IsIBinder:
+			f.P("%s\tif _err := binder.WriteBinderToParcel(ctx, %s, _arrItem, nil); _err != nil { %s }", indent, parcelVar, errReturn)
 		default:
 			writeExpr := strings.ReplaceAll(elemInfo.WriteExpr, "_data", parcelVar)
 			f.P("%s\t%s", indent, fmt.Sprintf(writeExpr, "_arrItem"))
@@ -2330,6 +2350,15 @@ func writeMapReadArrayElem(
 			f.P("%s\t\t\tif _err = %s[_ai].UnmarshalParcel(%s); _err != nil {", indent, varName, parcelVar)
 			f.P("%s\t\t\t\t%s", indent, errReturn)
 			f.P("%s\t\t\t}", indent)
+		case elemInfo.IsInterface:
+			constructor := interfaceProxyConstructor(typeRef, elemType)
+			f.P("%s\t\t\t_binder, _err := binder.ReadBinderFromParcel(%s, nil, binder.CallerIdentity{})", indent, parcelVar)
+			f.P("%s\t\t\tif _err != nil { %s }", indent, errReturn)
+			f.P("%s\t\t\tif _binder != nil { %s[_ai] = %s(_binder) }", indent, varName, constructor)
+		case elemInfo.IsIBinder:
+			f.P("%s\t\t\t_binder, _err := binder.ReadBinderFromParcel(%s, nil, binder.CallerIdentity{})", indent, parcelVar)
+			f.P("%s\t\t\tif _err != nil { %s }", indent, errReturn)
+			f.P("%s\t\t\t%s[_ai] = _binder", indent, varName)
 		case elemInfo.NeedsCast:
 			elemGoType := resolveTypeRef(typeRef, elemType)
 			f.P("%s\t\t\t_raw, _err := %s", indent, elemReadExpr)
@@ -2380,6 +2409,16 @@ func writeMapReadElem(
 		f.P("%sif _err = %s.UnmarshalParcel(%s); _err != nil {", indent, varName, parcelVar)
 		f.P("%s\t%s", indent, errReturn)
 		f.P("%s}", indent)
+	case info.IsInterface:
+		goType := resolveTypeRef(typeRef, ts)
+		constructor := interfaceProxyConstructor(typeRef, ts)
+		f.P("%svar %s %s", indent, varName, goType)
+		f.P("%s_%sBinder, _err := binder.ReadBinderFromParcel(%s, nil, binder.CallerIdentity{})", indent, rawPrefix, parcelVar)
+		f.P("%sif _err != nil { %s }", indent, errReturn)
+		f.P("%sif _%sBinder != nil { %s = %s(_%sBinder) }", indent, rawPrefix, varName, constructor, rawPrefix)
+	case info.IsIBinder:
+		f.P("%s%s, _err := binder.ReadBinderFromParcel(%s, nil, binder.CallerIdentity{})", indent, varName, parcelVar)
+		f.P("%sif _err != nil { %s }", indent, errReturn)
 	case info.NeedsCast:
 		goType := resolveTypeRef(typeRef, ts)
 		rawVar := fmt.Sprintf("_raw%s", strings.ToUpper(rawPrefix[:1])+rawPrefix[1:])

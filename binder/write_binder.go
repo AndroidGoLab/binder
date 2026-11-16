@@ -2,36 +2,76 @@ package binder
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/binder/parcel"
 )
-
-// WriteBinderToParcel writes an IBinder to a parcel, choosing the correct
-// wire format based on whether the binder is a local stub or a remote proxy.
+// BinderInterface exposes the Binder backing a generated interface.
 //
-// For remote proxies (ProxyBinder), it writes BINDER_TYPE_HANDLE with the handle.
-// For local stubs (StubBinder), it auto-registers the stub with the transport
-// (if not already registered) and writes BINDER_TYPE_BINDER with the cookie.
+// Example: serialize an optional callback interface.
+type BinderInterface interface {
+	// AsBinder returns the underlying Binder.
+	//
+	// Example: pass a callback to another process.
+	AsBinder() IBinder
+}
+
+
+// InterfaceBinder returns a Binder from a nullable generated interface.
+//
+// Example: write a nil callback without invoking a method on it.
+func InterfaceBinder(value BinderInterface) IBinder {
+	if value == nil {
+		return nil
+	}
+	return value.AsBinder()
+}
+
+// WriteBinderToParcel serializes a Binder using the destination parcel profile.
+//
+// Example: pass a local callback while retaining its registration lease.
 func WriteBinderToParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 	b IBinder,
 	transport Transport,
-) {
-	if b == nil {
-		p.WriteNullStrongBinder()
-		return
+) error {
+	if p.BinderSerializationContext() == nil && transport != nil {
+		p.SetBinderSerializationContext(NewBinderSerializationContext(transport))
 	}
+	ref := parcel.BinderReference{}
+	if b != nil {
+		if stub, ok := b.(*StubBinder); ok {
+			ref.Kind = parcel.BinderReferenceLocal
+			ref.LocalOwner = stub
+		} else {
+			ref.Kind = parcel.BinderReferenceRemote
+			ref.Handle = b.Handle()
+		}
+	}
+	return p.WriteBinderReference(ctx, ref)
+}
 
-	stub, isStub := b.(*StubBinder)
-	if !isStub {
-		p.WriteStrongBinder(b.Handle())
-		return
+// ReadBinderFromParcel decodes a nullable Binder without truncating identities.
+//
+// Example: decode a remote callback, rejecting unresolved local identities.
+func ReadBinderFromParcel(
+	p *parcel.Parcel,
+	transport VersionAwareTransport,
+	identity CallerIdentity,
+) (IBinder, error) {
+	ref, err := p.ReadBinderReference()
+	if err != nil {
+		return nil, err
 	}
-
-	cookie := stub.Cookie()
-	if cookie == 0 {
-		cookie = stub.RegisterWithTransport(ctx, transport)
+	switch ref.Kind {
+	case parcel.BinderReferenceNull:
+		return nil, nil
+	case parcel.BinderReferenceRemote:
+		return NewProxyBinder(transport, identity, ref.Handle), nil
+	case parcel.BinderReferenceLocal:
+		return nil, fmt.Errorf("binder: no local identity resolver for pointer %#x cookie %#x", ref.Pointer, ref.Cookie)
+	default:
+		return nil, fmt.Errorf("binder: unexpected reference kind %d", ref.Kind)
 	}
-	p.WriteLocalBinder(stub.BinderPtr(), cookie)
 }

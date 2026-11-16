@@ -1,13 +1,14 @@
 package parcel
 
 import (
+	"context"
 	"encoding/binary"
 	"fmt"
 )
 
 // Parcelable is the interface for types that can be serialized to/from a Parcel.
 type Parcelable interface {
-	MarshalParcel(p *Parcel) error
+	MarshalParcel(ctx context.Context, p *Parcel) error
 	UnmarshalParcel(p *Parcel) error
 }
 

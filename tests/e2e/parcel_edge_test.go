@@ -315,7 +315,7 @@ func TestParcelEdge_EmptyArray(t *testing.T) {
 
 	t.Run("EmptyTypedList", func(t *testing.T) {
 		p := parcel.New()
-		err := parcel.WriteTypedList(p, []*edgeTestParcelable{})
+		err := parcel.WriteTypedList(context.Background(), p, []*edgeTestParcelable{})
 		require.NoError(t, err)
 
 		p.SetPosition(0)
@@ -387,7 +387,7 @@ func TestParcelEdge_LargeArray(t *testing.T) {
 		}
 
 		p := parcel.New()
-		err := parcel.WriteTypedList(p, items)
+		err := parcel.WriteTypedList(context.Background(), p, items)
 		require.NoError(t, err)
 
 		p.SetPosition(0)
@@ -448,7 +448,7 @@ func TestParcelEdge_NestedParcelable(t *testing.T) {
 		}
 
 		p := parcel.New()
-		err := outer.MarshalParcel(p)
+		err := outer.MarshalParcel(context.Background(), p)
 		require.NoError(t, err)
 
 		p.SetPosition(0)
@@ -475,7 +475,7 @@ func TestParcelEdge_NestedParcelable(t *testing.T) {
 		}
 
 		p := parcel.New()
-		err := outer.MarshalParcel(p)
+		err := outer.MarshalParcel(context.Background(), p)
 		require.NoError(t, err)
 
 		p.SetPosition(0)
@@ -500,7 +500,7 @@ func TestParcelEdge_NestedParcelable(t *testing.T) {
 		}
 
 		p := parcel.New()
-		err := node.MarshalParcel(p)
+		err := node.MarshalParcel(context.Background(), p)
 		require.NoError(t, err)
 
 		p.SetPosition(0)
@@ -857,7 +857,7 @@ type edgeTestParcelable struct {
 	Name  string
 }
 
-func (p *edgeTestParcelable) MarshalParcel(out *parcel.Parcel) error {
+func (p *edgeTestParcelable) MarshalParcel(_ context.Context, out *parcel.Parcel) error {
 	out.WriteInt32(p.Value)
 	out.WriteString16(p.Name)
 	return nil
@@ -886,13 +886,13 @@ type nestedParcelable struct {
 	Child *nestedParcelable
 }
 
-func (n *nestedParcelable) MarshalParcel(p *parcel.Parcel) error {
+func (n *nestedParcelable) MarshalParcel(ctx context.Context, p *parcel.Parcel) error {
 	headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(n.Tag)
 	p.WriteInt32(n.Value)
 	if n.Child != nil {
 		p.WriteInt32(1) // hasChild
-		if err := n.Child.MarshalParcel(p); err != nil {
+		if err := n.Child.MarshalParcel(ctx, p); err != nil {
 			return err
 		}
 	} else {

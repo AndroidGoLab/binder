@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -22,18 +23,17 @@ type LayerCaptureArgs struct {
 var _ parcel.Parcelable = (*LayerCaptureArgs)(nil)
 
 func (s *LayerCaptureArgs) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	// Flat layout matching LayerCaptureArgs::writeToParcel in C++.
 	// CaptureArgs fields are inlined (C++ inheritance), not wrapped.
-	if err := s.CaptureArgs.MarshalParcel(p); err != nil {
+	if err := s.CaptureArgs.MarshalParcel(ctx, p); err != nil {
 		return err
 	}
 
-	if s.LayerHandle == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.LayerHandle.Handle())
+	if err := binder.WriteBinderToParcel(ctx, p, s.LayerHandle, nil); err != nil {
+		return err
 	}
 	p.WriteBool(s.ChildrenOnly)
 	return nil
@@ -47,13 +47,11 @@ func (s *LayerCaptureArgs) UnmarshalParcel(
 		return err
 	}
 
-	handle, err := p.ReadStrongBinder()
+	handle, err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if err != nil {
 		return err
 	}
-	if handle != 0 {
-		s.LayerHandle = binder.NewProxyBinder(nil, binder.CallerIdentity{}, handle)
-	}
+	s.LayerHandle = handle
 
 	s.ChildrenOnly, err = p.ReadBool()
 	if err != nil {

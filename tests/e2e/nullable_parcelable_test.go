@@ -39,7 +39,7 @@ func TestNullableParcelable_RoundTrip(t *testing.T) {
 		}
 
 		p := parcel.New()
-		require.NoError(t, original.MarshalParcel(p))
+		require.NoError(t, original.MarshalParcel(context.Background(), p))
 
 		p.SetPosition(0)
 		var decoded genGui.StaticDisplayInfo
@@ -71,7 +71,7 @@ func TestNullableParcelable_RoundTrip(t *testing.T) {
 		}
 
 		p := parcel.New()
-		require.NoError(t, original.MarshalParcel(p))
+		require.NoError(t, original.MarshalParcel(context.Background(), p))
 
 		p.SetPosition(0)
 		var decoded genGui.StaticDisplayInfo
@@ -104,7 +104,7 @@ func TestNullableParcelable_WireFormat(t *testing.T) {
 		}
 
 		p := parcel.New()
-		require.NoError(t, info.MarshalParcel(p))
+		require.NoError(t, info.MarshalParcel(context.Background(), p))
 
 		// Read the parcel manually to verify wire format.
 		p.SetPosition(0)
@@ -136,7 +136,7 @@ func TestNullableParcelable_WireFormat(t *testing.T) {
 		}
 
 		p := parcel.New()
-		require.NoError(t, info.MarshalParcel(p))
+		require.NoError(t, info.MarshalParcel(context.Background(), p))
 
 		p.SetPosition(0)
 		_, err := p.ReadInt32() // size header

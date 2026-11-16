@@ -95,6 +95,18 @@ fmt.Printf("Screen on: %v\n", interactive)
 
 <!-- END GENERATED QUICK_START -->
 
+## Parcelable API migration
+
+Parcelable writers now take the operation context: call
+`MarshalParcel(ctx, p)` and implement `MarshalParcel(context.Context, *parcel.Parcel) error`.
+`UnmarshalParcel(p)` is unchanged. Pass the same operation context to
+`parcel.WriteTypedList(ctx, p, items)` and `Parcel.WriteBinderReference(ctx, ref)`.
+Implementations of `parcel.BinderSerializationContext` must also accept the
+context in `AcquireLocalBinder(ctx, owner)`. `binder.WriteBinderToParcel`
+now returns an error that callers must handle. These are intentional source
+API breaks; no legacy overloads are provided. The context is used for local
+Binder registration, while the parcel's destination profile controls encoding.
+
 ## Related Projects
 
 <details>

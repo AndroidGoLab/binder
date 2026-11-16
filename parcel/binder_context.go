@@ -1,6 +1,9 @@
 package parcel
 
-import "sync"
+import (
+	"context"
+	"sync"
+)
 
 // RegisteredLocalBinder identifies a local Binder registered with a transport.
 type RegisteredLocalBinder interface {
@@ -19,7 +22,7 @@ type BinderLease interface{ Release() }
 
 // BinderSerializationContext acquires a local Binder for a target transport.
 type BinderSerializationContext interface {
-	AcquireLocalBinder(owner RegisteredLocalBinder) (LocalBinderIdentity, BinderLease, error)
+	AcquireLocalBinder(ctx context.Context, owner RegisteredLocalBinder) (LocalBinderIdentity, BinderLease, error)
 }
 
 type sharedBinderLease struct {

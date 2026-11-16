@@ -120,13 +120,13 @@ func TestStubReleaseWaitsForSerializationLeaseAndCanRetry(t *testing.T) {
 	tr := &releaseTransport{}
 	stub := NewStubBinder(&testReceiver{})
 	stub.RegisterWithTransport(context.Background(), tr)
-	lease, err := stub.acquireSerializationLease(tr)
+	lease, err := stub.registerOrAcquireSerializationLease(context.Background(), tr)
 	require.NoError(t, err)
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
 	require.ErrorIs(t, stub.Release(ctx), context.Canceled)
 	require.Zero(t, tr.releases)
-	_, err = stub.acquireSerializationLease(tr)
+	_, err = stub.registerOrAcquireSerializationLease(context.Background(), tr)
 	require.Error(t, err)
 	lease.Release()
 	lease.Release()
@@ -141,10 +141,10 @@ func TestStubSerializationLeaseRejectsWrongTransport(t *testing.T) {
 	tr := &releaseTransport{}
 	stub := NewStubBinder(&testReceiver{})
 	stub.RegisterWithTransport(context.Background(), tr)
-	_, err := stub.acquireSerializationLease(&releaseTransport{})
+	_, err := stub.registerOrAcquireSerializationLease(context.Background(), &releaseTransport{})
 	require.Error(t, err)
 	require.NoError(t, stub.Release(context.Background()))
-	_, err = stub.acquireSerializationLease(tr)
+	_, err = stub.registerOrAcquireSerializationLease(context.Background(), tr)
 	require.Error(t, err)
 }
 
@@ -161,9 +161,9 @@ func TestBinderSerializationContextPinsRegisteredStub(t *testing.T) {
 	wrong := parcel.New()
 	wrong.SetTargetAPILevel(34)
 	wrong.SetBinderSerializationContext(NewBinderSerializationContext(&releaseTransport{}))
-	require.Error(t, wrong.WriteBinderReference(parcel.BinderReference{Kind: parcel.BinderReferenceLocal, LocalOwner: stub}))
+	require.Error(t, wrong.WriteBinderReference(context.Background(), parcel.BinderReference{Kind: parcel.BinderReferenceLocal, LocalOwner: stub}))
 	require.Empty(t, wrong.Data())
-	require.NoError(t, p.WriteBinderReference(parcel.BinderReference{Kind: parcel.BinderReferenceLocal, LocalOwner: stub}))
+	require.NoError(t, p.WriteBinderReference(context.Background(), parcel.BinderReference{Kind: parcel.BinderReferenceLocal, LocalOwner: stub}))
 	require.NotEmpty(t, p.Objects())
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
@@ -176,7 +176,36 @@ func TestBinderSerializationContextPinsRegisteredStub(t *testing.T) {
 	require.Equal(t, 1, tr.releases)
 	p.SetTargetAPILevel(34)
 	p.SetBinderSerializationContext(NewBinderSerializationContext(tr))
-	require.Error(t, p.WriteBinderReference(parcel.BinderReference{Kind: parcel.BinderReferenceLocal, LocalOwner: stub}))
+	require.Error(t, p.WriteBinderReference(context.Background(), parcel.BinderReference{Kind: parcel.BinderReferenceLocal, LocalOwner: stub}))
+}
+
+// TestBinderSerializationRegistersUnregisteredStub checks registration ownership.
+//
+// Example: write a fresh callback and retain its lease until parcel recycle.
+func TestBinderSerializationRegistersUnregisteredStub(t *testing.T) {
+	t.Parallel()
+	tr := &releaseTransport{}
+	stub := NewStubBinder(&testReceiver{})
+	canceled, cancelBeforeWrite := context.WithCancel(context.Background())
+	cancelBeforeWrite()
+	canceledParcel := parcel.New()
+	canceledParcel.SetTargetAPILevel(29)
+	canceledParcel.SetBinderSerializationContext(NewBinderSerializationContext(tr))
+	require.ErrorIs(t, canceledParcel.WriteBinderReference(canceled, parcel.BinderReference{Kind: parcel.BinderReferenceLocal, LocalOwner: stub}), context.Canceled)
+	require.Zero(t, tr.registrations)
+	require.Empty(t, canceledParcel.Data())
+	p := parcel.New()
+	p.SetTargetAPILevel(29)
+	p.SetBinderSerializationContext(NewBinderSerializationContext(tr))
+	require.NoError(t, p.WriteBinderReference(context.Background(), parcel.BinderReference{Kind: parcel.BinderReferenceLocal, LocalOwner: stub}))
+	require.Equal(t, 1, tr.registrations)
+	require.EqualValues(t, 42, stub.Cookie())
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	require.ErrorIs(t, stub.Release(ctx), context.Canceled)
+	require.NoError(t, p.Recycle())
+	require.NoError(t, stub.Release(context.Background()))
+	require.Equal(t, 1, tr.releases)
 }
 
 // wrappedLeaseTransport provides a transport for lease tests.
@@ -209,12 +238,12 @@ func TestStubSerializationLeaseTransportNamespace(t *testing.T) {
 	tr := &releaseTransport{}
 	stub := NewStubBinder(&testReceiver{})
 	stub.RegisterWithTransport(context.Background(), tr)
-	lease, err := stub.acquireSerializationLease(&wrappedLeaseTransport{Transport: tr})
+	lease, err := stub.registerOrAcquireSerializationLease(context.Background(), &wrappedLeaseTransport{Transport: tr})
 	require.NoError(t, err)
 	lease.Release()
-	_, err = stub.acquireSerializationLease(nonComparableLeaseTransport{Transport: tr})
+	_, err = stub.registerOrAcquireSerializationLease(context.Background(), nonComparableLeaseTransport{Transport: tr})
 	require.Error(t, err)
-	_, err = stub.acquireSerializationLease(nestedLeaseTransport{Transport: nonComparableLeaseTransport{Transport: tr}})
+	_, err = stub.registerOrAcquireSerializationLease(context.Background(), nestedLeaseTransport{Transport: nonComparableLeaseTransport{Transport: tr}})
 	require.Error(t, err)
 	require.NoError(t, stub.Release(context.Background()))
 }
@@ -226,7 +255,7 @@ func TestStubReleaseWaitsForConcurrentLease(t *testing.T) {
 	tr := &releaseTransport{}
 	stub := NewStubBinder(&testReceiver{})
 	stub.RegisterWithTransport(context.Background(), tr)
-	lease, err := stub.acquireSerializationLease(tr)
+	lease, err := stub.registerOrAcquireSerializationLease(context.Background(), tr)
 	require.NoError(t, err)
 	done := make(chan error, 1)
 	// Release concurrently so the test can hold the lease while it waits.
@@ -242,7 +271,7 @@ func TestStubReleaseWaitsForConcurrentLease(t *testing.T) {
 		}
 		runtime.Gosched()
 	}
-	_, err = stub.acquireSerializationLease(tr)
+	_, err = stub.registerOrAcquireSerializationLease(context.Background(), tr)
 	require.Error(t, err)
 	select {
 	case err := <-done:

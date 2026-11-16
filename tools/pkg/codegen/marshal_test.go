@@ -106,7 +106,7 @@ func TestMarshalForType_Utf8String(t *testing.T) {
 func TestMarshalForType_Parcelable(t *testing.T) {
 	ts := &parser.TypeSpecifier{Name: "MyParcelable"}
 	info := MarshalForType(ts)
-	assert.Equal(t, "%s.MarshalParcel(_data)", info.WriteExpr)
+	assert.Equal(t, "%s.MarshalParcel(ctx, _data)", info.WriteExpr)
 	assert.Equal(t, "%s.UnmarshalParcel(_reply)", info.ReadExpr)
 	assert.False(t, info.NeedsCast)
 }

@@ -2,6 +2,7 @@ package media
 
 import (
 	"context"
+	"encoding/binary"
 	"encoding/hex"
 	"testing"
 
@@ -106,6 +107,20 @@ func (b *routeCaptureTransport) Transact(
 	return parcel.FromBytes([]byte{0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 255, 255, 255, 255, 8, 0, 0, 0}), nil
 }
 
+// RegisterReceiver assigns a local callback cookie in the fixture transport.
+//
+// Example: serialize an initially unregistered local Binder.
+func (*routeCaptureTransport) RegisterReceiver(context.Context, binder.TransactionReceiver) uintptr {
+	return 42
+}
+
+// UnregisterReceiver releases a fixture callback registration.
+//
+// Example: clean up after the generated transaction completes.
+func (*routeCaptureTransport) UnregisterReceiver(context.Context, uintptr) error {
+	return nil
+}
+
 // TestGeneratedRouteObjectOffsets checks the version-aware consumer path.
 //
 // Example: the API 29 token is four bytes shorter than the API 34 token.
@@ -137,5 +152,79 @@ func TestGeneratedRouteObjectOffsets(t *testing.T) {
 		require.EqualValues(t, 8, result.MainType)
 		require.Equal(t, []uint64{tc.offset}, capture.objects)
 		require.Equal(t, []byte{0x85, 0x2a, 0x68, 0x73}, capture.request[tc.offset:tc.offset+4])
+	}
+}
+
+// TestGeneratedBluetoothScoWire checks versioned Binder and following arguments.
+//
+// Example: Android 10 must read SDK 29 immediately after its Binder object.
+func TestGeneratedBluetoothScoWire(t *testing.T) {
+	// Source-derived 64-bit Java Binder requests, not a capture:
+	// https://android.googlesource.com/platform/frameworks/base/+/android-10.0.0_r1/media/java/android/media/IAudioService.aidl
+	// https://android.googlesource.com/platform/frameworks/native/+/android-10.0.0_r1/libs/binder/Parcel.cpp
+	// https://android.googlesource.com/platform/frameworks/native/+/android-14.0.0_r35/libs/binder/Parcel.cpp
+	descriptor, err := hex.DecodeString("1b00000061006e00640072006f00690064002e006d0065006400690061002e00490041007500640069006f0053006500720076006900630065000000")
+	require.NoError(t, err)
+	oldRevisions, oldTables := versionaware.Revisions, versionaware.Tables
+	versionaware.Revisions = versionaware.APIRevisions{29: {"29.sco"}, 34: {"34.sco"}}
+	versionaware.Tables = versionaware.MultiVersionTable{
+		"29.sco": {{Descriptor: DescriptorIAudioService, Methods: []versionaware.MethodEntry{{Method: MethodIAudioServiceStartBluetoothSco, Code: 1}}}},
+		"34.sco": {{Descriptor: DescriptorIAudioService, Methods: []versionaware.MethodEntry{{Method: MethodIAudioServiceStartBluetoothSco, Code: 1}}}},
+	}
+	t.Cleanup(func() { versionaware.Revisions, versionaware.Tables = oldRevisions, oldTables })
+	for _, api := range []int{29, 34} {
+		for _, kind := range []string{"null", "remote", "local"} {
+			capture := &routeCaptureTransport{}
+			transport, err := versionaware.NewTransport(context.Background(), capture, api, versionaware.OptionCachePath(""))
+			require.NoError(t, err)
+			transport.MergeTable(versionaware.VersionTable{DescriptorIAudioService: {MethodIAudioServiceStartBluetoothSco: 1}})
+			proxy := NewAudioServiceProxy(binder.NewProxyBinder(transport, binder.CallerIdentity{}, 1))
+			var callback binder.IBinder
+			var local *binder.StubBinder
+			switch kind {
+			case "remote":
+				callback = testutil.NewMockBinder()
+			case "local":
+				local = binder.NewStubBinder(nil)
+				callback = local
+			}
+			require.NoError(t, proxy.StartBluetoothSco(context.Background(), callback, 29))
+			expected := []byte{0, 0, 0, 0x80, 0xff, 0xff, 0xff, 0xff}
+			if api != 29 {
+				expected = append(expected, 0x54, 0x53, 0x59, 0x53)
+			}
+			expected = append(expected, descriptor...)
+			offset := uint64(len(expected))
+			object := []byte{0x85, 0x2a, 0x62, 0x73, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+			if api == 29 {
+				object[4], object[5] = 0x13, 1
+			}
+			switch kind {
+			case "remote":
+				object[2], object[4], object[8] = 0x68, 0x13, 42
+			case "local":
+				object[4], object[5] = 0x13, 1
+				binary.LittleEndian.PutUint64(object[8:16], uint64(local.BinderPtr()))
+				binary.LittleEndian.PutUint64(object[16:24], 42)
+			}
+			expected = append(expected, object...)
+			if api != 29 {
+				if kind != "null" {
+					expected = append(expected, 12, 0, 0, 0)
+				} else {
+					expected = append(expected, 0, 0, 0, 0)
+				}
+			}
+			expected = append(expected, 29, 0, 0, 0)
+			require.Equal(t, expected, capture.request, "API %d kind %s", api, kind)
+			if kind != "null" {
+				require.Equal(t, []uint64{offset}, capture.objects)
+			} else {
+				require.Empty(t, capture.objects)
+			}
+			if local != nil {
+				require.NoError(t, local.Release(context.Background()))
+			}
+		}
 	}
 }

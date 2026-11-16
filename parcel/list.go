@@ -1,6 +1,7 @@
 package parcel
 
 import (
+	"context"
 	"fmt"
 	"math"
 )
@@ -182,10 +183,7 @@ func (p *Parcel) SkipWriteValue(typeTag int32) error {
 			p.SetPosition(p.Position() + int(length)*4)
 		}
 	case valCharSequence:
-		// CharSequence: written via TextUtils.writeToParcel.
-		// int32 kind, then kind-specific data. For simplicity,
-		// treat as a string16 (covers the common String case).
-		_, err := p.ReadString16()
+		err := SkipCharSequence(p)
 		if err != nil {
 			return fmt.Errorf("parcel: SkipWriteValue: reading charsequence: %w", err)
 		}
@@ -232,6 +230,7 @@ func (p *Parcel) SkipWriteList() error {
 // WriteTypedList writes a list of Parcelable items.
 // Writes int32 count (or -1 for nil slice), then marshals each item.
 func WriteTypedList[T Parcelable](
+	ctx context.Context,
 	p *Parcel,
 	items []T,
 ) error {
@@ -249,7 +248,7 @@ func WriteTypedList[T Parcelable](
 		// Non-null indicator (1) before each element, matching AOSP's
 		// writeTypedList which writes 1 for present elements.
 		p.WriteInt32(1)
-		if err := item.MarshalParcel(p); err != nil {
+		if err := item.MarshalParcel(ctx, p); err != nil {
 			return fmt.Errorf("parcel: marshaling list item %d: %w", i, err)
 		}
 	}

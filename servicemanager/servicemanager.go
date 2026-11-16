@@ -360,10 +360,15 @@ func (sm *ServiceManager) AddService(
 	}
 
 	data := parcel.New()
+	capabilities := binder.ProtocolCapabilitiesFromBinder(sm.remote)
+	data.SetTargetAPILevel(capabilities.APILevel)
+	data.SetDisplayInfoWireProfile(capabilities.DisplayInfoWireProfile)
 	defer data.Recycle()
 	data.WriteInterfaceToken(serviceManagerDescriptor)
 	data.WriteString16(string(name))
-	binder.WriteBinderToParcel(ctx, data, stub, transport)
+	if err := binder.WriteBinderToParcel(ctx, data, stub, transport); err != nil {
+		return fmt.Errorf("servicemanager: AddService(%q): write Binder: %w", name, err)
+	}
 
 	var allowIsolatedInt int32
 	if allowIsolated {

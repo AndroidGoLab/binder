@@ -358,7 +358,7 @@ func TestAudioRecord_CreateRecordViaFlinger(t *testing.T) {
 	data := parcel.New()
 	data.WriteInterfaceToken(audioFlingerServiceDescriptor)
 	data.WriteInt32(1) // non-null parcelable indicator
-	err = req.MarshalParcel(data)
+	err = req.MarshalParcel(ctx, data)
 	requireOrSkip(t, err)
 
 	reply, err := af.Transact(ctx, code, 0, data)

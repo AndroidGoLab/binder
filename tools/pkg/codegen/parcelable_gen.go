@@ -37,6 +37,7 @@ func GenerateParcelable(
 
 	f := NewGoFile(pkg)
 	typeRef := opts.newTypeRefResolver(f)
+	f.AddImport("context", "")
 	f.AddImport("github.com/AndroidGoLab/binder/parcel", "")
 
 	// Add binder import if any field is an interface or IBinder type.
@@ -264,6 +265,7 @@ func writeMarshalParcel(
 	recFields *recursiveFieldSet,
 ) {
 	f.P("func (s *%s) MarshalParcel(", structName)
+	f.P("\tctx context.Context,")
 	f.P("\tp *parcel.Parcel,")
 	f.P(") error {")
 	f.P("\t_headerPos := parcel.WriteParcelableHeader(p)")
@@ -294,23 +296,12 @@ func writeMarshalParcel(
 		goType := resolveTypeRef(typeRef, field.Type)
 		fieldIsRecursivePtr := recFields.needsPointer(structName, goType)
 
-		// IBinder/interface fields need a nil guard: write a null binder
-		// object when nil, otherwise use WriteStrongBinder with the handle.
-		// MarshalParcel does not have ctx/transport, so WriteBinderToParcel
-		// cannot be used here; local StubBinders must be pre-registered.
+		// Binder fields use the parcel's destination profile and lease context.
 		switch {
 		case info.IsIBinder:
-			f.P("\tif %s == nil {", fieldAccess)
-			f.P("\t\tp.WriteNullStrongBinder()")
-			f.P("\t} else {")
-			f.P("\t\tp.WriteStrongBinder(%s.Handle())", fieldAccess)
-			f.P("\t}")
+			f.P("\tif _err := binder.WriteBinderToParcel(ctx, p, %s, nil); _err != nil { return _err }", fieldAccess)
 		case info.IsInterface:
-			f.P("\tif %s == nil {", fieldAccess)
-			f.P("\t\tp.WriteNullStrongBinder()")
-			f.P("\t} else {")
-			f.P("\t\tp.WriteStrongBinder(%s.AsBinder().Handle())", fieldAccess)
-			f.P("\t}")
+			f.P("\tif _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(%s), nil); _err != nil { return _err }", fieldAccess)
 		case strings.Contains(info.WriteExpr, ".MarshalParcel"):
 			if isNullableParcelableField(field, opts, typeRef) || fieldIsRecursivePtr {
 				// Pointer field (either @nullable or recursive-type pointer):
@@ -320,7 +311,7 @@ func writeMarshalParcel(
 				f.P("\t\tp.WriteInt32(0)")
 				f.P("\t} else {")
 				f.P("\t\tp.WriteInt32(1)")
-				writeExpr := fmt.Sprintf("%s.MarshalParcel(p)", fieldAccess)
+				writeExpr := fmt.Sprintf("%s.MarshalParcel(ctx, p)", fieldAccess)
 				f.P("\t\tif _err := %s; _err != nil {", writeExpr)
 				f.P("\t\t\treturn _err")
 				f.P("\t\t}")
@@ -329,7 +320,7 @@ func writeMarshalParcel(
 				// NDK AIDL wire format: int32(1) non-null indicator before
 				// every non-nullable parcelable/union field.
 				f.P("\tp.WriteInt32(1) // non-null indicator")
-				writeExpr := fmt.Sprintf("%s.MarshalParcel(p)", fieldAccess)
+				writeExpr := fmt.Sprintf("%s.MarshalParcel(ctx, p)", fieldAccess)
 				f.P("\tif _err := %s; _err != nil {", writeExpr)
 				f.P("\t\treturn _err")
 				f.P("\t}")
@@ -392,13 +383,17 @@ func writeArrayFieldToParcel(
 		writeExpr := fmt.Sprintf(elemInfo.WriteExpr, "_item")
 		writeExpr = strings.ReplaceAll(writeExpr, "_data", parcelVar)
 		if strings.Contains(elemInfo.WriteExpr, ".MarshalParcel") {
-			writeExpr = fmt.Sprintf("_item.MarshalParcel(%s)", parcelVar)
+			writeExpr = fmt.Sprintf("_item.MarshalParcel(ctx, %s)", parcelVar)
 			// NDK AIDL wire format: int32(1) non-null indicator before each
 			// parcelable element, matching writeTypedObject semantics.
 			f.P("\t\t\t%s.WriteInt32(1)", parcelVar)
 			f.P("\t\t\tif _err := %s; _err != nil {", writeExpr)
 			f.P("\t\t\t\treturn _err")
 			f.P("\t\t\t}")
+		} else if elemInfo.IsIBinder {
+			f.P("\t\t\tif _err := binder.WriteBinderToParcel(ctx, %s, _item, nil); _err != nil { return _err }", parcelVar)
+		} else if elemInfo.IsInterface {
+			f.P("\t\t\tif _err := binder.WriteBinderToParcel(ctx, %s, binder.InterfaceBinder(_item), nil); _err != nil { return _err }", parcelVar)
 		} else {
 			f.P("\t\t\t%s", writeExpr)
 		}
@@ -501,21 +496,15 @@ func writeUnmarshalParcel(
 		case info.IsInterface:
 			proxyConstructor := interfaceProxyConstructor(typeRef, field.Type)
 			f.P("")
-			f.P("\t_%sHandle, _err := %s", field.FieldName, readExpr)
-			f.P("\tif _err != nil {")
-			f.P("\t\treturn _err")
-			f.P("\t}")
-			f.P("\ts.%s = %s(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _%sHandle))", goFieldName, proxyConstructor, field.FieldName)
+			f.P("\t_%sBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})", field.FieldName)
+			f.P("\tif _err != nil { return _err }")
+			f.P("\ts.%s = nil", goFieldName)
+			f.P("\tif _%sBinder != nil { s.%s = %s(_%sBinder) }", field.FieldName, goFieldName, proxyConstructor, field.FieldName)
 		case info.IsIBinder:
 			f.P("")
-			f.P("\t_%sHandle, _err := %s", field.FieldName, readExpr)
-			f.P("\tif _err != nil {")
-			f.P("\t\treturn _err")
-			f.P("\t}")
-			// Null binder handles are represented as 0; leave field nil.
-			f.P("\tif _%sHandle != 0 {", field.FieldName)
-			f.P("\t\ts.%s = binder.NewProxyBinder(nil, binder.CallerIdentity{}, _%sHandle)", goFieldName, field.FieldName)
-			f.P("\t}")
+			f.P("\t_%sBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})", field.FieldName)
+			f.P("\tif _err != nil { return _err }")
+			f.P("\ts.%s = _%sBinder", goFieldName, field.FieldName)
 		case info.NeedsCast:
 			goType := resolveTypeRef(typeRef, field.Type)
 			f.P("")
@@ -616,17 +605,17 @@ func readArrayFieldFromParcel(
 		f.P("\t\t\t}")
 	case elemInfo.IsInterface:
 		proxyConstructor := interfaceProxyConstructor(typeRef, elemType)
-		f.P("\t\t\t_handle, _err := %s", elemReadExpr)
+		f.P("\t\t\t_binder, _err := binder.ReadBinderFromParcel(%s, nil, binder.CallerIdentity{})", parcelVar)
 		f.P("\t\t\tif _err != nil {")
 		f.P("\t\t\t\treturn _err")
 		f.P("\t\t\t}")
-		f.P("\t\t\t%s[_i] = %s(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _handle))", fieldAccess, proxyConstructor)
+		f.P("\t\t\tif _binder != nil { %s[_i] = %s(_binder) }", fieldAccess, proxyConstructor)
 	case elemInfo.IsIBinder:
-		f.P("\t\t\t_handle, _err := %s", elemReadExpr)
+		f.P("\t\t\t_binder, _err := binder.ReadBinderFromParcel(%s, nil, binder.CallerIdentity{})", parcelVar)
 		f.P("\t\t\tif _err != nil {")
 		f.P("\t\t\t\treturn _err")
 		f.P("\t\t\t}")
-		f.P("\t\t\t%s[_i] = binder.NewProxyBinder(nil, binder.CallerIdentity{}, _handle)", fieldAccess)
+		f.P("\t\t\t%s[_i] = _binder", fieldAccess)
 	case elemInfo.NeedsCast:
 		elemGoType := resolveTypeRef(typeRef, elemType)
 		f.P("\t\t\t_raw, _err := %s", elemReadExpr)
@@ -960,6 +949,7 @@ func writeJavaWireMarshalParcel(
 	typeRef *TypeRefResolver,
 ) {
 	f.P("func (s *%s) MarshalParcel(", structName)
+	f.P("\tctx context.Context,")
 	f.P("\tp *parcel.Parcel,")
 	f.P(") error {")
 
@@ -976,14 +966,14 @@ func writeJavaWireMarshalParcel(
 				// with int32 null flag.
 				f.P("\tif s.%s != nil {", goName)
 				f.P("\t\tp.WriteInt32(1)")
-				f.P("\t\tif _err := s.%s.MarshalParcel(p); _err != nil {", goName)
+				f.P("\t\tif _err := s.%s.MarshalParcel(ctx, p); _err != nil {", goName)
 				f.P("\t\t\treturn _err")
 				f.P("\t\t}")
 				f.P("\t} else {")
 				f.P("\t\tp.WriteInt32(0)")
 				f.P("\t}")
 			} else {
-				f.P("\tif _err := s.%s.MarshalParcel(p); _err != nil {", goName)
+				f.P("\tif _err := s.%s.MarshalParcel(ctx, p); _err != nil {", goName)
 				f.P("\t\treturn _err")
 				f.P("\t}")
 			}
@@ -1002,7 +992,7 @@ func writeJavaWireMarshalParcel(
 			goName := AIDLToGoName(wf.Name)
 			f.P("\tif s.%s != nil {", goName)
 			f.P("\t\tp.WriteInt32(1)")
-			f.P("\t\tif _err := s.%s.MarshalParcel(p); _err != nil {", goName)
+			f.P("\t\tif _err := s.%s.MarshalParcel(ctx, p); _err != nil {", goName)
 			f.P("\t\t\treturn _err")
 			f.P("\t\t}")
 			f.P("\t} else {")
@@ -1071,7 +1061,7 @@ func writeJavaWireMarshalParcel(
 			case "typed_object":
 				f.P("\tp.WriteInt32(0) // null %s", wf.Name)
 			case "binder":
-				f.P("\tp.WriteNullStrongBinder() // null %s", wf.Name)
+				f.P("\tif _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil { return _err }")
 			default:
 				f.P("\tp.WriteInt32(-1) // null %s", wf.Name)
 			}
@@ -1444,7 +1434,7 @@ fieldLoop:
 				// Java writeStrongBinder: flat_binder_object in the
 				// parcel. Use ReadNullableStrongBinder to skip it
 				// (handles both null and non-null binder objects).
-				f.P("\tif _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {")
+				f.P("\tif _, _binderErr := p.ReadBinderReference(); _binderErr != nil {")
 				f.P("\t\treturn _binderErr")
 				f.P("\t}")
 			case "typed_array":

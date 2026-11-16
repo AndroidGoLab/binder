@@ -1,6 +1,7 @@
 package parcel
 
 import (
+	"context"
 	"encoding/binary"
 	"fmt"
 )
@@ -54,11 +55,10 @@ func (r BinderReference) validate(api int) error {
 }
 
 // WriteBinderReference writes a strong Binder using the parcel's target API.
-func (p *Parcel) WriteBinderReference(r BinderReference) error {
+// API 29 uses the legacy format; all other and unknown APIs retain the
+// historical modern encoding, not a guarantee of compatibility.
+func (p *Parcel) WriteBinderReference(ctx context.Context, r BinderReference) error {
 	api := p.TargetAPILevel()
-	if api != 29 && api != 34 {
-		return fmt.Errorf("parcel: unsupported Binder API level %d", api)
-	}
 	if err := r.validate(api); err != nil {
 		return err
 	}
@@ -67,7 +67,7 @@ func (p *Parcel) WriteBinderReference(r BinderReference) error {
 		if context == nil {
 			return fmt.Errorf("parcel: local Binder requires serialization context")
 		}
-		identity, lease, err := context.AcquireLocalBinder(r.LocalOwner)
+		identity, lease, err := context.AcquireLocalBinder(ctx, r.LocalOwner)
 		if err != nil {
 			if lease != nil {
 				lease.Release()
@@ -114,9 +114,6 @@ func (p *Parcel) WriteBinderReference(r BinderReference) error {
 func (p *Parcel) ReadBinderReference() (BinderReference, error) {
 	var r BinderReference
 	api := p.TargetAPILevel()
-	if api != 29 && api != 34 {
-		return r, fmt.Errorf("parcel: unsupported Binder API level %d", api)
-	}
 	offset := p.Position()
 	b, err := p.read(flatBinderObjectSize)
 	if err != nil {
@@ -125,7 +122,7 @@ func (p *Parcel) ReadBinderReference() (BinderReference, error) {
 	kind := binderObjectType(binary.LittleEndian.Uint32(b))
 	value := binary.LittleEndian.Uint64(b[8:])
 	cookie := binary.LittleEndian.Uint64(b[16:])
-	if api == 34 {
+	if api != 29 {
 		level, e := p.ReadInt32()
 		if e != nil {
 			return r, fmt.Errorf("parcel: reading binder stability: %w", e)
@@ -165,7 +162,7 @@ func (p *Parcel) ReadBinderReference() (BinderReference, error) {
 	if !found {
 		return BinderReference{}, fmt.Errorf("parcel: Binder object at offset %d missing from objects", offset)
 	}
-	if api == 34 && r.Stability != 3 && r.Stability != 12 && r.Stability != 63 {
+	if api != 29 && r.Stability != 3 && r.Stability != 12 && r.Stability != 63 {
 		return BinderReference{}, fmt.Errorf("parcel: invalid Binder stability %d", r.Stability)
 	}
 	return r, nil

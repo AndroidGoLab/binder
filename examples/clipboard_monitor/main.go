@@ -157,7 +157,7 @@ func setPrimaryClipText(
 
 	if sig == nil || binder.SignatureMatches(compiledDescs, sig) {
 		data.WriteInt32(1) // non-null ClipData
-		if err := clipData.MarshalParcel(data); err != nil {
+		if err := clipData.MarshalParcel(ctx, data); err != nil {
 			return fmt.Errorf("marshaling ClipData: %w", err)
 		}
 		data.WriteString16(identity.PackageName)
@@ -170,7 +170,7 @@ func setPrimaryClipText(
 			switch pi {
 			case 0:
 				data.WriteInt32(1) // non-null ClipData
-				if err := clipData.MarshalParcel(data); err != nil {
+				if err := clipData.MarshalParcel(ctx, data); err != nil {
 					return fmt.Errorf("marshaling ClipData: %w", err)
 				}
 			case 1:

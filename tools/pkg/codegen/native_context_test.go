@@ -20,6 +20,10 @@ func TestMethodNativeContextReachability(t *testing.T) {
 	registry.Register("example.EmptyJava", &parser.ParcelableDecl{ParcName: "EmptyJava", Fields: []*parser.FieldDecl{{Type: &parser.TypeSpecifier{Name: "FutureNative"}}}, JavaWireFormat: []parser.JavaWireField{}})
 	registry.Register("example.JavaDelegate", &parser.ParcelableDecl{ParcName: "JavaDelegate", JavaWireFormat: []parser.JavaWireField{{WriteMethod: "delegate", GoType: "example.FutureNative"}}})
 	registry.Register("example.ISeparate", &parser.InterfaceDecl{IntfName: "ISeparate", Methods: []*parser.MethodDecl{{ReturnType: &parser.TypeSpecifier{Name: "FutureNative"}}}})
+	registry.Register("example.IPlain", &parser.InterfaceDecl{IntfName: "IPlain"})
+	registry.Register("example.RepeatedText", &parser.ParcelableDecl{ParcName: "RepeatedText", JavaWireFormat: []parser.JavaWireField{{WriteMethod: "repeated", Elements: []parser.JavaWireField{{WriteMethod: "char_sequence"}}}}})
+	registry.Register("vendor.IBinder", &parser.ParcelableDecl{ParcName: "IBinder"})
+	registry.Register("vendor.CharSequence", &parser.ParcelableDecl{ParcName: "CharSequence"})
 	registry.Register("example.PlainCycleA", &parser.ParcelableDecl{ParcName: "PlainCycleA", Fields: []*parser.FieldDecl{{Type: &parser.TypeSpecifier{Name: "PlainCycleB"}}}})
 	registry.Register("example.PlainCycleB", &parser.ParcelableDecl{ParcName: "PlainCycleB", Fields: []*parser.FieldDecl{{Type: &parser.TypeSpecifier{Name: "PlainCycleA"}}}})
 	registry.Register("other.Inner", &parser.ParcelableDecl{ParcName: "Inner"})
@@ -48,6 +52,10 @@ func TestMethodNativeContextReachability(t *testing.T) {
 		{"empty java wire", &parser.TypeSpecifier{Name: "EmptyJava"}, true},
 		{"direct java delegate", &parser.TypeSpecifier{Name: "JavaDelegate"}, true},
 		{"java wire override", &parser.TypeSpecifier{Name: "JavaOverride"}, false},
+		{"plain interface", &parser.TypeSpecifier{Name: "IPlain"}, true},
+		{"repeated text", &parser.TypeSpecifier{Name: "RepeatedText"}, true},
+		{"vendor binder", &parser.TypeSpecifier{Name: "vendor.IBinder"}, false},
+		{"vendor text", &parser.TypeSpecifier{Name: "vendor.CharSequence"}, false},
 		{"interface", &parser.TypeSpecifier{Name: "ISeparate"}, true},
 	}
 	for _, tc := range cases {
@@ -61,6 +69,19 @@ func TestMethodNativeContextReachability(t *testing.T) {
 	param := &parser.MethodDecl{Params: []*parser.ParamDecl{{Type: &parser.TypeSpecifier{Name: "FutureNative"}, Direction: parser.DirectionOut}}}
 	if !methodNeedsNativeContext(param, opts) {
 		t.Fatal("out parameters must propagate native context")
+	}
+}
+
+// TestBuiltinContextWithoutRegistry checks target-sensitive builtins in isolation.
+//
+// Example: an out-only Binder parameter still needs the destination profile.
+func TestBuiltinContextWithoutRegistry(t *testing.T) {
+	t.Parallel()
+	for _, name := range []string{"IBinder", "CharSequence"} {
+		method := &parser.MethodDecl{Params: []*parser.ParamDecl{{Type: &parser.TypeSpecifier{Name: name}, Direction: parser.DirectionOut}}}
+		if !methodNeedsNativeContext(method, GenOptions{}) {
+			t.Fatalf("%s out parameter must require context", name)
+		}
 	}
 }
 

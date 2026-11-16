@@ -2,159 +2,209 @@ package parcel
 
 import "fmt"
 
-// WritePlainCharSequence writes a plain (non-Spanned) CharSequence in the wire
-// format used by TextUtils.writeToParcel. The format is:
+// WritePlainCharSequence writes a nullable, unstyled Android CharSequence.
 //
-//	int32 kind=1  (plain String)
-//	string8 text  (or null string8 if text is nil)
+// Example: serialize a Bluetooth route name for the destination API.
+func WritePlainCharSequence(p *Parcel, text *string) {
+	p.WriteInt32(1)
+	if p.TargetAPILevel() == 29 {
+		p.WriteNullableString16(text)
+		return
+	}
+	p.WriteNullableString(text)
+}
+
+// ReadPlainCharSequence reads the text and validates and skips its spans.
 //
-// Use nil to write a null CharSequence.
-func WritePlainCharSequence(
-	p *Parcel,
-	text *string,
-) {
-	p.WriteInt32(1) // kind = plain String
-	if text != nil {
-		p.WriteString(*text)
+// Example: decode a route name and leave the next field aligned.
+func ReadPlainCharSequence(p *Parcel) (*string, error) {
+	kind, err := p.ReadInt32()
+	if err != nil {
+		return nil, err
+	}
+	if kind != 0 && kind != 1 {
+		return nil, fmt.Errorf("parcel: invalid CharSequence kind %d", kind)
+	}
+	var text *string
+	if p.TargetAPILevel() == 29 {
+		text, err = p.ReadNullableString16()
 	} else {
-		p.WriteNullString()
+		text, err = p.ReadNullableString()
 	}
-}
-
-// ReadPlainCharSequence reads a CharSequence written by TextUtils.writeToParcel
-// and returns the text content. Spanned text is read as plain text (spans are
-// skipped). Returns nil for null CharSequences.
-func ReadPlainCharSequence(
-	p *Parcel,
-) (*string, error) {
-	kind, err := p.ReadInt32()
-	if err != nil {
-		return nil, err
+	if err != nil || text == nil || kind == 1 {
+		return text, err
 	}
-
-	text, err := p.ReadNullableString()
-	if err != nil {
-		return nil, err
-	}
-
-	// For Spanned text (kind != 1), skip the span data.
-	if kind != 1 {
-		for {
-			spanType, err := p.ReadInt32()
-			if err != nil {
-				return nil, err
-			}
-			if spanType == 0 {
-				break
-			}
-			if err := skipParcelableSpan(p, spanType); err != nil {
-				return nil, fmt.Errorf("span type %d: %w", spanType, err)
-			}
-		}
-	}
-
-	return text, nil
-}
-
-// SkipCharSequence reads and discards a CharSequence written by
-// TextUtils.writeToParcel. The wire format is:
-//
-//	int32 kind  (1 = plain String, 2+ = Spanned)
-//	string16 text
-//	if kind != 1: repeated {int32 spanType, span data, int32[3] where} until spanType==0
-func SkipCharSequence(p *Parcel) error {
-	kind, err := p.ReadInt32()
-	if err != nil {
-		return err
-	}
-	if _, err := p.ReadString16(); err != nil {
-		return err
-	}
-	if kind == 1 {
-		return nil
-	}
-	// Spanned text: loop reading spans until sentinel 0.
 	for {
 		spanType, err := p.ReadInt32()
 		if err != nil {
-			return err
+			return nil, fmt.Errorf("parcel: reading span type: %w", err)
 		}
 		if spanType == 0 {
-			break
+			return text, nil
 		}
 		if err := skipParcelableSpan(p, spanType); err != nil {
-			return fmt.Errorf("span type %d: %w", spanType, err)
+			return nil, fmt.Errorf("parcel: span type %d: %w", spanType, err)
 		}
 	}
-	return nil
 }
 
-func skipParcelableSpan(p *Parcel, spanType int32) error {
-	switch spanType {
-	case 1: // ALIGNMENT_SPAN
-		if _, err := p.ReadString16(); err != nil {
+// SkipCharSequence consumes the same wire format as ReadPlainCharSequence.
+//
+// Example: skip an unknown list value without losing the following field.
+func SkipCharSequence(p *Parcel) error {
+	_, err := ReadPlainCharSequence(p)
+	return err
+}
+
+// skipSpanWords consumes checked 32-bit span fields.
+//
+// Example: consume the start, end and flags of a span.
+func skipSpanWords(p *Parcel, count int) error {
+	_, err := p.Read(count * 4)
+	return err
+}
+
+// skipSpanString consumes a nullable String16 span field.
+//
+// Example: consume a typeface family name.
+func skipSpanString(p *Parcel) error {
+	_, err := p.ReadNullableString16()
+	return err
+}
+
+// skipSpanLocale consumes the profile-specific LocaleList body.
+//
+// Example: consume a locale span's language tags.
+func skipSpanLocale(p *Parcel) error {
+	if p.TargetAPILevel() == 29 {
+		_, err := p.ReadNullableString16()
+		return err
+	}
+	_, err := p.ReadNullableString()
+	return err
+}
+
+// skipSpanIntArray consumes a checked Android int array, including null.
+//
+// Example: consume one ColorStateList state specification.
+func skipSpanIntArray(p *Parcel) error {
+	count, err := p.ReadInt32()
+	if err != nil {
+		return err
+	}
+	if count == -1 {
+		return nil
+	}
+	if count < 0 || count > maxListCount || int64(count)*4 > int64(p.Len()-p.Position()) {
+		return fmt.Errorf("parcel: invalid span array length %d", count)
+	}
+	return skipSpanWords(p, int(count))
+}
+
+// skipSpanColorStateList consumes the variable arrays in a ColorStateList.
+//
+// Example: consume a text appearance's state-dependent color.
+func skipSpanColorStateList(p *Parcel) error {
+	count, err := p.ReadInt32()
+	if err != nil {
+		return err
+	}
+	if count < 0 || count > maxListCount || int64(count)*4 > int64(p.Len()-p.Position()) {
+		return fmt.Errorf("parcel: invalid color state count %d", count)
+	}
+	for range count {
+		if err := skipSpanIntArray(p); err != nil {
 			return err
 		}
-	case 2, 3, 4, 7, 9, 12: // single int/float spans
-		p.SetPosition(p.Position() + 4)
-	case 5, 6, 14, 15, 21: // no-data spans
-		// nothing
-	case 8: // BULLET_SPAN — gapWidth + wantColor + color
-		p.SetPosition(p.Position() + 12)
-	case 10: // LEADING_MARGIN_SPAN — first + rest
-		p.SetPosition(p.Position() + 8)
-	case 11, 13: // URL_SPAN / TYPEFACE_SPAN — string
-		if _, err := p.ReadString16(); err != nil {
-			return err
-		}
-	case 16: // ABSOLUTE_SIZE_SPAN — size + dip
-		p.SetPosition(p.Position() + 8)
-	case 17: // TEXT_APPEARANCE_SPAN
-		if _, err := p.ReadString16(); err != nil {
-			return err
-		}
-		p.SetPosition(p.Position() + 20)
-		if _, err := p.ReadString16(); err != nil {
-			return err
-		}
-		locFlag, err := p.ReadInt32()
+	}
+	return skipSpanIntArray(p)
+}
+
+// skipTextAppearanceSpan consumes the full Android TextAppearance payload.
+//
+// Example: skip nested color lists and a nullable LocaleList.
+func skipTextAppearanceSpan(p *Parcel) error {
+	if err := skipSpanString(p); err != nil {
+		return err
+	}
+	if err := skipSpanWords(p, 2); err != nil {
+		return err
+	}
+	for range 2 {
+		present, err := p.ReadInt32()
 		if err != nil {
 			return err
 		}
-		if locFlag != 0 {
-			if _, err := p.ReadString16(); err != nil {
+		if present != 0 {
+			if err := skipSpanColorStateList(p); err != nil {
 				return err
 			}
 		}
-		p.SetPosition(p.Position() + 16)
-		if _, err := p.ReadInt32(); err != nil {
-			return err
-		}
-		if _, err := p.ReadInt32(); err != nil {
-			return err
-		}
-		if _, err := p.ReadString16(); err != nil {
-			return err
-		}
-	case 18: // ANNOTATION — key + value
-		if _, err := p.ReadString16(); err != nil {
-			return err
-		}
-		if _, err := p.ReadString16(); err != nil {
-			return err
-		}
-	case 22: // LOCALE_SPAN
-		if _, err := p.ReadString16(); err != nil {
-			return err
-		}
-	case 24: // LINE_HEIGHT_SPAN
-		p.SetPosition(p.Position() + 4)
-	case 25: // LINE_BREAK_CONFIG_SPAN
-		p.SetPosition(p.Position() + 8)
-	default:
-		return fmt.Errorf("unknown span type %d", spanType)
 	}
-	// where() triple: start, end, flags
-	p.SetPosition(p.Position() + 12)
-	return nil
+	if err := skipSpanWords(p, 3); err != nil {
+		return err
+	}
+	class, err := p.ReadNullableString16()
+	if err != nil {
+		return err
+	}
+	if class != nil {
+		if *class != "android.os.LocaleList" {
+			return fmt.Errorf("parcel: unexpected text appearance locale class %q", *class)
+		}
+		if err := skipSpanLocale(p); err != nil {
+			return err
+		}
+	}
+	if err := skipSpanWords(p, 8); err != nil {
+		return err
+	}
+	if err := skipSpanString(p); err != nil {
+		return err
+	}
+	return skipSpanString(p)
+}
+
+// skipParcelableSpan validates a source-supported span payload and location.
+//
+// Example: skip an Android TextUtils foreground color span.
+func skipParcelableSpan(p *Parcel, spanType int32) error {
+	var err error
+	switch spanType {
+	case 1, 11:
+		err = skipSpanString(p)
+	case 2, 3, 4, 12, 21, 28:
+		err = skipSpanWords(p, 1)
+	case 5, 6, 14, 15:
+	case 7:
+		count := 2
+		if p.TargetAPILevel() == 29 {
+			count = 1
+		}
+		err = skipSpanWords(p, count)
+	case 8:
+		err = skipSpanWords(p, 4)
+	case 9:
+		err = skipSpanWords(p, 3)
+	case 10, 16:
+		err = skipSpanWords(p, 2)
+	case 13:
+		if err = skipSpanString(p); err == nil {
+			err = skipSpanWords(p, 2)
+		}
+	case 17:
+		err = skipTextAppearanceSpan(p)
+	case 18:
+		if err = skipSpanString(p); err == nil {
+			err = skipSpanString(p)
+		}
+	case 23:
+		err = skipSpanLocale(p)
+	default:
+		return fmt.Errorf("unsupported span type %d", spanType)
+	}
+	if err != nil {
+		return err
+	}
+	return skipSpanWords(p, 3)
 }

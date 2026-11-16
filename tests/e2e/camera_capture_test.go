@@ -5,6 +5,7 @@ package e2e
 import (
 	"context"
 	"encoding/binary"
+	"errors"
 	"fmt"
 	"sync"
 	"testing"
@@ -580,10 +581,20 @@ func camConnectDevice(
 	svc binder.IBinder,
 	callback fwkDevice.ICameraDeviceCallback,
 	cameraID string,
-) (fwkDevice.ICameraDeviceUser, error) {
+) (_ fwkDevice.ICameraDeviceUser, _err error) {
 	data := parcel.New()
+	capabilities := binder.ProtocolCapabilitiesFromBinder(svc)
+	data.SetTargetAPILevel(capabilities.APILevel)
+	data.SetDisplayInfoWireProfile(capabilities.DisplayInfoWireProfile)
+	defer
+		// Release any callback registration lease on every return path.
+		//
+		// Example: propagate a cleanup error after a failed transaction.
+		func() { _err = errors.Join(_err, data.Recycle()) }()
 	data.WriteInterfaceToken(fwkService.DescriptorICameraService)
-	binder.WriteBinderToParcel(ctx, data, callback.AsBinder(), svc.Transport())
+	if err := binder.WriteBinderToParcel(ctx, data, callback.AsBinder(), svc.Transport()); err != nil {
+		return nil, err
+	}
 	data.WriteString16(cameraID)
 
 	code, err := svc.ResolveCode(ctx, fwkService.DescriptorICameraService, fwkService.MethodICameraServiceConnectDevice)
@@ -617,8 +628,16 @@ func camCreateStreamWithSurface(
 	igbpStub *binder.StubBinder,
 	width int32,
 	height int32,
-) (int32, error) {
+) (_ int32, _err error) {
 	data := parcel.New()
+	capabilities := binder.ProtocolCapabilitiesFromBinder(deviceUser.AsBinder())
+	data.SetTargetAPILevel(capabilities.APILevel)
+	data.SetDisplayInfoWireProfile(capabilities.DisplayInfoWireProfile)
+	defer
+		// Release the producer registration lease on every return path.
+		//
+		// Example: allow producer cleanup after stream creation.
+		func() { _err = errors.Join(_err, data.Recycle()) }()
 	data.WriteInterfaceToken(fwkDevice.DescriptorICameraDeviceUser)
 	data.WriteInt32(1) // non-null OutputConfiguration
 
@@ -640,8 +659,12 @@ func camCreateStreamWithSurface(
 	data.WriteString16("GoCameraTest")
 	data.WriteInt32(0)           // isSingleBuffered
 	data.WriteUint32(0x62717565) // USE_BUFFER_QUEUE
-	binder.WriteBinderToParcel(ctx, data, igbpStub, transport)
-	data.WriteNullStrongBinder() // surfaceControlHandle: null
+	if err := binder.WriteBinderToParcel(ctx, data, igbpStub, transport); err != nil {
+		return 0, err
+	}
+	if err := binder.WriteBinderToParcel(ctx, data, nil, transport); err != nil {
+		return 0, err
+	}
 
 	parcel.WriteParcelableFooter(data, headerPos)
 
@@ -725,7 +748,7 @@ func camSubmitRequestRaw(
 	data.WriteInterfaceToken(fwkDevice.DescriptorICameraDeviceUser)
 	data.WriteInt32(1) // requestList: array of 1
 	data.WriteInt32(1) // non-null indicator
-	if err := captureReq.MarshalParcel(data); err != nil {
+	if err := captureReq.MarshalParcel(ctx, data); err != nil {
 		return result, fmt.Errorf("marshal: %w", err)
 	}
 	data.WriteBool(isRepeating)

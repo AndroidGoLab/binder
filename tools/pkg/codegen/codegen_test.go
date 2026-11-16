@@ -854,7 +854,7 @@ func TestGenerateParcelable_WithParcelableArrayField(t *testing.T) {
 	// NDK wire format: each parcelable element in an array must be
 	// preceded by an int32(1) non-null indicator.
 	assert.Contains(t, srcStr, "p.WriteInt32(1)")
-	assert.Contains(t, srcStr, "_item.MarshalParcel(p)")
+	assert.Contains(t, srcStr, "_item.MarshalParcel(ctx, p)")
 
 	// Unmarshal must read the non-null indicator before each element.
 	assert.Contains(t, srcStr, "if _, _err = p.ReadInt32(); _err != nil")
@@ -890,7 +890,7 @@ func TestGenerateInterface_ParcelableArrayParam(t *testing.T) {
 
 	// Proxy marshal: non-null indicator before each parcelable array element.
 	assert.Contains(t, srcStr, "_data.WriteInt32(1)")
-	assert.Contains(t, srcStr, "_item.MarshalParcel(_data)")
+	assert.Contains(t, srcStr, "_item.MarshalParcel(ctx, _data)")
 
 	// Proxy unmarshal (return value): read non-null indicator before each element,
 	// with API 36+ typed-list-element-header support.

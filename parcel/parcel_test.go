@@ -1,6 +1,7 @@
 package parcel
 
 import (
+	"context"
 	"fmt"
 	"math"
 	"testing"
@@ -430,6 +431,7 @@ type errorParcelable struct {
 }
 
 func (ep *errorParcelable) MarshalParcel(
+	_ context.Context,
 	p *Parcel,
 ) error {
 	if ep.shouldFail {
@@ -454,6 +456,7 @@ type testParcelable struct {
 }
 
 func (tp *testParcelable) MarshalParcel(
+	_ context.Context,
 	p *Parcel,
 ) error {
 	p.WriteInt32(tp.Value)
@@ -486,7 +489,7 @@ func TestTypedListRoundTrip(t *testing.T) {
 	}
 
 	p := New()
-	err := WriteTypedList(p, items)
+	err := WriteTypedList(context.Background(), p, items)
 	require.NoError(t, err)
 
 	p.SetPosition(0)
@@ -503,7 +506,7 @@ func TestTypedListRoundTrip(t *testing.T) {
 
 func TestTypedListNil(t *testing.T) {
 	p := New()
-	err := WriteTypedList[*testParcelable](p, nil)
+	err := WriteTypedList[*testParcelable](context.Background(), p, nil)
 	require.NoError(t, err)
 
 	p.SetPosition(0)
@@ -749,7 +752,7 @@ func TestWriteTypedListMarshalError(t *testing.T) {
 	items := []*errorParcelable{{shouldFail: true}}
 
 	p := New()
-	err := WriteTypedList(p, items)
+	err := WriteTypedList(context.Background(), p, items)
 	assert.Error(t, err)
 	assert.Contains(t, err.Error(), "marshaling list item")
 }

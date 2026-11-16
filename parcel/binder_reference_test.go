@@ -1,12 +1,26 @@
 package parcel
 
 import (
+	"context"
 	"encoding/binary"
 	"fmt"
 	"testing"
 
 	"github.com/stretchr/testify/require"
 )
+// TestBinderReferenceUnknownProfileUsesHistoricalModernLayout checks fallback.
+//
+// Example: serialize a handle when a remote endpoint reports no API level.
+func TestBinderReferenceUnknownProfileUsesHistoricalModernLayout(t *testing.T) {
+	t.Parallel()
+	p := New()
+	require.NoError(t, p.WriteBinderReference(context.Background(), BinderReference{Kind: BinderReferenceRemote, Handle: 7}))
+	require.Equal(t, []byte{0x85, 0x2a, 0x68, 0x73, 0x13, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 0, 0, 0}, p.Data())
+	p.SetPosition(0)
+	got, err := p.ReadBinderReference()
+	require.NoError(t, err)
+	require.Equal(t, uint32(7), got.Handle)
+}
 
 func TestBinderReferenceWire(t *testing.T) {
 	for _, tc := range []struct {
@@ -26,7 +40,7 @@ func TestBinderReferenceWire(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			p := New()
 			p.SetTargetAPILevel(tc.api)
-			require.NoError(t, p.WriteBinderReference(tc.ref))
+			require.NoError(t, p.WriteBinderReference(context.Background(), tc.ref))
 			p.WriteInt32(0x12345678)
 			b := p.Data()
 			require.Equal(t, tc.typ, binary.LittleEndian.Uint32(b))
@@ -58,23 +72,21 @@ func TestBinderReferenceWire(t *testing.T) {
 func TestBinderReferenceRejectsInvalid(t *testing.T) {
 	p := New()
 	p.SetTargetAPILevel(29)
-	require.Error(t, p.WriteBinderReference(BinderReference{Kind: BinderReferenceLocal, Pointer: 1}))
+	require.Error(t, p.WriteBinderReference(context.Background(), BinderReference{Kind: BinderReferenceLocal, Pointer: 1}))
 	require.Empty(t, p.Data())
-	require.Error(t, p.WriteBinderReference(BinderReference{Kind: 99}))
+	require.Error(t, p.WriteBinderReference(context.Background(), BinderReference{Kind: 99}))
 	_, err := p.ReadBinderReference()
 	require.Error(t, err)
 	p = FromBytes(make([]byte, 24))
 	p.SetTargetAPILevel(34)
 	_, err = p.ReadBinderReference()
 	require.Error(t, err)
-	p = New()
-	require.Error(t, p.WriteBinderReference(BinderReference{}))
 }
 
 func TestBinderReferenceRejectsUnregisteredAndInvalidWire(t *testing.T) {
 	p := New()
 	p.SetTargetAPILevel(34)
-	require.Error(t, p.WriteBinderReference(BinderReference{Kind: BinderReferenceLocal, Pointer: 1, Cookie: 1}))
+	require.Error(t, p.WriteBinderReference(context.Background(), BinderReference{Kind: BinderReferenceLocal, Pointer: 1, Cookie: 1}))
 	require.Empty(t, p.Data())
 	for _, tc := range []struct {
 		kind      uint32
@@ -100,7 +112,7 @@ func TestBinderReferencePreservesDeclaredStability(t *testing.T) {
 		p := New()
 		p.SetTargetAPILevel(34)
 		original := BinderReference{Kind: BinderReferenceRemote, Handle: 42, Stability: level}
-		require.NoError(t, p.WriteBinderReference(original))
+		require.NoError(t, p.WriteBinderReference(context.Background(), original))
 		require.Equal(t, uint32(level), binary.LittleEndian.Uint32(p.Data()[24:]))
 		p.SetPosition(0)
 		got, err := p.ReadBinderReference()
@@ -120,7 +132,7 @@ func (l *testBinderLease) Release() { l.released = true }
 
 type testBinderContext struct{ lease *testBinderLease }
 
-func (c *testBinderContext) AcquireLocalBinder(owner RegisteredLocalBinder) (LocalBinderIdentity, BinderLease, error) {
+func (c *testBinderContext) AcquireLocalBinder(_ context.Context, owner RegisteredLocalBinder) (LocalBinderIdentity, BinderLease, error) {
 	return LocalBinderIdentity{Pointer: owner.BinderPtr(), Cookie: owner.Cookie()}, c.lease, nil
 }
 func TestBinderReferenceLocalLease(t *testing.T) {
@@ -130,7 +142,7 @@ func TestBinderReferenceLocalLease(t *testing.T) {
 		p.SetTargetAPILevel(api)
 		p.SetBinderSerializationContext(&testBinderContext{lease})
 		ref := BinderReference{Kind: BinderReferenceLocal, LocalOwner: testLeaseOwner{}}
-		require.NoError(t, p.WriteBinderReference(ref))
+		require.NoError(t, p.WriteBinderReference(context.Background(), ref))
 		require.Equal(t, uint64(1), binary.LittleEndian.Uint64(p.Data()[8:]))
 		require.Equal(t, uint64(2), binary.LittleEndian.Uint64(p.Data()[16:]))
 		require.Equal(t, []uint64{0}, p.Objects())
@@ -145,7 +157,7 @@ func TestBinderReferenceLocalIdentityMismatchReleasesLease(t *testing.T) {
 	p := New()
 	p.SetTargetAPILevel(34)
 	p.SetBinderSerializationContext(&testBinderContext{lease})
-	err := p.WriteBinderReference(BinderReference{Kind: BinderReferenceLocal, Pointer: 9, LocalOwner: testLeaseOwner{}})
+	err := p.WriteBinderReference(context.Background(), BinderReference{Kind: BinderReferenceLocal, Pointer: 9, LocalOwner: testLeaseOwner{}})
 	require.Error(t, err)
 	require.True(t, lease.released)
 	require.Empty(t, p.Data())
@@ -154,7 +166,7 @@ func TestBinderReferenceLocalIdentityMismatchReleasesLease(t *testing.T) {
 
 type failingBinderContext struct{ lease *testBinderLease }
 
-func (c *failingBinderContext) AcquireLocalBinder(RegisteredLocalBinder) (LocalBinderIdentity, BinderLease, error) {
+func (c *failingBinderContext) AcquireLocalBinder(context.Context, RegisteredLocalBinder) (LocalBinderIdentity, BinderLease, error) {
 	return LocalBinderIdentity{}, c.lease, fmt.Errorf("registration failed")
 }
 func TestBinderReferenceAcquireErrorReleasesLease(t *testing.T) {
@@ -162,7 +174,7 @@ func TestBinderReferenceAcquireErrorReleasesLease(t *testing.T) {
 	p := New()
 	p.SetTargetAPILevel(34)
 	p.SetBinderSerializationContext(&failingBinderContext{lease})
-	require.Error(t, p.WriteBinderReference(BinderReference{Kind: BinderReferenceLocal, LocalOwner: testLeaseOwner{}}))
+	require.Error(t, p.WriteBinderReference(context.Background(), BinderReference{Kind: BinderReferenceLocal, LocalOwner: testLeaseOwner{}}))
 	require.True(t, lease.released)
 	require.Empty(t, p.Data())
 }

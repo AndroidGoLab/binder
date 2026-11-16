@@ -23,6 +23,7 @@ func GenerateUnion(
 	f := NewGoFile(pkg)
 	typeRef := opts.newTypeRefResolver(f)
 	f.AddImport("fmt", "")
+	f.AddImport("context", "")
 	f.AddImport("github.com/AndroidGoLab/binder/parcel", "")
 
 	// Add binder import if any field is an interface or IBinder type.
@@ -158,6 +159,7 @@ func writeUnionMarshalParcel(
 	hasTagEnum bool,
 ) {
 	f.P("func (u *%s) MarshalParcel(", structName)
+	f.P("\tctx context.Context,")
 	f.P("\tp *parcel.Parcel,")
 	f.P(") error {")
 	// C++ AIDL unions do NOT write a parcelable size prefix.
@@ -207,7 +209,7 @@ func writeUnionMarshalParcel(
 				f.P("\t\t\tp.WriteInt32(0)")
 				f.P("\t\t} else {")
 				f.P("\t\t\tp.WriteInt32(1)")
-				f.P("\t\t\tif _err := %s.MarshalParcel(p); _err != nil {", fieldAccess)
+				f.P("\t\t\tif _err := %s.MarshalParcel(ctx, p); _err != nil {", fieldAccess)
 				f.P("\t\t\t\treturn _err")
 				f.P("\t\t\t}")
 				f.P("\t\t}")
@@ -215,10 +217,14 @@ func writeUnionMarshalParcel(
 				// NDK AIDL wire format: int32(1) non-null indicator before
 				// parcelable variant, matching writeTypedObject semantics.
 				f.P("\t\tp.WriteInt32(1)")
-				f.P("\t\tif _err := %s.MarshalParcel(p); _err != nil {", fieldAccess)
+				f.P("\t\tif _err := %s.MarshalParcel(ctx, p); _err != nil {", fieldAccess)
 				f.P("\t\t\treturn _err")
 				f.P("\t\t}")
 			}
+		} else if info.IsIBinder {
+			f.P("\t\tif _err := binder.WriteBinderToParcel(ctx, p, %s, nil); _err != nil { return _err }", fieldAccess)
+		} else if info.IsInterface {
+			f.P("\t\tif _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(%s), nil); _err != nil { return _err }", fieldAccess)
 		} else {
 			writeExpr := fmt.Sprintf(info.WriteExpr, fieldAccess)
 			writeExpr = replaceParcelVar(writeExpr, "_data", "p")
@@ -334,20 +340,18 @@ func writeUnionUnmarshalParcel(
 			}
 		case info.IsInterface:
 			proxyConstructor := interfaceProxyConstructor(typeRef, field.Type)
-			f.P("\t\t_handle, _err := %s", readExpr)
+			f.P("\t\t_binder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})")
 			f.P("\t\tif _err != nil {")
 			f.P("\t\t\treturn _err")
 			f.P("\t\t}")
-			f.P("\t\tu.%s = %s(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _handle))", goFieldName, proxyConstructor)
+			f.P("\t\tu.%s = nil", goFieldName)
+			f.P("\t\tif _binder != nil { u.%s = %s(_binder) }", goFieldName, proxyConstructor)
 		case info.IsIBinder:
-			f.P("\t\t_handle, _err := %s", readExpr)
+			f.P("\t\t_binder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})")
 			f.P("\t\tif _err != nil {")
 			f.P("\t\t\treturn _err")
 			f.P("\t\t}")
-			// Null binder handles are represented as 0; leave field nil.
-			f.P("\t\tif _handle != 0 {")
-			f.P("\t\t\tu.%s = binder.NewProxyBinder(nil, binder.CallerIdentity{}, _handle)", goFieldName)
-			f.P("\t\t}")
+			f.P("\t\tu.%s = _binder", goFieldName)
 		case info.NeedsCast:
 			f.P("\t\t_raw, _err := %s", readExpr)
 			f.P("\t\tif _err != nil {")

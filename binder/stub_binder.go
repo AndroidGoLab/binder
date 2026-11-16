@@ -118,14 +118,27 @@ func (l *serializationLease) Release() {
 	})
 }
 
-// acquireSerializationLease pins a live registration on the requested transport.
+// registerOrAcquireSerializationLease pins a stub in the destination namespace.
 //
-// Example: prevent unregistering a stub while its parcel is in flight.
-func (s *StubBinder) acquireSerializationLease(t Transport) (*serializationLease, error) {
+// Example: register a callback atomically with its first parcel lease.
+func (s *StubBinder) registerOrAcquireSerializationLease(ctx context.Context, t Transport) (*serializationLease, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if s.released || s.cookie == 0 || !sameBinderTransport(s.transport, t) {
-		return nil, fmt.Errorf("binder: local binder is not live on this transport")
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	if s.released || t == nil {
+		return nil, fmt.Errorf("binder: local binder cannot register on this transport")
+	}
+	if s.cookie == 0 {
+		cookie := t.RegisterReceiver(ctx, s.Receiver)
+		if cookie == 0 {
+			return nil, fmt.Errorf("binder: receiver registration returned zero cookie")
+		}
+		s.cookie = cookie
+		s.transport = t
+	} else if !sameBinderTransport(s.transport, t) {
+		return nil, fmt.Errorf("binder: local binder is registered on another transport")
 	}
 	if s.leases == 0 {
 		s.drained = make(chan struct{})

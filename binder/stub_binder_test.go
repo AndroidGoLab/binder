@@ -65,7 +65,7 @@ func TestWriteBinderToParcel_ProxyBinder(t *testing.T) {
 	proxy := &ProxyBinder{handle: 42}
 	p := parcel.New()
 
-	WriteBinderToParcel(context.Background(), p, proxy, nil)
+	require.NoError(t, WriteBinderToParcel(context.Background(), p, proxy, nil))
 
 	// The parcel should contain a flat_binder_object (24 bytes) + stability int32 (4 bytes).
 	assert.Equal(t, 28, p.Len())

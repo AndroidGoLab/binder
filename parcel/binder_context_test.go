@@ -1,6 +1,7 @@
 package parcel
 
 import (
+	"context"
 	"errors"
 	"testing"
 )
@@ -11,7 +12,7 @@ func (l *contextLifecycleLease) Release() { l.releases++ }
 
 type contextLifecycleContext struct{}
 
-func (*contextLifecycleContext) AcquireLocalBinder(RegisteredLocalBinder) (LocalBinderIdentity, BinderLease, error) {
+func (*contextLifecycleContext) AcquireLocalBinder(context.Context, RegisteredLocalBinder) (LocalBinderIdentity, BinderLease, error) {
 	return LocalBinderIdentity{}, nil, errors.New("unused")
 }
 

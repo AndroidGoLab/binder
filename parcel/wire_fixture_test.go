@@ -1,6 +1,7 @@
 package parcel_test
 
 import (
+	"context"
 	"testing"
 
 	"github.com/AndroidGoLab/binder/android/accounts"
@@ -27,7 +28,7 @@ func TestAccountWireFixture(t *testing.T) {
 	}
 	want := accounts.Account{Name: "A😀", Type: "t", AccessId: "id"}
 	encoded := parcel.New()
-	require.NoError(t, want.MarshalParcel(encoded))
+	require.NoError(t, want.MarshalParcel(context.Background(), encoded))
 	require.Equal(t, fixture, encoded.Data())
 
 	decoded := parcel.FromBytes(fixture)

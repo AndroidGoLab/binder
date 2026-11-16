@@ -1,6 +1,7 @@
 package view
 
 import (
+	"context"
 	"fmt"
 
 	"github.com/AndroidGoLab/binder/parcel"
@@ -38,6 +39,7 @@ const maxKeyCharMapKeys = 8192
 var _ parcel.Parcelable = (*KeyCharacterMap)(nil)
 
 func (s *KeyCharacterMap) MarshalParcel(
+	_ context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.DeviceId)
