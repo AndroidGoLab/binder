@@ -121,7 +121,9 @@ func ExpandSparseEntries(
 
 // CaptureOwnerBlobs persists required owner blobs from already captured entries.
 // required is an exact byte-path set chosen by the consumer's ownership domain.
-// Gitlinks are rejected if requested as blobs; no content comes from live files.
+// ALL stages remain in membership; only regular 100644/100755 entries supply Go
+// owner blobs. Symlink/gitlink stages stay metadata, never Go source evidence.
+// This collection step does not approve ITA/conflicts; the consumer rejects them.
 //
 // Example: indexed generated Go owners remain tied to original OIDs after edits.
 func CaptureOwnerBlobs(
@@ -131,14 +133,18 @@ func CaptureOwnerBlobs(
 	handoff string,
 ) ([]OwnerBlob, error) {
 	if err := os.Mkdir(filepath.Join(handoff, "owners"), 0700); err != nil { return nil, err }
+	if len(required) == 0 { return nil,nil }
 	seen := make(map[string]struct{})
 	found := make(map[string]struct{}, len(required))
 	var captures []OwnerBlob
 	for _, entry := range entries {
 		name := string(entry.Path)
 		if _, needed := required[name]; !needed { continue }
-		if entry.Stage != 0 { return nil, fmt.Errorf("ambiguous indexed owner stage for %q", name) }
-		if entry.Mode == "160000" || entry.Mode == "040000" { return nil, fmt.Errorf("non-blob indexed owner %q", name) }
+		switch entry.Mode {
+		case "100644", "100755":
+		case "120000", "160000": continue
+		default: return nil, fmt.Errorf("unsupported indexed owner mode for %q", name)
+		}
 		found[name] = struct{}{}
 		if _, duplicate := seen[entry.OID]; duplicate { continue }
 		object, err := objects.Read(entry.OID)
