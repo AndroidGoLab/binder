@@ -64,26 +64,13 @@ func (n NativeGoCommand) OutputEnvironment(
 	caller := n.Caller
 	caller.mu.Lock()
 	defer caller.mu.Unlock()
-	if caller.directory == nil { return nil, errors.New("native caller is closed") }
-	cwd := fmt.Sprintf("/proc/%d/fd/%d", os.Getpid(), caller.directory.Fd())
-	held, err := caller.directory.Stat()
+	argv, attributes, err := n.nativeProcessLocked(environment, args...)
 	if err != nil { return nil, err }
-	mapped, err := os.Stat(cwd)
-	if err != nil { return nil, fmt.Errorf("native metadata cwd descriptor backend unavailable: %w", err) }
-	if !os.SameFile(held, mapped) { return nil, errors.New("native metadata cwd descriptor differs") }
-	selected, err := os.Stat(caller.program)
-	if err != nil { return nil, err }
-	if !os.SameFile(caller.programIdentity, selected) || caller.programIdentity.Mode() != selected.Mode() || caller.programIdentity.Size() != selected.Size() || !caller.programIdentity.ModTime().Equal(selected.ModTime()) { return nil, errors.New("native metadata selected executable changed") }
 	reader, writer, err := os.Pipe()
 	if err != nil { return nil, err }
 	defer closeNativeQueryReader(&reader, &result)
-	files := append([]*os.File(nil), n.Files...)
-	files[1] = writer
-	if environment == nil { environment = []string{} }
-	argv := make([]string, len(args)+1)
-	argv[0] = n.Argv0
-	copy(argv[1:], args)
-	process, err := os.StartProcess(caller.program, argv, &os.ProcAttr{Dir:cwd, Env:environment, Files:files})
+	attributes.Files[1] = writer
+	process, err := os.StartProcess(caller.program, argv, attributes)
 	if err != nil { return nil, errors.Join(err, writer.Close()) }
 	if err := writer.Close(); err != nil {
 		killErr := process.Kill()
@@ -149,4 +136,31 @@ func closeNativeQueryReader(
 	result *error,
 ) {
 	if *reader != nil { *result = errors.Join(*result, (*reader).Close()) }
+}
+
+// nativeProcessLocked prepares the SAME native cwd/executable/env/FD boundary for
+// queries and batches. The caller holds n.Caller.mu through actual StartProcess.
+// Returned Files is owned slice data; its actual descriptors remain borrowed.
+//
+// Example: replacing only query stdout does not silently drop other inherited FDs.
+func (n NativeGoCommand) nativeProcessLocked(
+	environment []string,
+	args ...string,
+) ([]string, *os.ProcAttr, error) {
+	caller := n.Caller
+	if caller.directory == nil { return nil, nil, errors.New("native caller is closed") }
+	cwd := fmt.Sprintf("/proc/%d/fd/%d", os.Getpid(), caller.directory.Fd())
+	held, err := caller.directory.Stat()
+	if err != nil { return nil, nil, err }
+	mapped, err := os.Stat(cwd)
+	if err != nil { return nil, nil, fmt.Errorf("native metadata cwd descriptor backend unavailable: %w", err) }
+	if !os.SameFile(held, mapped) { return nil, nil, errors.New("native metadata cwd descriptor differs") }
+	selected, err := os.Stat(caller.program)
+	if err != nil { return nil, nil, err }
+	if !os.SameFile(caller.programIdentity, selected) || caller.programIdentity.Mode() != selected.Mode() || caller.programIdentity.Size() != selected.Size() || !caller.programIdentity.ModTime().Equal(selected.ModTime()) { return nil, nil, errors.New("native metadata selected executable changed") }
+	if environment == nil { environment = []string{} }
+	argv := make([]string, len(args)+1)
+	argv[0] = n.Argv0
+	copy(argv[1:], args)
+	return argv, &os.ProcAttr{Dir:cwd, Env:environment, Files:append([]*os.File(nil), n.Files...)}, nil
 }

@@ -21,6 +21,7 @@ type ParentIndexCapture struct {
 	frozen CapturedIndex
 	handoff *os.Root
 	handoffIdentity fs.FileInfo
+	command NativeGoCommand
 }
 
 // DiscoverNativeGitContext queries actual selected Git through raw native transport.
@@ -116,6 +117,11 @@ func CaptureParentIndex(
 	lease, err := AcquireDiscoveredIndex(command.Caller.Environment(), command.Caller.PhysicalCWD(), git)
 	if err != nil { return nil, err }
 	capture := &ParentIndexCapture{lease:lease, git:git, handoff:handoff, handoffIdentity:identity}
+	// Retain the SAME actual caller/tool and descriptor layout for dependent
+	// sparse/blob reads. Files is immutable borrowed descriptor custody, not a
+	// reconstructed stdio-only environment or authority from queried metadata.
+	capture.command = command
+	capture.command.Files = append([]*os.File(nil), command.Files...)
 	defer closeFailedParentIndex(capture, &result)
 	if err := capture.Validate(); err != nil { return nil, err }
 	// Keep raw output relative to the ACTUAL borrowed root, never Root.Name as
