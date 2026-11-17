@@ -90,10 +90,12 @@ func TestCaptureSubmoduleForestActualNestedDirtyIndexes(t *testing.T) {
 	require.NoError(t,err)
 	// Source is an actual borrowed root, never a path-derived permission token.
 	t.Cleanup(func() { require.NoError(t,source.Close()) })
-	forest, err := CaptureSubmoduleForest(context.Background(),objects,source,NativeGoCommand{Caller:checkerCaller,Argv0:checker,Files:[]*os.File{os.Stdin,os.Stdout,os.Stderr}})
+	forest, err := CaptureSubmoduleIndexes(context.Background(),objects,source)
 	require.NoError(t,err)
 	// Settle the actual owned tree before closing any borrowed parent handles.
 	t.Cleanup(func() { if err := forest.Close(); err != nil { t.Logf("forest fixture reap: %v",err) } })
+	require.NoError(t,forest.CaptureOwners(context.Background(),NativeGoCommand{Caller:checkerCaller,Argv0:checker,Files:[]*os.File{os.Stdin,os.Stdout,os.Stderr}}))
+	require.NoError(t,forest.ValidateOwners())
 	require.Len(t,forest.Children,1)
 	child := forest.Children[0]
 	require.True(t,child.Record.Initialized)
@@ -122,17 +124,12 @@ func TestCaptureSubmoduleForestActualNestedDirtyIndexes(t *testing.T) {
 //
 // Example: absence of actual initialized child state never creates a success receipt.
 func TestSubmoduleForestMissingChildFailsAndReleasesOwnedMetadata(t *testing.T) {
-	checker := buildActualOwnerCheckerFixture(t)
 	git, environment, directory := nativeNestedSubmoduleFixture(t)
 	require.NoError(t,os.Remove(filepath.Join(directory,"child","nested",".git")))
 	caller, err := CaptureNativeCaller(git,environment)
 	require.NoError(t,err)
 	// Keep root caller resources alive through failure settlement.
 	t.Cleanup(func() { require.NoError(t,caller.Close()) })
-	checkerCaller, err := CaptureNativeCaller(checker,environment)
-	require.NoError(t,err)
-	// Close the actual supplied compiled checker caller, not its binary/data.
-	t.Cleanup(func() { require.NoError(t,checkerCaller.Close()) })
 	parent, err := CaptureParentIndex(context.Background(),NativeGoCommand{Caller:caller,Argv0:"git",Files:[]*os.File{os.Stdin,os.Stdout,os.Stderr}},modeFixtureRoot(t))
 	require.NoError(t,err)
 	// Root lease remains parent-owned on child failure.
@@ -145,7 +142,7 @@ func TestSubmoduleForestMissingChildFailsAndReleasesOwnedMetadata(t *testing.T) 
 	require.NoError(t,err)
 	// Borrowed source root is closed by fixture owner, never forest failure cleanup.
 	t.Cleanup(func() { require.NoError(t,source.Close()) })
-	forest, err := CaptureSubmoduleForest(context.Background(),objects,source,NativeGoCommand{Caller:checkerCaller,Argv0:checker,Files:[]*os.File{os.Stdin,os.Stdout,os.Stderr}})
+	forest, err := CaptureSubmoduleIndexes(context.Background(),objects,source)
 	require.Error(t,err)
 	require.Nil(t,forest)
 	require.NoError(t,parent.Validate())

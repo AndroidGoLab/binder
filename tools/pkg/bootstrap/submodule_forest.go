@@ -13,6 +13,8 @@ import (
 // Record is descriptive C topology, NOT a published complete child v3 manifest.
 // Objects stays live through owner capture/consumer handoff; the forest owns Close.
 // No checkout at GitlinkOID is performed: dirty current child index remains distinct.
+// Owners is populated only by the later CaptureOwners phase; Initialized identifies
+// actual local repository/index initialization, not completed Go-owner collection.
 //
 // Example: nested current child Go owners are not guessed from the parent's commit.
 type SubmoduleNode struct {
@@ -37,21 +39,24 @@ type SubmoduleForest struct {
 	parent *ParentObjectCapture
 	source *os.Root
 	local map[string]struct{}
+	ownersStarted bool
+	ownersComplete bool
 	closed bool
 }
 
-// CaptureSubmoduleForest recursively captures initialized current child indexes,
-// sparse trees and canonical owner blobs using /3a–c exactly once per child.
+// CaptureSubmoduleIndexes recursively captures initialized current child indexes
+// and sparse trees using /3a–b exactly once per child, BEFORE project C compilation.
+// It accepts NO checker and invokes NO C owner selector. The complete retained
+// topology/expanded generations are then available for genuine precompile stages.
 // Source must be the ACTUAL held original worktree root, not caller's nested cwd or
 // a metadata-only alias. Working bytes remain in the SAME shared full snapshot;
 // this leaf does not recopy them or fabricate per-child snapshot/v3 descriptors.
 //
 // Example: child native environment is explicitly prepared, not blindly inherited.
-func CaptureSubmoduleForest(
+func CaptureSubmoduleIndexes(
 	ctx context.Context,
 	parent *ParentObjectCapture,
 	source *os.Root,
-	checker NativeGoCommand,
 ) (_ *SubmoduleForest,result error) {
 	if err := ctx.Err(); err != nil { return nil,err }
 	if parent == nil || source == nil { return nil,errors.New("submodule forest requires actual parent and original source custody") }
@@ -63,9 +68,62 @@ func CaptureSubmoduleForest(
 	if !os.SameFile(identity,named) { return nil,errors.New("submodule forest source differs from captured original worktree root") }
 	forest := &SubmoduleForest{parent:parent,source:source}
 	defer closeFailedSubmoduleForest(forest,&result)
-	if err := forest.captureChildren(ctx,parent,source,checker,[]fs.FileInfo{identity},&forest.Children); err != nil { return nil,err }
+	if err := forest.captureChildren(ctx,parent,source,[]fs.FileInfo{identity},&forest.Children); err != nil { return nil,err }
 	if err := forest.Validate(); err != nil { return nil,err }
 	return forest,nil
+}
+
+// CaptureOwners completes actual canonical C-selected child blobs AFTER C is built.
+// It uses ONLY the already retained nodes/expanded entries/batches: no source/index
+// rediscovery, HEAD, topology refresh or hidden compile occurs. The caller owns the
+// real compiler/stage chronology; workflow state is not admission or publication.
+// A failure DURING this attempt settles all owned descendants, preserving evidence
+// and borrowed parent custody. Completed collection cannot be retried/overwritten.
+//
+// Example: missing raw/sparse resources cannot be replaced by a successful receipt.
+func (f *SubmoduleForest) CaptureOwners(
+	ctx context.Context,
+	checker NativeGoCommand,
+) (result error) {
+	if f.closed { return errors.New("submodule forest closed before owner completion") }
+	if f.ownersStarted { return errors.New("submodule owner collection already attempted") }
+	f.ownersStarted = true
+	defer closeFailedSubmoduleForest(f,&result)
+	if err := ctx.Err(); err != nil { return err }
+	if err := f.Validate(); err != nil { return err }
+	if err := captureSubmoduleOwners(ctx,f.Children,checker); err != nil { return err }
+	if err := f.Validate(); err != nil { return err }
+	f.ownersComplete = true
+	return nil
+}
+
+// captureSubmoduleOwners walks existing nodes only, retaining actual child sessions.
+// The same /3c contract keeps all metadata/stages but captures only regular blobs.
+//
+// Example: each real child candidate JSON is created once after the compiler phase.
+func captureSubmoduleOwners(
+	ctx context.Context,
+	children []*SubmoduleNode,
+	checker NativeGoCommand,
+) error {
+	for _, child := range children {
+		if err := ctx.Err(); err != nil { return err }
+		var err error
+		child.Owners, err = CaptureParentOwners(ctx,child.Objects,checker)
+		if err != nil { return err }
+		if err := captureSubmoduleOwners(ctx,child.Children,checker); err != nil { return err }
+	}
+	return nil
+}
+
+// ValidateOwners requires both completed collection workflow and ACTUAL live holds.
+// It does not validate a snapshot audit/schema/domain or grant mutation authority.
+//
+// Example: final handoff assembly cannot label the raw-only phase owner-complete.
+func (f *SubmoduleForest) ValidateOwners() error {
+	if err := f.Validate(); err != nil { return err }
+	if !f.ownersComplete { return errors.New("submodule owner collection is incomplete") }
+	return nil
 }
 
 // captureChildren follows ONLY frozen expanded gitlinks, with no HEAD/index refresh.
@@ -78,7 +136,6 @@ func (f *SubmoduleForest) captureChildren(
 	ctx context.Context,
 	parent *ParentObjectCapture,
 	source *os.Root,
-	checker NativeGoCommand,
 	ancestors []fs.FileInfo,
 	children *[]*SubmoduleNode,
 ) error {
@@ -133,9 +190,7 @@ func (f *SubmoduleForest) captureChildren(
 		if !os.SameFile(identity,childWorktree) { return errors.New("captured child Git worktree differs from pinned original submodule") }
 		node.Objects, err = CaptureParentSparse(ctx,node.Index)
 		if err != nil { return err }
-		node.Owners, err = CaptureParentOwners(ctx,node.Objects,checker)
-		if err != nil { return err }
-		if err := f.captureChildren(ctx,node.Objects,node.source,checker,append(ancestors,identity),&node.Children); err != nil { return err }
+		if err := f.captureChildren(ctx,node.Objects,node.source,append(ancestors,identity),&node.Children); err != nil { return err }
 		node.Record.Initialized = true
 	}
 	return parent.Validate()
