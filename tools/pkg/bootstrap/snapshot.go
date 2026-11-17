@@ -102,7 +102,9 @@ func CopySnapshot(
 }
 
 // InspectSnapshot records current input metadata and bytes without a destination.
-// It uses the exact copy traversal, recovery checks, link resolver and file domains.
+// It shares the copy traversal, recovery checks and file domains. Full inspection
+// validates targets; comparison inspection describes projected links without
+// dereferencing intentionally omitted targets. Neither form grants target authority.
 // The caller retains source custody; no immutable/cross-file generation is minted.
 //
 // Example: inspect postbuild private inputs without hiding legitimate go.sum edits.
@@ -264,8 +266,9 @@ func (c *snapshotCopy) childDirectory(
 	return nil
 }
 
-// link preserves a relative contained target without traversing its directory.
-// Component-wise target custody checks recovery before any descendant lookup.
+// link records the checked link inode and relative raw target without copying payload.
+// Copy/full inspection validates actual target custody; comparison inspection only
+// inventories the immutable projected link description, whose target may be absent.
 //
 // Example: native_impls source links remain inputs; verifier ownership is separate.
 func (c *snapshotCopy) link(
@@ -277,8 +280,10 @@ func (c *snapshotCopy) link(
 ) error {
 	target, err := source.Readlink(name)
 	if err != nil { return err }
-	if filepath.IsAbs(target) { return fmt.Errorf("absolute source link %q cannot be isolated", relative) }
-	if err := c.checkLinkTarget(relative, target); err != nil { return err }
+	if target == "" || filepath.IsAbs(target) { return fmt.Errorf("empty or absolute source link %q cannot be isolated", relative) }
+	if destination != nil || c.mode == FullInputs {
+		if err := c.checkLinkTarget(relative, target); err != nil { return err }
+	}
 	current, err := source.Lstat(name)
 	if err != nil { return err }
 	if current.Mode()&os.ModeSymlink == 0 || !os.SameFile(info, current) { return fmt.Errorf("source link changed %q", relative) }
