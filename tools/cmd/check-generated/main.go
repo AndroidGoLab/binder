@@ -307,6 +307,11 @@ func snapshot(
 	root string,
 	dst string,
 ) error {
+	root, err := filepath.EvalSymlinks(root)
+	if err != nil {
+		return fmt.Errorf("resolving snapshot root: %w", err)
+	}
+
 	walker := snapshotWalker{root: root, dst: dst}
 	return filepath.WalkDir(root, walker.visit)
 }
