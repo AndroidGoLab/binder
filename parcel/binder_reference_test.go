@@ -23,6 +23,40 @@ func TestBinderReferenceUnknownProfileUsesHistoricalModernLayout(t *testing.T) {
 	require.Equal(t, uint32(7), got.Handle)
 }
 
+// TestBinderReferenceVersionedStability checks Android 12 and 12L read framing.
+//
+// Example: a system Binder carries stability 12 in the most significant byte.
+func TestBinderReferenceVersionedStability(t *testing.T) {
+	t.Parallel()
+	for _, api := range []int{31, 32} {
+		for _, tc := range []struct {
+			ref  BinderReference
+			word uint32
+		}{
+			{BinderReference{}, 1},
+			{BinderReference{Kind: BinderReferenceRemote, Handle: 7, Stability: 12}, 0x0c000001},
+		} {
+			p := New()
+			p.SetTargetAPILevel(api)
+			require.NoError(t, p.WriteBinderReference(context.Background(), tc.ref))
+			binary.LittleEndian.PutUint32(p.Data()[24:], tc.word)
+			p.WriteInt32(42)
+			p.SetPosition(0)
+			got, err := p.ReadBinderReference()
+			require.NoError(t, err)
+			require.Equal(t, tc.ref, got)
+			next, err := p.ReadInt32()
+			require.NoError(t, err)
+			require.EqualValues(t, 42, next)
+			binary.LittleEndian.PutUint32(p.Data()[24:], tc.word&^0xff)
+			p.SetPosition(0)
+			_, err = p.ReadBinderReference()
+			require.Error(t, err)
+			p.Recycle()
+		}
+	}
+}
+
 func TestBinderReferenceWire(t *testing.T) {
 	for _, tc := range []struct {
 		name          string
@@ -35,6 +69,8 @@ func TestBinderReferenceWire(t *testing.T) {
 	}{
 		{"legacy null", 29, BinderReference{}, 0x73622a85, 0x113, 0, 0, nil, 0},
 		{"legacy remote zero", 29, BinderReference{Kind: BinderReferenceRemote}, 0x73682a85, 0x113, 0, 0, []uint64{0}, 0},
+		{"Android 11 null", 30, BinderReference{}, 0x73622a85, 0, 0, 0, nil, 0},
+		{"Android 11 remote", 30, BinderReference{Kind: BinderReferenceRemote, Handle: 7}, 0x73682a85, 0x13, 7, 0, []uint64{0}, 12},
 		{"modern null", 34, BinderReference{}, 0x73622a85, 0, 0, 0, nil, 0},
 		{"modern remote", 34, BinderReference{Kind: BinderReferenceRemote, Handle: 7}, 0x73682a85, 0x13, 7, 0, []uint64{0}, 12},
 	} {
@@ -50,7 +86,7 @@ func TestBinderReferenceWire(t *testing.T) {
 			require.Equal(t, tc.cookie, binary.LittleEndian.Uint64(b[16:]))
 			require.Equal(t, tc.objects, p.Objects())
 			size := 24
-			if tc.api == 34 {
+			if tc.api != 29 {
 				size += 4
 				require.Equal(t, tc.stability, int32(binary.LittleEndian.Uint32(b[24:])))
 			}
@@ -59,7 +95,7 @@ func TestBinderReferenceWire(t *testing.T) {
 			got, err := p.ReadBinderReference()
 			require.NoError(t, err)
 			expected := tc.ref
-			if tc.api == 34 && expected.Kind != BinderReferenceNull {
+			if tc.api != 29 && expected.Kind != BinderReferenceNull {
 				expected.Stability = StabilitySystem
 			}
 			require.Equal(t, expected, got)

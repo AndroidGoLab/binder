@@ -127,7 +127,17 @@ func (p *Parcel) ReadBinderReference() (BinderReference, error) {
 		if e != nil {
 			return r, fmt.Errorf("parcel: reading binder stability: %w", e)
 		}
-		r.Stability = StabilityLevel(level)
+		switch api {
+		case 31, 32:
+			// Android 12 and 12L pack the level above the wire version.
+			word := uint32(level)
+			if word&0xff == 0 {
+				return BinderReference{}, fmt.Errorf("parcel: invalid Binder stability version in %#x", word)
+			}
+			r.Stability = StabilityLevel(word >> 24)
+		default:
+			r.Stability = StabilityLevel(level)
+		}
 	}
 	switch kind {
 	case binderTypeBinder:
