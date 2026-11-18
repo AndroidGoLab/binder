@@ -28,3 +28,15 @@
 [submodule "tools/pkg/3rdparty-api35/packages-modules-bluetooth"]
 	path = tools/pkg/3rdparty-api35/packages-modules-bluetooth
 	url = https://android.googlesource.com/platform/packages/modules/Bluetooth
+[submodule "tools/pkg/3rdparty/packages-modules-connectivity"]
+	path = tools/pkg/3rdparty/packages-modules-connectivity
+	url = https://android.googlesource.com/platform/packages/modules/Connectivity
+[submodule "tools/pkg/3rdparty/packages-modules-media"]
+	path = tools/pkg/3rdparty/packages-modules-media
+	url = https://android.googlesource.com/platform/packages/modules/Media
+[submodule "tools/pkg/3rdparty/system-vold"]
+	path = tools/pkg/3rdparty/system-vold
+	url = https://android.googlesource.com/platform/system/vold
+[submodule "tools/pkg/3rdparty/system-gsid"]
+	path = tools/pkg/3rdparty/system-gsid
+	url = https://android.googlesource.com/platform/system/gsid
